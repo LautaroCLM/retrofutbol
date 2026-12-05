@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>Boceto — La Utilería (inicio, celular)</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--tinta:#0F0F0F;--azulejo:#F3EDDD;--blanco:#FAF8F3;--azul:#4A86B0;--azul-prof:#2B5F86;
+    --stencil:'Big Shoulders Stencil Display','Big Shoulders Stencil',Impact,sans-serif;
+    --display:'Big Shoulders Display',Impact,sans-serif;--texto:'Hanken Grotesk',system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:390px;height:844px;overflow:hidden;background:var(--azulejo);font-family:var(--texto);color:var(--tinta)}
+  header{height:64px;background:var(--tinta);display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+  .placa{display:flex;align-items:center;gap:10px;background:var(--blanco);border-radius:6px;padding:5px 14px 5px 5px;box-shadow:inset 0 0 0 2px var(--tinta),inset 0 0 0 4px var(--blanco),inset 0 0 0 5px var(--tinta)}
+  .placa span{font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:.01em}
+  .bolsa{color:var(--blanco);font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px}
+  .bolsa b{background:var(--azul);color:var(--tinta);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px}
+  .gancho{position:relative;height:372px;background-image:linear-gradient(rgba(15,15,15,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(15,15,15,.07) 1px,transparent 1px);background-size:46px 46px;background-position:-1px -1px}
+  .riel{position:absolute;top:22px;left:0;right:0;height:7px;background:var(--tinta)}
+  .numero{position:absolute;left:14px;top:40px;font-family:var(--stencil);font-weight:900;font-size:116px;line-height:.8;color:var(--tinta)}
+  .numero small{display:block;font-family:var(--texto);font-weight:600;font-size:13px;line-height:1;margin-top:10px}
+  .camiseta{position:absolute;right:4px;top:24px;width:236px}
+  .etiqueta{position:relative;margin:-26px 14px 0;background:var(--blanco);border:2px solid var(--tinta);border-radius:4px;padding:16px 16px 14px}
+  .etiqueta::before{content:"";position:absolute;top:-9px;left:50%;width:16px;height:16px;margin-left:-8px;border:2px solid var(--tinta);border-radius:50%;background:var(--azulejo)}
+  .fila{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px}
+  h1{font-family:var(--display);font-weight:900;font-size:34px;line-height:.95;text-transform:uppercase}
+  .meta{font-size:15px;font-weight:600;margin-top:4px}
+  .precio{text-align:right;font-family:var(--display);font-weight:900;font-size:30px;line-height:1}
+  .precio s{display:block;font-family:var(--texto);font-weight:400;font-size:13px;color:#55524A}
+  .talles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 12px}
+  .talles button{height:46px;border:2px solid var(--tinta);background:var(--blanco);font-family:var(--stencil);font-weight:900;font-size:22px;border-radius:3px}
+  .talles .sel{background:var(--azul-prof);border-color:var(--azul-prof);color:var(--blanco)}
+  .talles .off{color:#9A968C;border-color:#C9C4B8;text-decoration:line-through}
+  .agregar{width:100%;height:52px;border:0;border-radius:3px;background:var(--azul-prof);color:var(--blanco);font-family:var(--texto);font-weight:700;font-size:17px}
+  .wa{display:block;text-align:center;font-size:14px;margin-top:10px;text-decoration:underline;text-underline-offset:3px}
+  .armarios{position:absolute;left:0;right:0;bottom:0;height:112px;background:var(--tinta);padding:10px 14px 0}
+  .armarios p{color:var(--blanco);font-weight:600;font-size:14px;margin-bottom:8px}
+  .puertas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .puerta{height:90px;background:var(--azul);border-radius:3px 3px 0 0;padding:8px 10px;position:relative}
+  .puerta i{display:block;height:4px;width:34px;background:var(--tinta);border-radius:2px;margin-bottom:5px;opacity:.85}
+  .puerta span{position:absolute;bottom:8px;left:10px;font-family:var(--stencil);font-weight:900;font-size:34px;line-height:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="placa">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#0F0F0F"/><circle cx="20" cy="20" r="17" fill="#FAF8F3"/><circle cx="20" cy="20" r="14.5" fill="#F3EDDD" stroke="#0F0F0F" stroke-width="1.5"/><text x="20" y="25" text-anchor="middle" font-family="Big Shoulders Display, Impact" font-weight="900" font-size="15" fill="#4A86B0" stroke="#0F0F0F" stroke-width=".6">TRF</text></svg>
+    <span>Todo Retro Fútbol</span>
+  </div>
+  <div class="bolsa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FAF8F3" stroke-width="2"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>2</b></div>
+</header>
+
+<section class="gancho" aria-label="Camiseta de la semana">
+  <div class="riel"></div>
+  <div class="numero">07<small>La de la semana</small></div>
+  <svg class="camiseta" viewBox="0 0 240 262" aria-label="Ilustración provisoria de camiseta azul con franja amarilla">
+    <defs><clipPath id="cuerpo"><path d="M78 30 C92 40 148 40 162 30 L214 52 L236 116 L196 128 L190 104 L190 258 L50 258 L50 104 L44 128 L4 116 L26 52 Z"/></clipPath></defs>
+    <path d="M120 0 v10 M108 22 q12 -14 24 0" fill="none" stroke="#0F0F0F" stroke-width="4" stroke-linecap="round"/>
+    <path d="M70 32 Q120 14 170 32" fill="none" stroke="#0F0F0F" stroke-width="5" stroke-linecap="round"/>
+    <g clip-path="url(#cuerpo)"><rect width="240" height="262" fill="#1D3A8A"/><rect y="126" width="240" height="40" fill="#F2C230"/></g>
+    <path d="M78 30 C92 40 148 40 162 30 L214 52 L236 116 L196 128 L190 104 L190 258 L50 258 L50 104 L44 128 L4 116 L26 52 Z" fill="none" stroke="#0F0F0F" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M86 32 Q120 62 154 32" fill="none" stroke="#0F0F0F" stroke-width="4"/>
+  </svg>
+</section>
+
+<article class="etiqueta">
+  <div class="fila">
+    <div><h1>Boca Juniors</h1><p class="meta">1981 · Titular · Reedición</p></div>
+    <p class="precio">$ 85.000<s>$ 95.000</s></p>
+  </div>
+  <div class="talles" role="group" aria-label="Talle">
+    <button>S</button><button class="sel" aria-pressed="true">M</button><button>L</button><button class="off" disabled>XL</button>
+  </div>
+  <button class="agregar">Agregar a la bolsa</button>
+  <a class="wa" href="#">¿Dudas con el talle? Escribinos por WhatsApp</a>
+</article>
+
+<nav class="armarios" aria-label="Recorrer por época">
+  <p>Armarios por época</p>
+  <div class="puertas">
+    <a class="puerta"><i></i><i></i><i></i><span>70s</span></a>
+    <a class="puerta"><i></i><i></i><i></i><span>80s</span></a>
+    <a class="puerta"><i></i><i></i><i></i><span>90s</span></a>
+    <a class="puerta"><i></i><i></i><i></i><span>00s</span></a>
+  </div>
+</nav>
+</body>
+</html>

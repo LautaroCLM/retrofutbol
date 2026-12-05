@@ -1,0 +1,207 @@
+/* =====================================================================
+   Todo Retro Fútbol — Tokens de diseño · Mundo "La Utilería"
+   Borrador de la Etapa 2.4. En la Etapa 3.1 pasa a src/styles/tokens.css
+   y se expone a Tailwind con @theme.
+   Colores provisorios: se ajustan con el logo original (D4).
+   Capas: 1) primitivos → 2) semánticos → 3) componentes.
+   Los componentes solo leen tokens semánticos o de componente.
+   ===================================================================== */
+
+:root {
+  /* ---------- 1. PRIMITIVOS ---------- */
+
+  /* Tinta (negro del logo y sus grises cálidos) */
+  --ink-900: #0F0F0F;
+  --ink-700: #3A3833;
+  --ink-500: #5E5A51; /* texto secundario: 5,9:1 sobre azulejo */
+  --ink-400: #847F74; /* bordes de controles: 3,4:1 o más */
+  --ink-300: #9A968C; /* solo deshabilitado (exento de contraste) */
+  --ink-200: #C9C4B8; /* divisores decorativos */
+  --ink-100: #E5E1D6;
+
+  /* Crema: azulejo, esmalte y papel */
+  --cream-50: #FAF8F3;  /* blanco esmalte */
+  --cream-100: #F3EDDD; /* azulejo */
+  --cream-200: #E8E0CB; /* azulejo presionado / juntas */
+  --white: #FFFFFF;
+
+  /* Azul de la identidad */
+  --blue-100: #DDE9F2;
+  --blue-500: #4A86B0; /* azul TRF: firma, armarios, sobre tinta */
+  --blue-700: #2B5F86; /* azul profundo: acción y selección */
+  --blue-800: #1F4766; /* hover/presionado de la acción */
+
+  /* Estados (uso funcional, nunca decorativo) */
+  --red-700: #A3322A;   --red-100: #F7E1DC;
+  --green-700: #2D6A43; --green-100: #DFEDE3;
+  --amber-700: #85570A; --amber-100: #F6E8C8;
+
+  /* Familias */
+  --font-stencil: "Big Shoulders Stencil Display", "Big Shoulders Stencil", Impact, sans-serif;
+  --font-display: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
+  --font-text: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Espaciado (base 4 px) */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.25rem;  /* 20 */
+  --space-6: 1.5rem;   /* 24 */
+  --space-8: 2rem;     /* 32 */
+  --space-10: 2.5rem;  /* 40 */
+  --space-12: 3rem;    /* 48 */
+  --space-16: 4rem;    /* 64 */
+  --space-20: 5rem;    /* 80 */
+
+  /* Radios: pocos y chicos, de chapa */
+  --radius-0: 0;
+  --radius-chapa: 3px;    /* botones, talles, campos */
+  --radius-etiqueta: 4px; /* etiqueta del utilero */
+  --radius-pill: 999px;   /* contadores */
+
+  /* Trazos */
+  --stroke-hair: 1px;
+  --stroke-tinta: 2px;
+  --stroke-riel: 7px;
+
+  /* Movimiento (criterio emil-design-eng) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 120ms;
+  --dur-fast: 160ms;
+  --dur-base: 220ms;
+  --dur-drawer: 280ms;
+  --dur-momento: 520ms; /* solo la confirmación del pedido */
+
+  /* ---------- 2. SEMÁNTICOS ---------- */
+
+  /* Superficies de la tienda */
+  --surface-wall: var(--cream-100);     /* pared de azulejo, fondo general */
+  --surface-tag: var(--cream-50);       /* etiqueta, campos, paneles */
+  --surface-band: var(--ink-900);       /* cartel, riel, bandas de estante */
+  --surface-locker: var(--blue-500);    /* armarios */
+  --surface-locker-hover: #5B93BA;      /* armario al pasar el mouse */
+  --tile-line: rgb(15 15 15 / 0.07);    /* juntas del azulejo */
+  --tile-size: 46px;
+
+  /* Texto */
+  --text-strong: var(--ink-900);
+  --text-muted: var(--ink-500);
+  --text-disabled: var(--ink-300);
+  --text-on-band: var(--cream-50);
+  --text-on-action: var(--cream-50);
+  --text-on-locker: var(--ink-900);
+
+  /* Acción y selección (ley de paleta: el azul profundo solo para esto) */
+  --action: var(--blue-700);
+  --action-hover: var(--blue-800);
+  --selected: var(--blue-700);
+  --selected-soft: var(--blue-100);
+  --brand-signature: var(--blue-500);   /* firma: monograma, cifras sobre tinta */
+
+  /* Bordes */
+  --border-strong: var(--ink-900);
+  --border-control: var(--ink-400);
+  --border-subtle: var(--ink-200);
+
+  /* Estados */
+  --danger: var(--red-700);     --danger-soft: var(--red-100);
+  --success: var(--green-700);  --success-soft: var(--green-100);
+  --warning: var(--amber-700);  --warning-soft: var(--amber-100);
+  --info: var(--blue-700);      --info-soft: var(--blue-100);
+
+  /* Foco: contorno de tinta con separación */
+  --focus-ring: 3px solid var(--ink-900);
+  --focus-ring-on-dark: 3px solid var(--cream-50);
+  --focus-offset: 2px;
+
+  /* Tipografía de la tienda (Persuasión: display fluido, texto fijo) */
+  --type-num-hook: clamp(7rem, 4rem + 12vw, 13rem);    /* número del gancho: nunca menos de 112 px */
+  --type-display-xl: clamp(2.75rem, 1.6rem + 4vw, 4.5rem);
+  --type-display-lg: clamp(2.125rem, 1.6rem + 2vw, 3rem);
+  --type-display-md: 2.125rem;  /* nombre en la etiqueta: 34 */
+  --type-display-sm: 1.75rem;   /* precio, títulos de sección: 28 */
+  --type-display-xs: 1.375rem;  /* talles, rótulos de armario chicos: 22 */
+  --type-text-lg: 1.125rem;     /* 18 */
+  --type-text-md: 1rem;         /* 16: mínimo para texto corrido */
+  --type-text-sm: 0.875rem;     /* 14 */
+  --type-text-xs: 0.8125rem;    /* 13: solo leyendas */
+  --leading-num: 0.82;
+  --leading-display: 0.95;
+  --leading-text: 1.55;
+
+  /* Tipografía del panel (Operación: escala fija, razón ~1,2, una familia) */
+  --admin-type-h1: 1.5rem;      /* 24 */
+  --admin-type-h2: 1.25rem;     /* 20 */
+  --admin-type-h3: 1.125rem;    /* 18 */
+  --admin-type-body: 0.875rem;  /* 14: tablas y formularios */
+  --admin-type-small: 0.8125rem;/* 13 */
+  --admin-type-kpi: 2rem;       /* cifras del dashboard en Big Shoulders Display */
+
+  /* Layout */
+  --container-max: 82.5rem;     /* 1320 */
+  --gutter: var(--space-4);
+  --section-gap: var(--space-12);
+  --z-sticky: 10;
+  --z-overlay: 40;
+  --z-drawer: 50;
+  --z-toast: 60;
+  --shadow-overlay: 0 12px 32px rgb(15 15 15 / 0.22); /* solo capas flotantes del panel */
+
+  /* ---------- 3. COMPONENTES ---------- */
+
+  /* Botón primario ("Agregar a la bolsa", "Confirmar pedido") */
+  --btn-bg: var(--action);
+  --btn-bg-hover: var(--action-hover);
+  --btn-fg: var(--text-on-action);
+  --btn-height: 3.25rem;        /* 52 en la tienda */
+  --btn-height-admin: 2.5rem;   /* 40 en el panel */
+  --btn-radius: var(--radius-chapa);
+
+  /* Selector de talle */
+  --size-height: 2.875rem;      /* 46 */
+  --size-border: var(--stroke-tinta) solid var(--border-strong);
+  --size-bg: var(--surface-tag);
+  --size-bg-selected: var(--selected);
+  --size-fg-selected: var(--text-on-action);
+
+  /* Etiqueta del utilero */
+  --tag-bg: var(--surface-tag);
+  --tag-border: var(--stroke-tinta) solid var(--border-strong);
+  --tag-radius: var(--radius-etiqueta);
+  --tag-padding: var(--space-4);
+  --tag-eyelet: 16px;
+
+  /* Marcas de producto (cada una con su forma única) */
+  --mark-oferta-bg: var(--ink-900);     /* tinta llena: SOLO oferta */
+  --mark-oferta-fg: var(--cream-50);
+  --mark-nuevo-border: var(--stroke-tinta) solid var(--ink-900); /* contorno: SOLO nuevo */
+
+  /* Campos de formulario */
+  --field-height: 3rem;         /* 48 en la tienda */
+  --field-height-admin: 2.5rem; /* 40 en el panel */
+  --field-bg: var(--surface-tag);
+  --field-border: var(--stroke-hair) solid var(--border-control);
+  --field-border-focus: var(--stroke-tinta) solid var(--border-strong);
+  --field-border-error: var(--stroke-tinta) solid var(--danger);
+
+  /* Panel */
+  --admin-sidebar-bg: var(--ink-900);
+  --admin-sidebar-fg: var(--cream-50);
+  --admin-sidebar-active: var(--blue-700);
+  --admin-bg: var(--cream-50);
+  --admin-surface: var(--white);
+  --admin-row-hover: var(--cream-100);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-press: 0ms;
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-drawer: 0ms;
+    --dur-momento: 0ms;
+  }
+}

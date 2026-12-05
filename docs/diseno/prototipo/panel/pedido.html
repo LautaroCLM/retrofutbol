@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es" data-raiz="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo — Panel · Pedido TRF-000130</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Big+Shoulders+Stencil+Display:wght@900&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../panel.css">
+<script src="../proto.js" defer></script>
+<script src="../panel.js" defer></script>
+</head>
+<body class="panel" data-seccion="Pedidos">
+<div class="marco">
+  <aside class="lado sobre-tinta" data-lado></aside>
+  <header class="barra-sup sobre-tinta" data-barra-sup></header>
+
+  <main class="principal"><div class="ancho">
+    <a class="volver-a" href="#"><svg class="ico-sm" aria-hidden="true"><use href="../iconos.svg#chevron-izq"/></svg>Pedidos</a>
+    <div class="encabezado">
+      <h1>Pedido <span class="num-tab">TRF-000130</span></h1>
+      <span class="estado e-pago"><svg class="ico-sm" aria-hidden="true"><use href="../iconos.svg#check"/></svg>Pagado</span>
+      <div class="acciones"><button class="btn btn-primario">Pasar a preparación</button></div>
+    </div>
+
+    <ol class="recorrido" aria-label="Recorrido del pedido">
+      <li data-hecho>Recibido</li><li data-hecho aria-current="step">Pagado</li><li>En preparación</li><li>Despachado</li><li>Entregado</li>
+    </ol>
+
+    <div class="columnas">
+      <div class="pila">
+        <section class="hoja" aria-labelledby="prod">
+          <div class="hoja-cab"><h2 id="prod">Productos</h2></div>
+          <div class="tabla-scroll"><table class="tabla">
+            <thead><tr><th scope="col">Producto</th><th scope="col">Talle</th><th scope="col" class="num">Cant.</th><th scope="col" class="num">Precio</th><th scope="col" class="num">Subtotal</th></tr></thead>
+            <tbody>
+              <tr><td><a href="producto.html">Boca Juniors 1981 Titular</a><br><span class="muted">BOC81-M</span></td><td>M</td><td class="num">1</td><td class="num">$ 85.000</td><td class="num">$ 85.000</td></tr>
+              <tr><td><a href="producto.html">Argentina 1986 Titular</a><br><span class="muted">ARG86-L</span></td><td>L</td><td class="num">1</td><td class="num">$ 92.000</td><td class="num">$ 92.000</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td colspan="4">Subtotal</td><td class="num">$ 177.000</td></tr>
+              <tr><td colspan="4">Envío Correo Argentino a sucursal</td><td class="num">A definir (D3b)</td></tr>
+              <tr><th colspan="4" scope="row" style="font-size:var(--admin-type-h3)">Total</th><td class="num" style="font:900 var(--admin-type-h2)/1 var(--font-display)">$ 177.000</td></tr>
+            </tfoot>
+          </table></div>
+          <p class="muted" style="padding:0 var(--space-4) var(--space-4)">Precios guardados al momento de la compra: no cambian si editás el producto.</p>
+        </section>
+
+        <section class="hoja" aria-labelledby="ent">
+          <div class="hoja-cab"><h2 id="ent">Entrega</h2></div>
+          <div class="hoja-cuerpo">
+            <dl class="dato-lista"><dt>Método</dt><dd>Correo Argentino a sucursal</dd><dt>Sucursal</dt><dd>Dato de la integración (pendiente)</dd><dt>Código postal</dt><dd class="num-tab">1405</dd></dl>
+            <div class="grilla-campos" style="margin-top:var(--space-4)">
+              <div class="campo"><label for="seg">Código de seguimiento</label><input class="control" id="seg" placeholder="Se completa al despachar" disabled aria-describedby="seg-a"><p class="ayuda" id="seg-a">Se habilita cuando el pedido pasa a preparación.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="hoja" aria-labelledby="hist">
+          <div class="hoja-cab"><h2 id="hist">Historial</h2></div>
+          <div class="hoja-cuerpo">
+            <ol class="historial">
+              <li>Pago aprobado por Mercado Pago<small>Hoy, 14:02. Automático</small></li>
+              <li>Pedido recibido. Stock reservado<small>Hoy, 13:58. Automático</small></li>
+            </ol>
+          </div>
+        </section>
+      </div>
+
+      <div class="pila">
+        <section class="hoja" aria-labelledby="cli">
+          <div class="hoja-cab"><h2 id="cli">Cliente</h2></div>
+          <div class="hoja-cuerpo">
+            <p style="font-weight:700">Nombre del cliente</p>
+            <p class="muted">cliente@correo.com</p>
+            <p class="muted num-tab">11 0000-0000</p>
+            <a class="btn btn-secundario btn-ancho" href="#" style="margin-top:var(--space-3)"><svg class="ico-sm" aria-hidden="true"><use href="../iconos.svg#whatsapp"/></svg>Escribir por WhatsApp</a>
+            <p class="muted" style="margin-top:var(--space-2)">Primer pedido de este cliente.</p>
+          </div>
+        </section>
+        <section class="hoja" aria-labelledby="pag">
+          <div class="hoja-cab"><h2 id="pag">Pago</h2></div>
+          <div class="hoja-cuerpo">
+            <dl class="dato-lista"><dt>Medio</dt><dd>Mercado Pago</dd><dt>Estado</dt><dd><span class="estado e-desp"><svg class="ico-sm" aria-hidden="true"><use href="../iconos.svg#check"/></svg>Aprobado</span></dd><dt>Operación</dt><dd class="num-tab">Número de MP</dd><dt>Monto</dt><dd class="num-tab">$ 177.000</dd></dl>
+          </div>
+        </section>
+        <section class="hoja" aria-labelledby="notas">
+          <div class="hoja-cab"><h2 id="notas">Notas internas</h2></div>
+          <div class="hoja-cuerpo"><div class="campo"><label class="sr" for="nota">Nota interna</label><textarea class="control" id="nota" rows="3" placeholder="Solo las ve el equipo"></textarea></div>
+            <button class="btn btn-secundario" style="margin-top:var(--space-2)">Guardar nota</button></div>
+        </section>
+        <button class="btn-texto" style="color:var(--danger);justify-self:start">Cancelar pedido y devolver stock</button>
+      </div>
+    </div>
+    <p class="nota-proto" style="color:var(--text-muted);margin-top:var(--space-6)">Prototipo: pedido y cliente ilustrativos.</p>
+  </div></main>
+
+  <nav class="nav-inf sobre-tinta" aria-label="Panel" data-nav-inf></nav>
+</div>
+</body>
+</html>

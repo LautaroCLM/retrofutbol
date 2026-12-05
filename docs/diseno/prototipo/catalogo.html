@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo — Catálogo · Todo Retro Fútbol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Big+Shoulders+Stencil+Display:wght@900&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="tienda.css">
+<link rel="stylesheet" href="tienda-flujos.css">
+<script src="tienda-marco.js" defer></script>
+<script src="proto.js" defer></script>
+<script src="tienda.js" defer></script>
+</head>
+<body class="tienda">
+<header data-cartel="Catálogo"></header>
+
+<main>
+  <div class="contenedor">
+    <ol class="migas" aria-label="Estás en"><li><a href="index.html">Inicio</a></li><li aria-current="page">Catálogo</li></ol>
+    <div class="catalogo-cabeza">
+      <h1 class="titulo-pagina display">Década del 80</h1>
+      <p class="muted num-tab">18 camisetas</p>
+    </div>
+    <nav class="casilleros" id="epocas" aria-label="Época">
+      <a class="casillero" href="#"><i></i><i></i><i></i>Todas</a>
+      <a class="casillero" href="#"><i></i><i></i><i></i>70s</a>
+      <a class="casillero" href="#" aria-current="page"><i></i><i></i><i></i>80s</a>
+      <a class="casillero" href="#"><i></i><i></i><i></i>90s</a>
+      <a class="casillero" href="#"><i></i><i></i><i></i>00s</a>
+    </nav>
+  </div>
+
+  <div class="barra-herramientas sobre-tinta">
+    <div class="contenedor">
+      <button class="btn js-filtrar" data-abrir="filtros"><svg class="ico-sm" aria-hidden="true"><use href="iconos.svg#filtro"/></svg>Filtrar (2)</button>
+      <label class="sr" for="orden">Ordenar</label>
+      <select id="orden"><option>Más nuevas</option><option>Más vendidas</option><option>Menor precio</option><option>Mayor precio</option><option>Más antiguas</option></select>
+    </div>
+  </div>
+
+  <div class="contenedor catalogo">
+    <aside class="filtros-lateral" aria-label="Filtros" data-filtros></aside>
+    <section aria-label="Resultados">
+      <div class="chips" aria-label="Filtros aplicados">
+        <button class="chip">80s<svg class="ico-sm" aria-hidden="true"><use href="iconos.svg#cerrar"/></svg><span class="sr">Quitar</span></button>
+        <button class="chip">Talle M<svg class="ico-sm" aria-hidden="true"><use href="iconos.svg#cerrar"/></svg><span class="sr">Quitar</span></button>
+        <button class="btn-texto" style="font-size:var(--type-text-sm)">Limpiar todo</button>
+      </div>
+      <ul class="estante" data-estante="todas"></ul>
+      <div class="mas-resultados">
+        <p class="num-tab">Mostrando 12 de 18</p>
+        <button class="btn btn-secundario">Ver más camisetas</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog id="filtros" class="lateral" aria-labelledby="filtros-t">
+  <div class="lateral-cabeza"><h2 id="filtros-t" class="display">Filtrar</h2>
+    <button class="btn-icono" data-cerrar aria-label="Cerrar filtros"><svg class="ico"><use href="iconos.svg#cerrar"/></svg></button></div>
+  <div class="lateral-cuerpo" data-filtros></div>
+  <div class="lateral-pie"><div class="fila-botones">
+    <button class="btn btn-secundario">Limpiar</button>
+    <button class="btn btn-primario" data-cerrar>Ver 18 camisetas</button></div></div>
+</dialog>
+
+<template id="tpl-filtros">
+  <form class="filtros" onsubmit="return false">
+    <fieldset><legend>Época</legend><div class="opciones">
+      <label><input type="checkbox">70s<span>14</span></label>
+      <label><input type="checkbox" checked>80s<span>52</span></label>
+      <label><input type="checkbox">90s<span>61</span></label>
+      <label><input type="checkbox">00s<span>23</span></label></div></fieldset>
+    <fieldset><legend>Categoría</legend><div class="opciones">
+      <label><input type="checkbox">Clubes argentinos<span>78</span></label>
+      <label><input type="checkbox">Clubes del mundo<span>31</span></label>
+      <label><input type="checkbox">Selecciones<span>41</span></label></div></fieldset>
+    <fieldset><legend>Talle</legend><div class="talles">
+      <button type="button" class="talle" aria-pressed="false">S</button>
+      <button type="button" class="talle" aria-pressed="true">M</button>
+      <button type="button" class="talle" aria-pressed="false">L</button>
+      <button type="button" class="talle" aria-pressed="false">XL</button></div></fieldset>
+    <fieldset><legend>Equipo</legend>
+      <div class="campo" style="clear:both;margin-bottom:var(--space-2)"><label class="sr" for="eq">Buscar equipo</label><input class="control" id="eq" placeholder="Buscar equipo"></div>
+      <div class="opciones">
+        <label><input type="checkbox">Boca Juniors<span>9</span></label>
+        <label><input type="checkbox">River Plate<span>8</span></label>
+        <label><input type="checkbox">Argentina<span>7</span></label>
+        <label><input type="checkbox">Independiente<span>5</span></label></div></fieldset>
+    <fieldset><legend>Tipo</legend><div class="opciones">
+      <label><input type="checkbox">Titular<span>38</span></label>
+      <label><input type="checkbox">Suplente<span>11</span></label>
+      <label><input type="checkbox">Arquero<span>3</span></label></div></fieldset>
+    <fieldset><legend>Precio</legend><div class="rango">
+      <div class="campo"><label for="pmin">Desde</label><input class="control num-tab" id="pmin" inputmode="numeric" placeholder="$ 0"></div>
+      <div class="campo"><label for="pmax">Hasta</label><input class="control num-tab" id="pmax" inputmode="numeric" placeholder="$ 120.000"></div></div></fieldset>
+    <fieldset><label class="interruptor" for="stock">Solo con stock<input type="checkbox" id="stock" checked></label></fieldset>
+  </form>
+</template>
+
+<footer data-pie></footer>
+</body>
+</html>

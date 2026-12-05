@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRF · Muestrario tipográfico — La Utilería</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wdth,wght@50..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Graduate&family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  :root{--tinta:#0F0F0F;--azulejo:#F3EDDD;--blanco:#FAF8F3;--azul:#4A86B0;--azul-prof:#2B5F86;--gris:#55524A}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--azulejo);color:var(--tinta);font-family:'Hanken Grotesk',system-ui,sans-serif;
+    background-image:linear-gradient(rgba(15,15,15,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(15,15,15,.06) 1px,transparent 1px);background-size:46px 46px}
+  .cartel{background:var(--tinta);color:var(--blanco);padding:18px 20px}
+  .cartel h1{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:32px;line-height:1}
+  .cartel p{max-width:70ch;margin-top:6px;font-size:15px;color:#D9D4C7}
+  .opciones{display:grid;gap:28px;padding:24px 16px 48px;max-width:1320px;margin:0 auto}
+  @media (min-width:1080px){.opciones{grid-template-columns:repeat(3,1fr)}}
+
+  /* Cada opción define sus tres voces */
+  .a{--num:'Big Shoulders Stencil Display',Impact,sans-serif;--num-w:900;--nom:'Big Shoulders Display',Impact,sans-serif;--nom-w:900;--nom-s:normal;--txt:'Hanken Grotesk',system-ui,sans-serif}
+  .b{--num:'Saira Stencil One',Impact,sans-serif;--num-w:400;--nom:'Saira',Impact,sans-serif;--nom-w:800;--nom-s:62%;--txt:'Saira',system-ui,sans-serif}
+  .c{--num:'Graduate',Georgia,serif;--num-w:400;--nom:'Archivo',Impact,sans-serif;--nom-w:900;--nom-s:106%;--txt:'Archivo',system-ui,sans-serif}
+
+  .c .nombre{font-size:28px}
+  .c .precio{font-size:24px}
+  .opcion{font-family:var(--txt)}
+  .rotulo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:3px solid var(--tinta);padding-bottom:8px;margin-bottom:14px}
+  .rotulo h2{font-family:var(--nom);font-weight:var(--nom-w);font-stretch:var(--nom-s);font-size:28px;line-height:1}
+  .rotulo span{font-size:13px;color:var(--gris);text-align:right}
+  .gancho{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:12px;border-top:7px solid var(--tinta);padding-top:12px}
+  .numero{font-family:var(--num);font-weight:var(--num-w);font-size:112px;line-height:.82}
+  .numero small{display:block;font-family:var(--txt);font-size:13px;font-weight:600;line-height:1.2;margin-top:8px}
+  .etiqueta{position:relative;background:var(--blanco);border:2px solid var(--tinta);border-radius:4px;padding:16px;margin-top:22px}
+  .etiqueta::before{content:"";position:absolute;top:-9px;left:50%;width:16px;height:16px;margin-left:-8px;border:2px solid var(--tinta);border-radius:50%;background:var(--azulejo)}
+  .fila{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+  .nombre{font-family:var(--nom);font-weight:var(--nom-w);font-stretch:var(--nom-s);font-size:36px;line-height:.95;text-transform:uppercase}
+  .meta{font-size:15px;font-weight:600;margin-top:4px}
+  .precio{font-family:var(--nom);font-weight:var(--nom-w);font-stretch:var(--nom-s);font-size:30px;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+  .precio s{display:block;font-family:var(--txt);font-weight:400;font-size:13px;color:var(--gris)}
+  .talles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 12px}
+  .talles button{height:46px;border:2px solid var(--tinta);background:var(--blanco);border-radius:3px;font-family:var(--num);font-weight:var(--num-w);font-size:22px;color:var(--tinta)}
+  .talles .sel{background:var(--azul-prof);border-color:var(--azul-prof);color:var(--blanco)}
+  .talles .off{color:#9A968C;border-color:#C9C4B8;text-decoration:line-through}
+  .agregar{width:100%;height:52px;border:0;border-radius:3px;background:var(--azul-prof);color:var(--blanco);font-family:var(--txt);font-weight:700;font-size:17px}
+  .texto{margin-top:14px;font-size:16px;line-height:1.55;max-width:60ch}
+  .planilla{width:100%;border-collapse:collapse;margin-top:18px;background:var(--blanco);border:2px solid var(--tinta);font-size:14px}
+  .planilla caption{caption-side:top;text-align:left;font-weight:600;font-size:13px;padding-bottom:6px}
+  .planilla th{background:var(--tinta);color:var(--blanco);text-align:left;font-weight:600;padding:8px 10px}
+  .planilla td{padding:9px 10px;border-top:1px solid #D9D4C7;font-variant-numeric:tabular-nums}
+  .planilla td:first-child{font-family:var(--num);font-weight:var(--num-w);font-size:20px}
+  .planilla .ult{font-weight:700}
+  .armarios{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:18px;background:var(--tinta);padding:10px 10px 0}
+  .puerta{height:84px;background:var(--azul);border-radius:3px 3px 0 0;padding:8px;position:relative}
+  .puerta i{display:block;height:4px;width:32px;background:var(--tinta);border-radius:2px;margin-bottom:5px}
+  .puerta span{position:absolute;left:8px;bottom:6px;font-family:var(--num);font-weight:var(--num-w);font-size:32px;line-height:1}
+  .panel{margin-top:18px;border:1px solid #C9C4B8;background:#FFF;font-size:14px}
+  .panel div{display:grid;grid-template-columns:1.2fr 1fr 1fr;padding:9px 10px;border-top:1px solid #E5E1D6;font-variant-numeric:tabular-nums}
+  .panel div:first-child{border-top:0;font-weight:600;background:#F6F4EE}
+  .nota{font-size:13px;color:var(--gris);margin-top:10px}
+</style>
+</head>
+<body>
+<header class="cartel">
+  <h1>Muestrario tipográfico · La Utilería</h1>
+  <p>Tres sistemas con tres voces cada uno: números de gancho (esténcil), nombres y precios (display) y texto de interfaz. Todas las fuentes son gratuitas (Google Fonts, licencia OFL). Productos, precios y textos son ilustrativos.</p>
+</header>
+
+<main class="opciones">
+  <section class="opcion a" aria-labelledby="ta">
+    <div class="rotulo"><h2 id="ta">A · Esténcil de cartel</h2><span>Big Shoulders Stencil · Big Shoulders Display · Hanken Grotesk</span></div>
+    <div class="gancho"><p class="numero">07<small>La de la semana</small></p></div>
+    <article class="etiqueta">
+      <div class="fila"><div><p class="nombre">Boca Juniors</p><p class="meta">1981 · Titular · Reedición</p></div><p class="precio">$ 85.000<s>antes $ 95.000</s></p></div>
+      <div class="talles"><button>S</button><button class="sel">M</button><button>L</button><button class="off" disabled>XL</button></div>
+      <button class="agregar">Agregar a la bolsa</button>
+    </article>
+    <p class="texto">Reedición de la titular del 81, con cuello redondo y la franja de siempre. Si dudás con el talle, escribinos y te asesoramos.</p>
+    <table class="planilla"><caption>Planilla del utilero (catálogo)</caption><thead><tr><th>N°</th><th>Camiseta</th><th>Talles</th><th>Precio</th></tr></thead><tbody><tr><td>07</td><td>Boca 1981</td><td>S M L</td><td>$ 85.000</td></tr><tr><td>12</td><td>Argentina 1986</td><td>M L XL</td><td>$ 92.000</td></tr><tr><td>23</td><td>Vélez 1994</td><td class="ult">Último: L</td><td>$ 78.000</td></tr></tbody></table>
+    <nav class="armarios"><a class="puerta"><i></i><i></i><span>70s</span></a><a class="puerta"><i></i><i></i><span>80s</span></a><a class="puerta"><i></i><i></i><span>90s</span></a><a class="puerta"><i></i><i></i><span>00s</span></a></nav>
+    <div class="panel"><div><span>Pedido</span><span>Estado</span><span>Total</span></div><div><span>TRF-000123</span><span>Pagado</span><span>$ 177.000</span></div><div><span>TRF-000124</span><span>Por preparar</span><span>$ 85.000</span></div></div>
+    <p class="nota">Cartelería urbana con esténcil auténtico: la más fiel al boceto elegido. Riesgo: la condensada en mayúsculas puede sentirse fría si se abusa.</p>
+  </section>
+
+  <section class="opcion b" aria-labelledby="tb">
+    <div class="rotulo"><h2 id="tb">B · Una sola familia</h2><span>Saira Stencil One · Saira (condensada a normal)</span></div>
+    <div class="gancho"><p class="numero">07<small>La de la semana</small></p></div>
+    <article class="etiqueta">
+      <div class="fila"><div><p class="nombre">Boca Juniors</p><p class="meta">1981 · Titular · Reedición</p></div><p class="precio">$ 85.000<s>antes $ 95.000</s></p></div>
+      <div class="talles"><button>S</button><button class="sel">M</button><button>L</button><button class="off" disabled>XL</button></div>
+      <button class="agregar">Agregar a la bolsa</button>
+    </article>
+    <p class="texto">Reedición de la titular del 81, con cuello redondo y la franja de siempre. Si dudás con el talle, escribinos y te asesoramos.</p>
+    <table class="planilla"><caption>Planilla del utilero (catálogo)</caption><thead><tr><th>N°</th><th>Camiseta</th><th>Talles</th><th>Precio</th></tr></thead><tbody><tr><td>07</td><td>Boca 1981</td><td>S M L</td><td>$ 85.000</td></tr><tr><td>12</td><td>Argentina 1986</td><td>M L XL</td><td>$ 92.000</td></tr><tr><td>23</td><td>Vélez 1994</td><td class="ult">Último: L</td><td>$ 78.000</td></tr></tbody></table>
+    <nav class="armarios"><a class="puerta"><i></i><i></i><span>70s</span></a><a class="puerta"><i></i><i></i><span>80s</span></a><a class="puerta"><i></i><i></i><span>90s</span></a><a class="puerta"><i></i><i></i><span>00s</span></a></nav>
+    <div class="panel"><div><span>Pedido</span><span>Estado</span><span>Total</span></div><div><span>TRF-000123</span><span>Pagado</span><span>$ 177.000</span></div><div><span>TRF-000124</span><span>Por preparar</span><span>$ 85.000</span></div></div>
+    <p class="nota">Una superfamilia con eje de ancho: máxima coherencia y menos peso de carga. Riesgo: su tono técnico (de automovilismo) es menos de cancha.</p>
+  </section>
+
+  <section class="opcion c" aria-labelledby="tc">
+    <div class="rotulo"><h2 id="tc">C · Dorsal atlético</h2><span>Graduate · Archivo (expandida y normal)</span></div>
+    <div class="gancho"><p class="numero">07<small>La de la semana</small></p></div>
+    <article class="etiqueta">
+      <div class="fila"><div><p class="nombre">Boca Juniors</p><p class="meta">1981 · Titular · Reedición</p></div><p class="precio">$ 85.000<s>antes $ 95.000</s></p></div>
+      <div class="talles"><button>S</button><button class="sel">M</button><button>L</button><button class="off" disabled>XL</button></div>
+      <button class="agregar">Agregar a la bolsa</button>
+    </article>
+    <p class="texto">Reedición de la titular del 81, con cuello redondo y la franja de siempre. Si dudás con el talle, escribinos y te asesoramos.</p>
+    <table class="planilla"><caption>Planilla del utilero (catálogo)</caption><thead><tr><th>N°</th><th>Camiseta</th><th>Talles</th><th>Precio</th></tr></thead><tbody><tr><td>07</td><td>Boca 1981</td><td>S M L</td><td>$ 85.000</td></tr><tr><td>12</td><td>Argentina 1986</td><td>M L XL</td><td>$ 92.000</td></tr><tr><td>23</td><td>Vélez 1994</td><td class="ult">Último: L</td><td>$ 78.000</td></tr></tbody></table>
+    <nav class="armarios"><a class="puerta"><i></i><i></i><span>70s</span></a><a class="puerta"><i></i><i></i><span>80s</span></a><a class="puerta"><i></i><i></i><span>90s</span></a><a class="puerta"><i></i><i></i><span>00s</span></a></nav>
+    <div class="panel"><div><span>Pedido</span><span>Estado</span><span>Total</span></div><div><span>TRF-000123</span><span>Pagado</span><span>$ 177.000</span></div><div><span>TRF-000124</span><span>Por preparar</span><span>$ 85.000</span></div></div>
+    <p class="nota">Números de dorsal con remates, en diálogo con el monograma TRF. Riesgo: pierde el esténcil (el gesto de la utilería) y Graduate tiene un solo peso.</p>
+  </section>
+</main>
+</body>
+</html>

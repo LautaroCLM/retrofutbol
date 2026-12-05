@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo — Finalizar compra · Todo Retro Fútbol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Big+Shoulders+Stencil+Display:wght@900&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="tienda.css">
+<link rel="stylesheet" href="tienda-flujos.css">
+<script src="tienda-marco.js" defer></script>
+<script src="proto.js" defer></script>
+<script src="tienda.js" defer></script>
+</head>
+<body class="tienda" data-sin-bolsa>
+<header data-cartel="simple"></header>
+
+<main class="contenedor compra">
+  <details class="resumen" open>
+    <summary>Tu pedido (2)<b class="num-tab">$ 177.000</b><svg class="ico-sm" aria-hidden="true"><use href="iconos.svg#chevron-abajo"/></svg></summary>
+    <div class="resumen-cuerpo">
+      <div class="renglon"><div class="renglon-foto" data-kit="boca" data-percha></div><div><h3>Boca Juniors 1981</h3><p>Talle M. 1 unidad</p></div><p class="renglon-precio num-tab">$ 85.000</p></div>
+      <div class="renglon"><div class="renglon-foto" data-kit="argentina" data-percha></div><div><h3>Argentina 1986</h3><p>Talle L. 1 unidad</p></div><p class="renglon-precio num-tab">$ 92.000</p></div>
+      <dl class="cuentas">
+        <dt>Subtotal</dt><dd>$ 177.000</dd>
+        <dt>Envío a sucursal</dt><dd>A definir (D3b)</dd>
+        <dt class="final">Total</dt><dd class="final">$ 177.000</dd>
+      </dl>
+    </div>
+  </details>
+
+  <form class="campos" style="gap:var(--space-10)" onsubmit="location.href='confirmacion.html';return false" novalidate>
+    <h1 class="titulo-pagina display">Finalizar compra</h1>
+
+    <fieldset class="paso"><legend><span class="stencil">1</span><span class="display">Contacto</span></legend>
+      <div class="campos">
+        <div class="campo"><label for="nom">Nombre y apellido</label><input class="control" id="nom" autocomplete="name"></div>
+        <div class="campo" data-error><label for="mail">Email</label><input class="control" id="mail" type="email" autocomplete="email" value="juan@correo" aria-invalid="true" aria-describedby="mail-e">
+          <p class="error" id="mail-e"><svg class="ico-sm" aria-hidden="true"><use href="iconos.svg#alerta"/></svg>Revisá el email: le falta el dominio (por ejemplo, .com).</p></div>
+        <div class="campo"><label for="tel">WhatsApp</label><input class="control" id="tel" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="tel-a"><p class="ayuda" id="tel-a">Con código de área, sin 0 ni 15. Lo usamos solo para coordinar tu pedido.</p></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="paso"><legend><span class="stencil">2</span><span class="display">Entrega</span></legend>
+      <label class="opcion"><input type="radio" name="entrega" value="domicilio"><svg class="ico" aria-hidden="true"><use href="iconos.svg#camion"/></svg><span><b>Correo Argentino a domicilio</b><small>Llega en días hábiles según tu zona</small></span><span class="costo">A definir</span></label>
+      <label class="opcion"><input type="radio" name="entrega" value="sucursal" checked><svg class="ico" aria-hidden="true"><use href="iconos.svg#stock"/></svg><span><b>Correo Argentino a sucursal</b><small>Retirás en la sucursal que elijas</small></span><span class="costo">A definir</span></label>
+      <label class="opcion"><input type="radio" name="entrega" value="retiro"><svg class="ico" aria-hidden="true"><use href="iconos.svg#local"/></svg><span><b>Retiro en persona</b><small>Coordinamos por WhatsApp</small></span><span class="costo">Sin costo</span></label>
+      <div class="subcampos sub-domicilio campos">
+        <div class="campos-2"><div class="campo"><label for="cp">Código postal</label><input class="control" id="cp" inputmode="numeric" autocomplete="postal-code"></div>
+          <div class="campo"><label for="prov">Provincia</label><select class="control" id="prov"><option>Buenos Aires</option><option>CABA</option><option>Córdoba</option><option>Santa Fe</option></select></div></div>
+        <div class="campo"><label for="calle">Calle y número</label><input class="control" id="calle" autocomplete="street-address"></div>
+        <div class="campos-2"><div class="campo"><label for="piso">Piso y depto. <span class="muted">(opcional)</span></label><input class="control" id="piso"></div>
+          <div class="campo"><label for="loc">Localidad</label><input class="control" id="loc" autocomplete="address-level2"></div></div>
+      </div>
+      <div class="subcampos sub-sucursal campos">
+        <div class="campos-2"><div class="campo"><label for="cp2">Código postal</label><input class="control" id="cp2" inputmode="numeric" value="1405"></div>
+          <div class="campo"><label for="suc">Sucursal</label><select class="control" id="suc"><option>Elegí con tu código postal</option></select></div></div>
+        <p class="ayuda muted" style="font-size:var(--type-text-xs)">El listado de sucursales y el costo dependen de la integración con Correo Argentino (pendiente).</p>
+      </div>
+      <div class="subcampos sub-retiro"><p class="nota">El lugar y los horarios de retiro se definen en D3b. Te escribimos por WhatsApp para coordinar.</p></div>
+    </fieldset>
+
+    <fieldset class="paso"><legend><span class="stencil">3</span><span class="display">Pago</span></legend>
+      <label class="opcion"><input type="radio" name="pago" checked><svg class="ico" aria-hidden="true"><use href="iconos.svg#tarjeta"/></svg><span><b>Mercado Pago</b><small>Tarjeta, dinero en cuenta o efectivo. Te llevamos a Mercado Pago para pagar.</small></span><span></span></label>
+      <label class="opcion"><input type="radio" name="pago"><svg class="ico" aria-hidden="true"><use href="iconos.svg#banco"/></svg><span><b>Transferencia bancaria</b><small>Te mostramos los datos al confirmar. Reservamos el stock por un plazo (D5).</small></span><span></span></label>
+      <label class="opcion"><input type="radio" name="pago" disabled><svg class="ico" aria-hidden="true"><use href="iconos.svg#local"/></svg><span><b>Efectivo al retirar</b><small>Disponible solo con retiro en persona</small></span><span></span></label>
+    </fieldset>
+
+    <div class="campos">
+      <label class="legal-check"><input type="checkbox">Acepto los <a href="#">términos y condiciones</a> y la <a href="#">política de privacidad</a>.</label>
+      <button class="btn btn-primario btn-ancho">Confirmar pedido</button>
+      <p class="muted" style="font-size:var(--type-text-xs);text-align:center">El precio y el stock se vuelven a verificar al confirmar.</p>
+    </div>
+  </form>
+</main>
+</body>
+</html>

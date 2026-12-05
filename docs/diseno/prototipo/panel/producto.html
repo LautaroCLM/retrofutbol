@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es" data-raiz="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo — Panel · Editar producto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Big+Shoulders+Stencil+Display:wght@900&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../tienda.css">
+<link rel="stylesheet" href="../panel.css">
+<script src="../proto.js" defer></script>
+<script src="../panel.js" defer></script>
+</head>
+<body class="panel" data-seccion="Productos">
+<div class="marco">
+  <aside class="lado sobre-tinta" data-lado></aside>
+  <header class="barra-sup sobre-tinta" data-barra-sup></header>
+
+  <main class="principal"><div class="ancho">
+    <a class="volver-a" href="#"><svg class="ico-sm" aria-hidden="true"><use href="../iconos.svg#chevron-izq"/></svg>Productos</a>
+    <div class="encabezado">
+      <h1>Boca Juniors 1981 Titular</h1>
+      <span class="estado e-desp"><svg class="ico-sm" aria-hidden="true"><use href="../iconos.svg#check"/></svg>Publicado</span>
+      <div class="acciones">
+        <a class="btn btn-secundario" href="../ficha.html"><svg class="ico-sm" aria-hidden="true"><use href="../iconos.svg#ojo"/></svg>Ver en la tienda</a>
+        <button class="btn btn-secundario"><svg class="ico-sm" aria-hidden="true"><use href="../iconos.svg#duplicar"/></svg>Duplicar</button>
+      </div>
+    </div>
+
+    <form class="columnas" data-editor onsubmit="return false" novalidate>
+      <div class="hoja">
+        <section class="seccion-ed" aria-labelledby="s-fotos">
+          <h2 id="s-fotos">Fotos</h2>
+          <div class="fotos">
+            <div class="foto" data-kit="boca"><span class="agarre" aria-hidden="true"><svg class="ico-sm"><use href="../iconos.svg#arrastrar"/></svg></span><span class="portada">Portada</span></div>
+            <div class="foto" data-kit="boca"><span class="agarre" aria-hidden="true"><svg class="ico-sm"><use href="../iconos.svg#arrastrar"/></svg></span></div>
+            <div class="foto"><span class="agarre" aria-hidden="true"><svg class="ico-sm"><use href="../iconos.svg#arrastrar"/></svg></span><span class="muted" style="font-size:12px;text-align:center">Escudo</span></div>
+            <label class="foto foto-sumar"><svg class="ico" aria-hidden="true" style="margin:0 auto"><use href="../iconos.svg#camara"/></svg>Sacar o subir fotos<input type="file" accept="image/*" multiple class="sr"></label>
+          </div>
+          <p class="muted" style="margin-top:var(--space-2)">Formato vertical 4:5. Se comprimen antes de subir. Arrastrá para ordenar; la primera es la portada.</p>
+        </section>
+
+        <section class="seccion-ed" aria-labelledby="s-datos">
+          <h2 id="s-datos">Datos</h2>
+          <div class="grilla-campos">
+            <div class="campo"><label for="equipo">Equipo</label><select class="control" id="equipo"><option>Boca Juniors</option><option>River Plate</option><option>Argentina</option></select></div>
+            <div class="campo"><label for="temp">Temporada</label><input class="control num-tab" id="temp" value="1981" inputmode="numeric"></div>
+            <div class="campo"><label for="tipo">Tipo</label><select class="control" id="tipo"><option>Titular</option><option>Suplente</option><option>Arquero</option></select></div>
+            <div class="campo"><label for="cat">Categoría</label><select class="control" id="cat"><option>Clubes argentinos</option><option>Clubes del mundo</option><option>Selecciones</option></select></div>
+            <div class="campo entero"><label for="molde">Guía de talles</label><select class="control" id="molde" aria-describedby="molde-a"><option>Molde clásico manga corta</option><option>Molde manga larga</option></select><p class="ayuda" id="molde-a">Las medidas se cargan una vez por molde y se muestran en todas sus camisetas.</p></div>
+          </div>
+        </section>
+
+        <section class="seccion-ed" aria-labelledby="s-precio">
+          <h2 id="s-precio">Precio</h2>
+          <div class="grilla-campos">
+            <div class="campo"><label for="precio">Precio</label><input class="control num-tab" id="precio" value="85000" inputmode="numeric"></div>
+            <div class="campo"><label for="antes">Precio anterior <span class="muted">(opcional)</span></label><input class="control num-tab" id="antes" value="95000" inputmode="numeric"></div>
+          </div>
+          <p class="oferta-calc" data-oferta aria-live="polite"></p>
+        </section>
+
+        <section class="seccion-ed" aria-labelledby="s-stock">
+          <h2 id="s-stock">Talles y stock</h2>
+          <div class="tabla-scroll">
+            <table class="tabla stock-tabla">
+              <thead><tr><th scope="col">Talle</th><th scope="col">Código</th><th scope="col">Stock</th><th scope="col">Precio propio</th><th scope="col">Activo</th></tr></thead>
+              <tbody>
+                <tr><td class="talle-cel">S</td><td class="muted">BOC81-S</td><td><span class="paso-num"><button type="button" data-paso="-1" aria-label="Restar uno a S"><svg class="ico-sm"><use href="../iconos.svg#menos"/></svg></button><input value="3" aria-label="Stock S" inputmode="numeric"><button type="button" data-paso="1" aria-label="Sumar uno a S"><svg class="ico-sm"><use href="../iconos.svg#mas"/></svg></button></span><span class="aviso-stock">Stock bajo</span></td><td><input class="control" style="width:120px" placeholder="Igual al general" aria-label="Precio propio S"></td><td><input type="checkbox" checked aria-label="S activo"></td></tr>
+                <tr><td class="talle-cel">M</td><td class="muted">BOC81-M</td><td><span class="paso-num"><button type="button" data-paso="-1" aria-label="Restar uno a M"><svg class="ico-sm"><use href="../iconos.svg#menos"/></svg></button><input value="2" aria-label="Stock M" inputmode="numeric"><button type="button" data-paso="1" aria-label="Sumar uno a M"><svg class="ico-sm"><use href="../iconos.svg#mas"/></svg></button></span><span class="aviso-stock">Stock bajo</span></td><td><input class="control" style="width:120px" placeholder="Igual al general" aria-label="Precio propio M"></td><td><input type="checkbox" checked aria-label="M activo"></td></tr>
+                <tr class="stock-bajo"><td class="talle-cel">L</td><td class="muted">BOC81-L</td><td><span class="paso-num"><button type="button" data-paso="-1" aria-label="Restar uno a L"><svg class="ico-sm"><use href="../iconos.svg#menos"/></svg></button><input value="1" aria-label="Stock L" inputmode="numeric"><button type="button" data-paso="1" aria-label="Sumar uno a L"><svg class="ico-sm"><use href="../iconos.svg#mas"/></svg></button></span><span class="aviso-stock">Stock bajo</span></td><td><input class="control" style="width:120px" placeholder="Igual al general" aria-label="Precio propio L"></td><td><input type="checkbox" checked aria-label="L activo"></td></tr>
+                <tr class="stock-bajo"><td class="talle-cel">XL</td><td class="muted">BOC81-XL</td><td><span class="paso-num"><button type="button" data-paso="-1" aria-label="Restar uno a XL"><svg class="ico-sm"><use href="../iconos.svg#menos"/></svg></button><input value="0" aria-label="Stock XL" inputmode="numeric"><button type="button" data-paso="1" aria-label="Sumar uno a XL"><svg class="ico-sm"><use href="../iconos.svg#mas"/></svg></button></span><span class="aviso-stock">Stock bajo</span></td><td><input class="control" style="width:120px" placeholder="Igual al general" aria-label="Precio propio XL"></td><td><input type="checkbox" checked aria-label="XL activo"></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="display:flex;justify-content:space-between;align-items:center;margin-top:var(--space-3)"><button type="button" class="btn-texto">Agregar talle</button><span class="muted">Cada cambio queda registrado en el historial de stock.</span></p>
+        </section>
+
+        <section class="seccion-ed" aria-labelledby="s-desc">
+          <h2 id="s-desc">Descripción</h2>
+          <div class="campo"><textarea class="control" id="desc" aria-labelledby="s-desc" rows="4">Reedición nueva de la camiseta titular de 1981. Texto a completar por la tienda.</textarea></div>
+          <details style="margin-top:var(--space-4)"><summary style="font-weight:700;cursor:pointer">Cómo aparece en Google</summary>
+            <div class="grilla-campos" style="margin-top:var(--space-3)">
+              <div class="campo entero"><label for="seo-t">Título</label><input class="control" id="seo-t" value="Camiseta Boca Juniors 1981 titular retro"></div>
+              <div class="campo entero"><label for="seo-d">Texto bajo el título</label><textarea class="control" id="seo-d" rows="2"></textarea></div>
+            </div></details>
+        </section>
+      </div>
+
+      <div class="pila">
+        <section class="hoja seccion-ed" aria-labelledby="s-vis">
+          <h2 id="s-vis">Visibilidad</h2>
+          <div class="opciones" style="display:grid;gap:var(--space-2)">
+            <label style="display:flex;gap:var(--space-2)"><input type="radio" name="vis">Borrador</label>
+            <label style="display:flex;gap:var(--space-2)"><input type="radio" name="vis" checked>Publicado</label>
+            <label style="display:flex;gap:var(--space-2)"><input type="radio" name="vis">Oculto</label>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--border-subtle);margin:var(--space-4) 0">
+          <label style="display:flex;gap:var(--space-2)"><input type="checkbox" checked>Mostrar como "La de la semana"</label>
+          <label style="display:flex;gap:var(--space-2);margin-top:var(--space-2)"><input type="checkbox">Marcar como Nuevo</label>
+        </section>
+        <section class="hoja seccion-ed azulejo" aria-labelledby="s-prev">
+          <h2 id="s-prev">Así se ve en la tienda</h2>
+          <ul class="vista-previa" data-estante="todas" data-limite="1"></ul>
+        </section>
+      </div>
+    </form>
+
+    <div class="barra-guardar sobre-tinta">
+      <p>Sin cambios</p>
+      <button class="btn btn-secundario">Descartar</button>
+      <button class="btn btn-primario">Guardar</button>
+    </div>
+  </div></main>
+
+  <nav class="nav-inf sobre-tinta" aria-label="Panel" data-nav-inf></nav>
+</div>
+</body>
+</html>

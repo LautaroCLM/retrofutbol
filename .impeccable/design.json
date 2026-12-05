@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T00:00:00Z",
+  "title": "Design System: Todo Retro Fútbol",
+  "extensions": {
+    "colorMeta": {
+      "azul-profundo": { "role": "primary", "displayName": "Azul profundo de acción", "canonical": "#2B5F86", "tonalRamp": ["#122a3c", "#1F4766", "#2B5F86", "#3d73a0", "#6a96bb", "#9bbad4", "#DDE9F2", "#f1f6fa"] },
+      "azul-profundo-presionado": { "role": "primary", "displayName": "Azul profundo presionado", "canonical": "#1F4766" },
+      "azul-trf": { "role": "secondary", "displayName": "Azul TRF de firma", "canonical": "#4A86B0", "tonalRamp": ["#1c3448", "#2B5F86", "#3a729c", "#4A86B0", "#5B93BA", "#8bb3d0", "#bdd4e5", "#eaf2f8"] },
+      "azul-velo": { "role": "secondary", "displayName": "Velo azul", "canonical": "#DDE9F2" },
+      "tinta": { "role": "neutral", "displayName": "Tinta", "canonical": "#0F0F0F", "tonalRamp": ["#0F0F0F", "#3A3833", "#5E5A51", "#847F74", "#9A968C", "#C9C4B8", "#E5E1D6", "#FAF8F3"] },
+      "tinta-700": { "role": "neutral", "displayName": "Tinta 700" },
+      "tinta-500": { "role": "neutral", "displayName": "Tinta 500, texto secundario" },
+      "tinta-400": { "role": "neutral", "displayName": "Tinta 400, borde de control" },
+      "tinta-300": { "role": "neutral", "displayName": "Tinta 300, deshabilitado" },
+      "tinta-200": { "role": "neutral", "displayName": "Tinta 200, divisor" },
+      "tinta-100": { "role": "neutral", "displayName": "Tinta 100" },
+      "azulejo": { "role": "neutral", "displayName": "Azulejo crema", "canonical": "#F3EDDD", "tonalRamp": ["#5c564a", "#8f8775", "#bdb39c", "#d8cfb8", "#E8E0CB", "#F3EDDD", "#f7f3e8", "#FAF8F3"] },
+      "esmalte": { "role": "neutral", "displayName": "Blanco esmalte" },
+      "junta": { "role": "neutral", "displayName": "Junta del azulejo" },
+      "blanco-hoja": { "role": "neutral", "displayName": "Blanco de hoja (solo panel)" },
+      "rojo-peligro": { "role": "status", "displayName": "Rojo peligro" },
+      "rojo-peligro-suave": { "role": "status", "displayName": "Rojo peligro suave" },
+      "verde-exito": { "role": "status", "displayName": "Verde éxito" },
+      "verde-exito-suave": { "role": "status", "displayName": "Verde éxito suave" },
+      "ambar-aviso": { "role": "status", "displayName": "Ámbar aviso" },
+      "ambar-aviso-suave": { "role": "status", "displayName": "Ámbar aviso suave" }
+    },
+    "typographyMeta": {
+      "hook-number": { "displayName": "Número de gancho", "purpose": "Número del gancho en el primer pantallazo y la ficha; nunca menos de 112 px." },
+      "display-lg": { "displayName": "Display grande", "purpose": "Título de página; nombre en la etiqueta en escritorio." },
+      "display-md": { "displayName": "Display mediano", "purpose": "Nombre de la camiseta en la etiqueta del utilero." },
+      "display-sm": { "displayName": "Display chico", "purpose": "Títulos de estante, totales, pasos del checkout." },
+      "display-xs": { "displayName": "Display mínimo", "purpose": "Letras de talle, nombres y precios en grilla." },
+      "body": { "displayName": "Texto", "purpose": "Texto corrido de la tienda; mínimo 16 px." },
+      "body-sm": { "displayName": "Texto chico", "purpose": "Datos de etiqueta, ayudas, filas de planilla." },
+      "caption": { "displayName": "Leyenda", "purpose": "Solo leyendas, precio anterior y marcas." },
+      "label-button": { "displayName": "Botón", "purpose": "Texto de botones de la tienda." },
+      "admin-h1": { "displayName": "Panel h1", "purpose": "Título de pantalla del panel." },
+      "admin-h2": { "displayName": "Panel h2", "purpose": "Título de hoja del panel." },
+      "admin-body": { "displayName": "Panel texto", "purpose": "Tablas y formularios del panel, 14 px fijo." },
+      "admin-kpi": { "displayName": "Cifra KPI", "purpose": "Cifras del dashboard con números tabulares." }
+    },
+    "shadows": [
+      { "name": "overlay-panel", "value": "0 12px 32px rgb(15 15 15 / 0.22)", "purpose": "Solo capas flotantes del panel. Reservada: el prototipo aún no la usa." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Curva por defecto de la interfaz." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "Movimientos que salen y vuelven." },
+      { "name": "ease-drawer", "value": "cubic-bezier(0.32, 0.72, 0, 1)", "purpose": "Paneles laterales y hojas." },
+      { "name": "dur-press", "value": "120ms", "purpose": "Escala 0,97 al presionar." },
+      { "name": "dur-fast", "value": "160ms", "purpose": "Cambios de color y de borde." },
+      { "name": "dur-base", "value": "220ms", "purpose": "Barra de compra, camiseta en hover." },
+      { "name": "dur-drawer", "value": "280ms", "purpose": "Bolsa y filtros laterales." },
+      { "name": "dur-momento", "value": "520ms", "purpose": "Único momento: la etiqueta de despacho cae en la confirmación." },
+      { "name": "reduced-motion", "value": "0ms", "purpose": "Con prefers-reduced-motion todas las duraciones van a 0." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "container-max", "value": "1320px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal de la tienda: Agregar a la bolsa, Confirmar pedido.",
+      "html": "<button class=\"ds-btn ds-btn-primario\">Agregar a la bolsa</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 24px;border:0;border-radius:3px;font:700 18px/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:background-color 160ms ease,transform 120ms cubic-bezier(0.23,1,0.32,1)}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:3px solid #0F0F0F;outline-offset:2px}.ds-btn-primario{background:#2B5F86;color:#FAF8F3}.ds-btn-primario:hover{background:#1F4766}"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acción secundaria en esmalte con trazo interno de tinta.",
+      "html": "<button class=\"ds-btn2\">Seguir comprando</button>",
+      "css": ".ds-btn2{display:inline-flex;align-items:center;height:52px;padding:0 24px;border:0;border-radius:3px;background:#FAF8F3;color:#0F0F0F;box-shadow:inset 0 0 0 2px #0F0F0F;font:700 18px/1 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:background-color 160ms ease,transform 120ms cubic-bezier(0.23,1,0.32,1)}.ds-btn2:hover{background:#E8E0CB}.ds-btn2:active{transform:scale(.97)}.ds-btn2:focus-visible{outline:3px solid #0F0F0F;outline-offset:2px}"
+    },
+    {
+      "name": "Selector de talle",
+      "kind": "chip",
+      "refersTo": "size-option",
+      "description": "Cuatro talles en columnas fijas; elegido en azul profundo, agotado tachado.",
+      "html": "<div class=\"ds-talles\"><button class=\"ds-talle\">S</button><button class=\"ds-talle\" aria-pressed=\"true\">M</button><button class=\"ds-talle\">L</button><button class=\"ds-talle\" disabled>XL</button></div>",
+      "css": ".ds-talles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:320px}.ds-talle{height:46px;border:2px solid #0F0F0F;border-radius:3px;background:#FAF8F3;color:#0F0F0F;font:900 22px/1 'Big Shoulders Display',Impact,sans-serif;cursor:pointer;transition:background-color 160ms ease}.ds-talle:hover{background:#E8E0CB}.ds-talle:focus-visible{outline:3px solid #0F0F0F;outline-offset:2px}.ds-talle[aria-pressed=true]{background:#2B5F86;border-color:#2B5F86;color:#FAF8F3}.ds-talle[disabled]{border-color:#C9C4B8;color:#9A968C;text-decoration:line-through;background:transparent;cursor:not-allowed}"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Campo de formulario en esmalte; el foco engrosa el borde a tinta de 2 px.",
+      "html": "<label class=\"ds-campo\"><span>Código postal</span><input class=\"ds-control\" placeholder=\"1414\"></label>",
+      "css": ".ds-campo{display:grid;gap:4px;font:600 14px/1.4 'Hanken Grotesk',system-ui,sans-serif;color:#0F0F0F;max-width:320px}.ds-control{height:48px;padding:0 12px;background:#FAF8F3;border:1px solid #847F74;border-radius:3px;font:400 16px 'Hanken Grotesk',system-ui,sans-serif;transition:border-color 160ms ease}.ds-control:hover{border-color:#3A3833}.ds-control:focus-visible{border:2px solid #0F0F0F;outline:3px solid #0F0F0F;outline-offset:1px}.ds-control::placeholder{color:#5E5A51}"
+    },
+    {
+      "name": "Etiqueta del utilero",
+      "kind": "card",
+      "refersTo": "utility-tag",
+      "description": "Lugar de compra: esmalte, borde de tinta, ojal, nombre, precio y talles.",
+      "html": "<article class=\"ds-etq\"><div class=\"ds-etq-cab\"><h3>Boca Juniors</h3><p>$ 85.000<s>$ 95.000</s></p></div><p class=\"ds-etq-dato\">Temporada <b>1981</b></p></article>",
+      "css": ".ds-etq{position:relative;max-width:340px;margin-top:12px;padding:16px;background:#FAF8F3;border:2px solid #0F0F0F;border-radius:4px;color:#0F0F0F;font-family:'Hanken Grotesk',system-ui,sans-serif}.ds-etq::before{content:'';position:absolute;top:-9px;left:50%;width:16px;height:16px;margin-left:-8px;border:2px solid #0F0F0F;border-radius:50%;background:#F3EDDD}.ds-etq-cab{display:flex;justify-content:space-between;align-items:end;gap:8px}.ds-etq h3{font:900 34px/.95 'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase}.ds-etq-cab p{font:900 30px/1 'Big Shoulders Display',Impact,sans-serif;text-align:right;font-variant-numeric:tabular-nums}.ds-etq-cab s{display:block;font:400 13px/1.2 'Hanken Grotesk',sans-serif;color:#5E5A51}.ds-etq-dato{margin-top:4px;font-size:13px;color:#5E5A51}.ds-etq-dato b{font:900 20px/1 'Big Shoulders Stencil Display',Impact,sans-serif;color:#0F0F0F}"
+    },
+    {
+      "name": "Marcas Oferta y Nuevo",
+      "kind": "chip",
+      "refersTo": "mark-oferta",
+      "description": "Oferta es tinta llena; Nuevo es contorno. Cada marca con su forma.",
+      "html": "<span class=\"ds-marca ds-oferta\">Oferta −11%</span> <span class=\"ds-marca ds-nuevo\">Nuevo</span>",
+      "css": ".ds-marca{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:3px;font:700 13px/1 'Hanken Grotesk',system-ui,sans-serif;color:#0F0F0F}.ds-oferta{background:#0F0F0F;color:#FAF8F3}.ds-nuevo{border:2px solid #0F0F0F}"
+    },
+    {
+      "name": "Armarios por época",
+      "kind": "nav",
+      "refersTo": "locker-door",
+      "description": "Puertas de chapa azul TRF sobre banda de tinta, década en esténcil.",
+      "html": "<nav class=\"ds-armarios\"><a class=\"ds-puerta\" href=\"#\"><i></i><i></i><i></i><span>70s</span><small>14</small></a><a class=\"ds-puerta\" href=\"#\"><i></i><i></i><i></i><span>80s</span><small>52</small></a><a class=\"ds-puerta\" href=\"#\"><i></i><i></i><i></i><span>90s</span><small>61</small></a><a class=\"ds-puerta\" href=\"#\"><i></i><i></i><i></i><span>00s</span><small>23</small></a></nav>",
+      "css": ".ds-armarios{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 12px 0;background:#0F0F0F}.ds-puerta{position:relative;height:90px;padding:8px 10px;background:#4A86B0;color:#0F0F0F;border-radius:3px 3px 0 0;text-decoration:none;font-family:'Hanken Grotesk',sans-serif;transition:background-color 160ms ease}.ds-puerta:hover{background:#5B93BA}.ds-puerta:focus-visible{outline:3px solid #FAF8F3;outline-offset:2px}.ds-puerta i{display:block;width:34px;height:4px;margin-bottom:5px;border-radius:2px;background:#0F0F0F;opacity:.85}.ds-puerta span{position:absolute;left:10px;bottom:8px;font:900 34px/1 'Big Shoulders Stencil Display',Impact,sans-serif}.ds-puerta small{position:absolute;right:10px;top:8px;font-size:13px;font-weight:700}"
+    },
+    {
+      "name": "Estado de pedido (panel)",
+      "kind": "chip",
+      "refersTo": "admin-sheet",
+      "description": "Estado siempre con ícono más texto sobre fondo suave, nunca solo color.",
+      "html": "<span class=\"ds-estado ds-pend\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>Pendiente de pago</span> <span class=\"ds-estado ds-desp\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"m5 12 5 5 9-10\"/></svg>Despachado</span>",
+      "css": ".ds-estado{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:3px;font:700 13px/1 'Hanken Grotesk',system-ui,sans-serif}.ds-pend{background:#F6E8C8;color:#85570A}.ds-desp{background:#DFEDE3;color:#2D6A43}"
+    },
+    {
+      "name": "Barra lateral del panel",
+      "kind": "nav",
+      "refersTo": "admin-sidebar",
+      "description": "Navegación del panel sobre tinta; el ítem activo en azul profundo.",
+      "html": "<nav class=\"ds-lado\"><a href=\"#\">Inicio</a><a href=\"#\" aria-current=\"page\">Pedidos<b>3</b></a><a href=\"#\">Productos</a></nav>",
+      "css": ".ds-lado{display:grid;gap:2px;width:232px;padding:16px 12px;background:#0F0F0F;font:600 14px/1 'Hanken Grotesk',system-ui,sans-serif}.ds-lado a{display:flex;align-items:center;height:40px;padding:0 12px;border-radius:3px;color:#E5E1D6;text-decoration:none}.ds-lado a:hover{background:rgb(250 248 243 / .08)}.ds-lado a:focus-visible{outline:3px solid #FAF8F3;outline-offset:2px}.ds-lado a[aria-current]{background:#2B5F86;color:#FAF8F3}.ds-lado b{margin-left:auto;min-width:22px;height:20px;padding:0 6px;display:grid;place-items:center;border-radius:999px;background:#4A86B0;color:#0F0F0F;font-size:12px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Utilería",
+    "overview": "La tienda es el cuarto de utilería del club. Cada camiseta cuelga de un gancho numerado sobre un riel de tinta, contra una pared de azulejo crema, y se compra desde la etiqueta del utilero que le cuelga al lado: nombre, temporada, precio, talles y el botón de compra, todo en una ficha de esmalte con borde de tinta y ojal. Debajo, los armarios de chapa azul agrupan las camisetas por época. La página se arma en bandas horizontales, como estantes, y los datos van en columnas fijas, como en la planilla del utilero.\n\nEl mundo es plano y nítido: tinta, crema y azul en colores llenos, contornos firmes de 2 px, radios mínimos de chapa. No hay texturas envejecidas, ni sombras difusas, ni gradientes, ni papel amarillento. La profundidad la dan el contorno, el contraste y las bandas de tinta. El rechazo confirmado es doble: la tienda genérica (fondo blanco, grilla de tarjetas con sombra, banner de descuento) y la web \"vintage\" de papel viejo con tipografía de máquina de escribir.\n\nEl sistema tiene dos registros. La tienda trabaja en modo Persuasión: display fluido, número del gancho enorme, ornamento de mundo (azulejo, riel, rejillas, esténcil). El panel trabaja en modo Operación: escala fija, cuerpo de 14 px, hojas blancas con filete y una sola familia de texto; del mundo conserva solo paleta, tipografía de cifras y la planilla de stock por talle.",
+    "keyCharacteristics": [
+      "Pared de azulejo crema con juntas al 7 % de tinta en cuadrícula de 46 px.",
+      "Riel de tinta de 7 px y ganchos numerados en esténcil condensado enorme.",
+      "Etiqueta del utilero: esmalte, borde de tinta de 2 px, radio de 4 px, ojal circular.",
+      "Armarios de chapa azul TRF por década, con rejillas y rótulos en esténcil negro.",
+      "Bandas de tinta llena como estantes: cartel, armarios, barras fijas y pie.",
+      "Datos en planilla: columnas fijas, cifras tabulares, filas que cambian de estado en su lugar."
+    ],
+    "rules": [
+      { "name": "The Deep Blue Rule", "body": "El azul profundo es acción o selección, y nada más. Si un elemento azul profundo no se puede tocar ni está elegido, está mal.", "section": "colors" },
+      { "name": "The Signature Blue Rule", "body": "El azul TRF es firma: armarios, monograma, contadores y cifras sobre tinta. Nunca es texto corrido sobre fondo claro ni color de un botón.", "section": "colors" },
+      { "name": "The One Shape per Mark Rule", "body": "Oferta es tinta llena con texto esmalte, y solo Oferta usa tinta llena. Nuevo es contorno de tinta de 2 px, y solo Nuevo usa contorno. Último talle y Agotado son texto sin caja (Agotado tachado y apagado). Un producto muestra una sola marca.", "section": "colors" },
+      { "name": "The Provisional Palette Rule", "body": "Los valores de color son provisorios hasta que llegue el vector original del logo (D4); cuando llegue, se ajustan los primitivos y los roles quedan.", "section": "colors" },
+      { "name": "The Three Voices Rule", "body": "Esténcil para números de gancho, décadas, años, pasos y talles en la planilla de stock. Big Shoulders Display para nombres, precios y letras de talle. Hanken Grotesk para todo texto que se lee. Ninguna voz invade la tarea de otra.", "section": "typography" },
+      { "name": "The Operation Type Rule", "body": "El panel es Hanken Grotesk de punta a punta, a escala fija y sin tamaños fluidos. Las únicas excepciones son cifras: KPI y conteos en display, talles de la planilla de stock en esténcil.", "section": "typography" },
+      { "name": "The Tabular Figures Rule", "body": "Precios, cantidades, totales y datos bancarios se alinean con cifras tabulares (`tnum`), a la derecha en planilla.", "section": "typography" },
+      { "name": "The Fixed Columns Rule", "body": "Los datos de producto, la bolsa, las cuentas del checkout y el stock van en columnas fijas tipo planilla. \"Agotado\" y \"Último talle\" cambian la fila en su lugar; nunca la sacan ni rompen la grilla.", "section": "layout" },
+      { "name": "The Flat World Rule", "body": "Ninguna superficie de la tienda proyecta sombra. Si algo necesita separarse, gana un borde de tinta o pasa a una banda.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** reservar el azul profundo para lo que se toca o está elegido: botón primario, talle, casillero actual, ítem activo, paso actual.",
+      "**Do** usar el azul TRF como firma: armarios, monograma, contadores, cifras sobre tinta.",
+      "**Do** escribir números de gancho, décadas y años en esténcil, y nombres, precios y letras de talle en Big Shoulders Display.",
+      "**Do** separar las secciones con bandas de tinta llena o filetes de tinta de 2 px, no con sombras.",
+      "**Do** colgar cada producto de su riel y comprarlo desde su etiqueta con ojal.",
+      "**Do** mostrar los estados del panel con ícono más texto sobre fondo suave.",
+      "**Do** fotografiar los productos en 4:5; en la ficha del celular el cuadro se acorta (270–330 px) para que la etiqueta entre en el primer pantallazo.",
+      "**Do** tratar las camisetas ilustradas del prototipo como provisorias: se reemplazan por fotos reales.",
+      "**Do** llevar toda duración a 0 con `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "**Don't** usar el azul profundo como decoración, color de cifra o fondo de sección.",
+      "**Don't** usar el azul TRF como texto corrido sobre azulejo, esmalte o blanco.",
+      "**Don't** usar tinta llena para otra marca que no sea Oferta, ni contorno de tinta para otra marca que no sea Nuevo.",
+      "**Don't** poner sombras en la tienda; la única sombra del sistema es la de capas flotantes del panel.",
+      "**Don't** usar escudos de clubes ni logos de fabricantes como decoración de la interfaz: aparecen solo dentro de las fotos de producto.",
+      "**Don't** agregar texturas envejecidas, papel amarillento, gradientes, brillos ni vidrio.",
+      "**Don't** armar grillas de tarjetas con sombra ni banners de descuento.",
+      "**Don't** animar entradas de sección, parallax ni efectos de scroll; el único momento largo es la confirmación.",
+      "**Don't** usar tamaños fluidos en el panel."
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+/* Base compartida del prototipo (tienda y panel). Lee docs/diseno/tokens.css. */
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--ink-500) var(--cream-100)}
+body{font-family:var(--font-text);font-size:var(--type-text-md);line-height:var(--leading-text);color:var(--text-strong);caret-color:var(--action);font-variant-numeric:lining-nums}
+img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1.5px}
+ul{list-style:none}
+::selection{background:var(--blue-500);color:var(--ink-900)}
+:focus-visible{outline:var(--focus-ring);outline-offset:var(--focus-offset)}
+.sobre-tinta :focus-visible{outline:var(--focus-ring-on-dark)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--ink-400);border-radius:99px;border:2px solid var(--cream-100)}
+::-webkit-scrollbar-track{background:var(--cream-100)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ico{width:24px;height:24px;flex:none}
+.ico-sm{width:18px;height:18px;flex:none}
+.num-tab{font-variant-numeric:tabular-nums}
+.muted{color:var(--text-muted)}
+
+/* Tipografía */
+.display{font-family:var(--font-display);font-weight:900;line-height:var(--leading-display);text-transform:uppercase;letter-spacing:.005em}
+.stencil{font-family:var(--font-stencil);font-weight:900;line-height:var(--leading-num)}
+
+/* Pared de azulejo */
+.azulejo{background-color:var(--surface-wall);background-image:linear-gradient(var(--tile-line) 1px,transparent 1px),linear-gradient(90deg,var(--tile-line) 1px,transparent 1px);background-size:var(--tile-size) var(--tile-size)}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);height:var(--btn-height);padding:0 var(--space-6);border-radius:var(--btn-radius);font-weight:700;font-size:var(--type-text-lg);text-decoration:none;white-space:nowrap;transition:background-color var(--dur-fast) ease,transform var(--dur-press) var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.btn-primario{background:var(--btn-bg);color:var(--btn-fg)}
+.btn-primario:hover{background:var(--btn-bg-hover)}
+.btn-secundario{background:var(--surface-tag);color:var(--text-strong);box-shadow:inset 0 0 0 var(--stroke-tinta) var(--border-strong)}
+.btn-secundario:hover{background:var(--cream-200)}
+.btn-texto{height:auto;padding:var(--space-2) 0;font-size:var(--type-text-md);font-weight:600;text-decoration:underline}
+.btn[disabled],.btn[aria-disabled=true]{background:var(--ink-100);color:var(--text-disabled);box-shadow:none;cursor:not-allowed;transform:none}
+.btn-ancho{width:100%}
+.btn-icono{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:var(--radius-chapa)}
+.btn-icono:hover{background:rgb(15 15 15 / .07)}
+.sobre-tinta .btn-icono:hover{background:rgb(250 248 243 / .12)}
+
+/* Selector de talle */
+.talles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-2)}
+.talle{position:relative;height:var(--size-height);border:var(--size-border);background:var(--size-bg);border-radius:var(--radius-chapa);font-family:var(--font-display);font-weight:900;font-size:var(--type-display-xs);line-height:1;transition:background-color var(--dur-fast) ease}
+.talle:hover{background:var(--cream-200)}
+.talle[aria-pressed=true]{background:var(--size-bg-selected);border-color:var(--size-bg-selected);color:var(--size-fg-selected)}
+.talle[disabled]{border-color:var(--border-subtle);color:var(--text-disabled);text-decoration:line-through;background:transparent;cursor:not-allowed}
+.talle[data-ultimo]::after{content:"Último";position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);font:700 11px/1 var(--font-text);color:var(--text-strong);white-space:nowrap}
+.talles:has([data-ultimo]){margin-bottom:var(--space-4)}
+
+/* Campos */
+.campo{display:grid;gap:var(--space-1)}
+.campo label,.campo .etq{font-weight:600;font-size:var(--type-text-sm)}
+.campo .ayuda{font-size:var(--type-text-xs);color:var(--text-muted)}
+.control{height:var(--field-height);width:100%;padding:0 var(--space-3);background:var(--field-bg);border:var(--field-border);border-radius:var(--radius-chapa);transition:border-color var(--dur-fast) ease}
+textarea.control{height:auto;min-height:96px;padding:var(--space-3);resize:vertical}
+.control:hover{border-color:var(--ink-700)}
+.control:focus-visible{border:var(--field-border-focus);outline-offset:1px}
+.control::placeholder{color:var(--ink-500)}
+.campo[data-error] .control{border:var(--field-border-error)}
+.campo .error{display:flex;gap:var(--space-1);align-items:center;color:var(--danger);font-weight:600;font-size:var(--type-text-sm)}
+select.control{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F0F0F' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:18px;padding-right:36px}
+input[type=checkbox],input[type=radio]{accent-color:var(--action);width:20px;height:20px}
+
+/* Marcas de producto: cada una con forma propia */
+.marca{display:inline-flex;align-items:center;height:24px;padding:0 var(--space-2);border-radius:var(--radius-chapa);font-size:var(--type-text-xs);font-weight:700;line-height:1;white-space:nowrap}
+.marca-oferta{background:var(--mark-oferta-bg);color:var(--mark-oferta-fg)}
+.marca-nuevo{border:var(--mark-nuevo-border)}
+.marca-ultimo{padding:0;color:var(--text-strong)}
+.marca-agotado{padding:0;color:var(--text-muted);text-decoration:line-through}
+
+/* Placa esmaltada con el monograma */
+.placa{display:flex;align-items:center;gap:var(--space-2);padding:5px 14px 5px 5px;background:var(--cream-50);color:var(--ink-900);border-radius:6px;text-decoration:none;box-shadow:inset 0 0 0 2px var(--ink-900),inset 0 0 0 4px var(--cream-50),inset 0 0 0 5px var(--ink-900)}
+.placa span{font:900 22px/1 var(--font-display);letter-spacing:.01em;white-space:nowrap}
+
+/* Monograma provisorio (se reemplaza por el logo original) */
+.monograma{width:40px;height:40px;flex:none}
+
+/* Nota de prototipo */
+.nota-proto{font-size:var(--type-text-xs);color:var(--text-muted)}
+.sobre-tinta .nota-proto{color:var(--ink-200)}

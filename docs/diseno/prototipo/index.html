@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo — Inicio · Todo Retro Fútbol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Big+Shoulders+Stencil+Display:wght@900&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="tienda.css">
+<script src="tienda-marco.js" defer></script>
+<script src="proto.js" defer></script>
+<script src="tienda.js" defer></script>
+</head>
+<body class="tienda">
+<header data-cartel></header>
+
+<main>
+  <section class="gancho azulejo" aria-labelledby="semana">
+    <div class="riel" aria-hidden="true"></div>
+    <div class="contenedor">
+      <div class="gancho-pared">
+        <p class="gancho-numero stencil" aria-hidden="true">07<small>La de la semana</small></p>
+        <div class="gancho-camiseta" data-kit="boca" data-percha data-alt="Ilustración provisoria: camiseta azul con franja amarilla"></div>
+      </div>
+      <article class="etiqueta" data-compra data-prod="boca" data-nombre="Boca Juniors 1981" data-precio="85000" aria-labelledby="semana">
+        <div class="etq-cabeza">
+          <div>
+            <h1 id="semana" class="etq-nombre display">Boca Juniors</h1>
+            <dl class="etq-datos"><div><dt>Temporada</dt><dd class="stencil" style="font-size:20px">1981</dd></div><div><dt>Tipo</dt><dd>Titular</dd></div></dl>
+          </div>
+          <p class="etq-precio num-tab"><span class="sr">Precio:</span>$ 85.000<s><span class="sr">Antes:</span>$ 95.000</s></p>
+        </div>
+        <div class="talles" role="group" aria-label="Elegí el talle">
+          <button type="button" class="talle" aria-pressed="false">S</button>
+          <button type="button" class="talle" aria-pressed="false">M</button>
+          <button type="button" class="talle" aria-pressed="false" data-ultimo data-stock="1">L</button>
+          <button type="button" class="talle" disabled aria-label="XL agotado">XL</button>
+        </div>
+        <p class="falta-talle" role="status"></p>
+        <button type="button" class="btn btn-primario btn-ancho js-agregar">Agregar a la bolsa</button>
+        <a class="etq-ayuda" href="#ayuda"><svg class="ico"><use href="iconos.svg#whatsapp"/></svg>¿Dudas con el talle? Escribinos</a>
+      </article>
+    </div>
+  </section>
+
+  <nav class="armarios sobre-tinta" aria-labelledby="armarios-t">
+    <div class="contenedor">
+      <h2 id="armarios-t">Armarios por época</h2>
+      <div class="puertas">
+        <a class="puerta" href="catalogo.html"><i></i><i></i><i></i><span>70s</span><small>14</small></a>
+        <a class="puerta" href="catalogo.html"><i></i><i></i><i></i><span>80s</span><small>52</small></a>
+        <a class="puerta" href="catalogo.html"><i></i><i></i><i></i><span>90s</span><small>61</small></a>
+        <a class="puerta" href="catalogo.html"><i></i><i></i><i></i><span>00s</span><small>23</small></a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="seccion contenedor" aria-labelledby="recien">
+    <div class="seccion-cabeza"><h2 id="recien" class="seccion-titulo display">Recién colgadas</h2><a href="catalogo.html">Ver todas</a></div>
+    <ul class="estante" data-columnas="4" data-estante="novedades"></ul>
+  </section>
+
+  <section class="seccion contenedor" aria-labelledby="vendidas">
+    <div class="seccion-cabeza"><h2 id="vendidas" class="seccion-titulo display">Las que más salen</h2><a href="catalogo.html">Ver todas</a></div>
+    <ul class="estante" data-columnas="4" data-estante="vendidas"></ul>
+  </section>
+
+  <section class="seccion contenedor" aria-labelledby="clubes">
+    <div class="seccion-cabeza"><h2 id="clubes" class="seccion-titulo display">Por club y selección</h2><a href="catalogo.html">Ver todos</a></div>
+    <nav class="indice" aria-labelledby="clubes">
+      <a href="catalogo.html">Argentina<span>18</span></a><a href="catalogo.html">Boca Juniors<span>22</span></a>
+      <a href="catalogo.html">Brasil<span>9</span></a><a href="catalogo.html">Independiente<span>11</span></a>
+      <a href="catalogo.html">Italia<span>8</span></a><a href="catalogo.html">Racing Club<span>12</span></a>
+      <a href="catalogo.html">River Plate<span>21</span></a><a href="catalogo.html">San Lorenzo<span>10</span></a>
+      <a href="catalogo.html">Holanda<span>6</span></a><a href="catalogo.html">Vélez Sarsfield<span>7</span></a>
+      <a href="catalogo.html">Alemania<span>7</span></a><a href="catalogo.html">Milan<span>5</span></a>
+    </nav>
+  </section>
+
+  <section class="como" id="como" aria-labelledby="como-t">
+    <div class="contenedor">
+      <h2 id="como-t" class="seccion-titulo display" style="margin-bottom:var(--space-6)">Cómo comprás</h2>
+      <ol>
+        <li><span class="stencil">1</span><h3>Elegís camiseta y talle</h3><p>La guía de talles muestra las medidas reales de cada molde.</p></li>
+        <li><span class="stencil">2</span><h3>Pagás como prefieras</h3><p>Mercado Pago, transferencia bancaria o efectivo si la retirás.</p></li>
+        <li><span class="stencil">3</span><h3>La recibís o la retirás</h3><p>Envíos por Correo Argentino a domicilio o sucursal, o retiro en persona.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer data-pie></footer>
+</body>
+</html>

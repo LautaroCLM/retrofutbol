@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>Boceto — Muro de estrenos (inicio, celular)</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  :root{--tinta:#0F0F0F;--panel:#1C1C1A;--blanco:#FAF8F3;--azul:#4A86B0;--f:'Archivo',system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:390px;height:844px;overflow:hidden;background:var(--tinta);font-family:var(--f);color:var(--blanco)}
+  header{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-weight:700}
+  .fila-foco{display:flex;gap:10px;padding-left:14px}
+  .foco{flex:0 0 290px;height:300px;border-radius:6px;background:var(--panel);outline:3px solid var(--azul);outline-offset:2px;display:grid;place-items:center}
+  .vecina{flex:0 0 120px;height:300px;border-radius:6px;background:var(--panel);opacity:.45}
+  .info{padding:16px 14px 8px}
+  h1{font-weight:900;font-stretch:115%;font-size:30px;line-height:.95}
+  .meta{font-size:14px;color:#C9C4B8;margin-top:4px}
+  .compra{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .compra b{font-weight:900;font-size:24px;margin-right:auto}
+  .talle{width:40px;height:40px;border:1.5px solid #6B6860;border-radius:4px;display:grid;place-items:center;font-weight:700}
+  .talle.sel{border-color:var(--azul);background:var(--azul);color:var(--tinta)}
+  .agregar{margin:12px 14px 0;width:362px;height:50px;border:0;border-radius:4px;background:var(--blanco);color:var(--tinta);font-family:var(--f);font-weight:800;font-size:17px}
+  h2{font-weight:800;font-size:22px;padding:22px 14px 10px}
+  .fila{display:flex;gap:8px;padding-left:14px}
+  .poster{flex:0 0 112px;height:140px;border-radius:4px;background:var(--panel);display:grid;place-items:center}
+</style>
+</head>
+<body>
+<header><span>TRF · Todo Retro Fútbol</span><span>Buscar · Bolsa (2)</span></header>
+<div class="fila-foco">
+  <div class="foco">
+    <svg width="190" height="208" viewBox="0 0 240 262" aria-label="Ilustración provisoria de camiseta">
+      <defs><clipPath id="c"><path d="M78 30 C92 40 148 40 162 30 L214 52 L236 116 L196 128 L190 104 L190 258 L50 258 L50 104 L44 128 L4 116 L26 52 Z"/></clipPath></defs>
+      <g clip-path="url(#c)"><rect width="240" height="262" fill="#1D3A8A"/><rect y="126" width="240" height="40" fill="#F2C230"/></g>
+    </svg>
+  </div>
+  <div class="vecina"></div>
+</div>
+<div class="info">
+  <h1>Boca Juniors 1981</h1>
+  <p class="meta">Titular · Reedición · Novedades</p>
+  <div class="compra"><b>$ 85.000</b><span class="talle">S</span><span class="talle sel">M</span><span class="talle">L</span></div>
+</div>
+<button class="agregar">Agregar a la bolsa</button>
+<h2>Años 80</h2>
+<div class="fila"><div class="poster"></div><div class="poster"></div><div class="poster"></div><div class="poster"></div></div>
+</body>
+</html>

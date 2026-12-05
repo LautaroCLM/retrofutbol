@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo — Pedido confirmado · Todo Retro Fútbol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Big+Shoulders+Stencil+Display:wght@900&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="tienda.css">
+<link rel="stylesheet" href="tienda-flujos.css">
+<script src="tienda-marco.js" defer></script>
+<script src="proto.js" defer></script>
+<script src="tienda.js" defer></script>
+</head>
+<body class="tienda" data-pedido-hecho>
+<header data-cartel=""></header>
+
+<main>
+  <section class="despacho azulejo" aria-labelledby="ok">
+    <div class="riel" aria-hidden="true"></div>
+    <div class="despacho-etq">
+      <h1 id="ok" class="display" style="font-size:var(--type-display-sm)">¡Pedido recibido!</h1>
+      <p class="despacho-num stencil num-tab">TRF-000123</p>
+      <p>Te mandamos el detalle a <b>juan@correo.com</b>.</p>
+      <p class="muted" style="font-size:var(--type-text-sm);margin-top:var(--space-2)">Guardá el número: lo vas a necesitar si nos escribís.</p>
+    </div>
+  </section>
+
+  <div class="contenedor pasos-siguientes">
+    <section aria-labelledby="pago-t">
+      <h2 id="pago-t" class="seccion-titulo display" style="margin-bottom:var(--space-2)">Falta la transferencia</h2>
+      <p style="margin-bottom:var(--space-4)">Transferí <b class="num-tab">$ 177.000</b> a esta cuenta. Reservamos tus camisetas hasta el <b>sábado 5 a las 18:00</b>; si no llega el pago, el pedido se cancela solo.</p>
+      <dl class="datos-banco">
+        <dt>Titular</dt><dd>Dato real a cargar en Configuración</dd>
+        <dt>CBU</dt><dd class="copiable"><span class="num-tab">0000000000000000000000</span><button class="btn-copiar" data-copiar="0000000000000000000000"><svg class="ico-sm" aria-hidden="true"><use href="iconos.svg#copiar"/></svg><span class="copiar-txt">Copiar</span></button></dd>
+        <dt>Alias</dt><dd class="copiable"><span>alias.de.ejemplo</span><button class="btn-copiar" data-copiar="alias.de.ejemplo"><svg class="ico-sm" aria-hidden="true"><use href="iconos.svg#copiar"/></svg><span class="copiar-txt">Copiar</span></button></dd>
+        <dt>Monto exacto</dt><dd class="copiable"><span class="num-tab">$ 177.000</span><button class="btn-copiar" data-copiar="177000"><svg class="ico-sm" aria-hidden="true"><use href="iconos.svg#copiar"/></svg><span class="copiar-txt">Copiar</span></button></dd>
+      </dl>
+      <p class="nota-proto" style="color:var(--text-muted);margin-top:var(--space-2)">Datos bancarios de ejemplo: no transferir. Plazo de reserva sujeto a D5.</p>
+      <a class="btn btn-primario btn-ancho" href="#" style="margin-top:var(--space-6)"><svg class="ico" aria-hidden="true"><use href="iconos.svg#whatsapp"/></svg>Enviar comprobante por WhatsApp</a>
+    </section>
+
+    <section aria-labelledby="sigue-t">
+      <h2 id="sigue-t" class="seccion-titulo display" style="margin-bottom:var(--space-4)">Qué sigue</h2>
+      <ul class="datos-envio" style="margin-top:0">
+        <li><svg class="ico" aria-hidden="true"><use href="iconos.svg#banco"/></svg><div><b>Confirmamos el pago</b>Te avisamos por email cuando acreditemos la transferencia.</div></li>
+        <li><svg class="ico" aria-hidden="true"><use href="iconos.svg#stock"/></svg><div><b>Preparamos el paquete</b>Revisamos talle y estado antes de despachar.</div></li>
+        <li><svg class="ico" aria-hidden="true"><use href="iconos.svg#camion"/></svg><div><b>Te pasamos el seguimiento</b>Con el código de Correo Argentino para seguir el envío.</div></li>
+      </ul>
+      <a class="btn btn-secundario btn-ancho" href="#" style="margin-top:var(--space-6)">Ver el estado de mi pedido</a>
+      <p class="muted" style="font-size:var(--type-text-xs);text-align:center;margin-top:var(--space-2)">Es un enlace privado: no lo compartas.</p>
+    </section>
+  </div>
+</main>
+
+<footer data-pie></footer>
+</body>
+</html>

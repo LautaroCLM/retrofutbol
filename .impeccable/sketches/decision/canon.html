@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>Boceto — El estándar del rubro (inicio, celular)</title>
+<style>
+  :root{--tinta:#0F0F0F;--blanco:#FFFFFF;--gris:#F2F1EE;--azul-prof:#2B5F86;--f:system-ui,-apple-system,'Segoe UI',sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:390px;height:844px;overflow:hidden;background:var(--blanco);font-family:var(--f);color:var(--tinta)}
+  .aviso{height:32px;background:var(--tinta);color:var(--blanco);font-size:13px;display:grid;place-items:center}
+  header{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #E5E3DE;font-weight:700}
+  .hero{position:relative;height:400px;background:var(--gris);display:grid;place-items:center}
+  .hero .txt{position:absolute;left:18px;bottom:22px}
+  .hero h1{font-size:34px;line-height:1;font-weight:800}
+  .hero a{display:inline-block;margin-top:12px;background:var(--tinta);color:var(--blanco);padding:14px 22px;border-radius:4px;font-weight:600;font-size:15px}
+  h2{font-size:22px;font-weight:700;padding:22px 14px 12px}
+  .grilla{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
+  .item .foto{height:210px;background:var(--gris);border-radius:4px}
+  .item p{font-size:14px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="aviso">Envíos por Correo Argentino · Retiro en persona</div>
+<header><span>≡</span><span>TODO RETRO FÚTBOL</span><span>Bolsa (2)</span></header>
+<section class="hero">
+  <svg width="210" height="230" viewBox="0 0 240 262" aria-label="Ilustración provisoria de camiseta">
+    <defs><clipPath id="c"><path d="M78 30 C92 40 148 40 162 30 L214 52 L236 116 L196 128 L190 104 L190 258 L50 258 L50 104 L44 128 L4 116 L26 52 Z"/></clipPath></defs>
+    <g clip-path="url(#c)"><rect width="240" height="262" fill="#1D3A8A"/><rect y="126" width="240" height="40" fill="#F2C230"/></g>
+  </svg>
+  <div class="txt"><h1>Camisetas<br>retro</h1><a>Ver colección</a></div>
+</section>
+<h2>Novedades</h2>
+<div class="grilla">
+  <div class="item"><div class="foto"></div><p>Boca Juniors 1981 · $ 85.000</p></div>
+  <div class="item"><div class="foto"></div><p>Argentina 1986 · $ 92.000</p></div>
+</div>
+</body>
+</html>

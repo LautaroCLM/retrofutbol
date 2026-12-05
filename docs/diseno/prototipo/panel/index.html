@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es" data-raiz="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo — Panel · Inicio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Big+Shoulders+Stencil+Display:wght@900&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../panel.css">
+<script src="../proto.js" defer></script>
+<script src="../panel.js" defer></script>
+</head>
+<body class="panel" data-seccion="Inicio">
+<div class="marco">
+  <aside class="lado sobre-tinta" data-lado></aside>
+  <header class="barra-sup sobre-tinta" data-barra-sup></header>
+
+  <main class="principal"><div class="ancho">
+    <div class="encabezado">
+      <h1>Buen día</h1>
+      <div class="acciones">
+        <label class="sr" for="periodo">Período</label>
+        <select class="control" id="periodo" style="width:auto"><option>Últimos 30 días</option><option>Últimos 7 días</option><option>Este mes</option><option>Mes anterior</option></select>
+      </div>
+    </div>
+
+    <div class="columnas">
+      <section class="hoja" aria-labelledby="resolver">
+        <div class="hoja-cab"><h2 id="resolver">Para resolver</h2></div>
+        <ul class="tareas">
+          <li><a href="pedido.html"><svg class="ico tono-aviso" aria-hidden="true"><use href="../iconos.svg#banco"/></svg><span>Transferencias para revisar<small>Comprobantes recibidos, pago sin confirmar</small></span><span class="cifra">3</span><span class="ir">Revisar</span></a></li>
+          <li><a href="pedido.html"><svg class="ico" aria-hidden="true"><use href="../iconos.svg#stock"/></svg><span>Pedidos pagos para preparar<small>El más viejo entró ayer a las 21:40</small></span><span class="cifra">5</span><span class="ir">Preparar</span></a></li>
+          <li><a href="pedido.html"><svg class="ico" aria-hidden="true"><use href="../iconos.svg#camion"/></svg><span>Despachados sin código de seguimiento<small>El cliente todavía no lo recibió</small></span><span class="cifra">2</span><span class="ir">Completar</span></a></li>
+          <li><a href="pedido.html"><svg class="ico tono-alerta" aria-hidden="true"><use href="../iconos.svg#reloj"/></svg><span>Reservas que vencen hoy<small>Si no pagan, el stock vuelve solo</small></span><span class="cifra">1</span><span class="ir">Ver</span></a></li>
+          <li><a href="producto.html"><svg class="ico tono-aviso" aria-hidden="true"><use href="../iconos.svg#alerta"/></svg><span>Talles con stock bajo<small>Una unidad o menos</small></span><span class="cifra">4</span><span class="ir">Reponer</span></a></li>
+        </ul>
+      </section>
+
+      <section class="hoja" aria-labelledby="mas-v">
+        <div class="hoja-cab"><h2 id="mas-v">Más vendidas</h2></div>
+        <table class="tabla">
+          <thead><tr><th scope="col">Producto</th><th scope="col" class="num">Unidades</th></tr></thead>
+          <tbody>
+            <tr><td><a href="producto.html">Boca Juniors 1981</a></td><td class="num">9</td></tr>
+            <tr><td><a href="producto.html">Argentina 1986</a></td><td class="num">7</td></tr>
+            <tr><td><a href="producto.html">River Plate 1986</a></td><td class="num">6</td></tr>
+            <tr><td><a href="producto.html">Independiente 1984</a></td><td class="num">4</td></tr>
+            <tr><td><a href="producto.html">Racing Club 1988</a></td><td class="num">3</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <div class="columnas columnas-par" style="margin-top:var(--space-4)">
+      <section class="hoja" aria-labelledby="ult">
+        <div class="hoja-cab"><h2 id="ult">Últimos pedidos</h2><a href="pedido.html">Ver todos</a></div>
+        <div class="tabla-scroll"><table class="tabla">
+          <thead><tr><th scope="col">Pedido</th><th scope="col">Estado</th><th scope="col" class="num">Total</th></tr></thead>
+          <tbody>
+            <tr><td><a href="pedido.html">TRF-000131</a><br><span class="muted">Hace 20 min</span></td><td><span class="estado e-pend"><svg class="ico-sm" aria-hidden="true"><use href="../iconos.svg#reloj"/></svg>Esperando pago</span></td><td class="num">$ 92.000</td></tr>
+            <tr><td><a href="pedido.html">TRF-000130</a><br><span class="muted">Hace 2 h</span></td><td><span class="estado e-pago"><svg class="ico-sm" aria-hidden="true"><use href="../iconos.svg#check"/></svg>Pagado</span></td><td class="num">$ 177.000</td></tr>
+            <tr><td><a href="pedido.html">TRF-000129</a><br><span class="muted">Ayer</span></td><td><span class="estado e-prep"><svg class="ico-sm" aria-hidden="true"><use href="../iconos.svg#stock"/></svg>En preparación</span></td><td class="num">$ 85.000</td></tr>
+            <tr><td><a href="pedido.html">TRF-000128</a><br><span class="muted">Ayer</span></td><td><span class="estado e-desp"><svg class="ico-sm" aria-hidden="true"><use href="../iconos.svg#camion"/></svg>Despachado</span></td><td class="num">$ 160.000</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+      <section class="hoja" aria-labelledby="bajo">
+        <div class="hoja-cab"><h2 id="bajo">Stock bajo</h2><a href="#">Ver stock</a></div>
+        <table class="tabla">
+          <thead><tr><th scope="col">Producto</th><th scope="col">Talle</th><th scope="col" class="num">Quedan</th></tr></thead>
+          <tbody>
+            <tr><td><a href="producto.html">Vélez Sarsfield 1994</a></td><td>L</td><td class="num">1</td></tr>
+            <tr><td><a href="producto.html">Boca Juniors 1981</a></td><td>L</td><td class="num">1</td></tr>
+            <tr><td><a href="producto.html">Italia 1982</a></td><td>S</td><td class="num">1</td></tr>
+            <tr><td><a href="producto.html">Milan 1989</a></td><td>XL</td><td class="num">1</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="hoja" aria-labelledby="ventas" style="margin-top:var(--space-4)">
+      <div class="hoja-cab"><h2 id="ventas">Ventas</h2>
+        <div class="alternar" role="group" aria-label="Vista"><button aria-pressed="true" data-vista="grafico">Gráfico</button><button aria-pressed="false" data-vista="tabla">Tabla</button></div></div>
+      <div class="hoja-cuerpo">
+        <p class="ventas-frase">En los últimos 30 días vendiste <b>$ 3.822.000</b> en <b>49</b> pedidos pagos. El ticket promedio fue de $ 78.000.</p>
+        <div class="grafico" data-grafico></div>
+        <div class="tabla-scroll" data-tabla-ventas hidden style="max-height:320px;margin-top:var(--space-4)">
+          <table class="tabla"><caption class="sr">Ventas por día</caption><thead><tr><th scope="col">Día</th><th scope="col" class="num">Pedidos</th><th scope="col" class="num">Monto</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </section>
+    <p class="nota-proto" style="color:var(--text-muted);margin-top:var(--space-6)">Prototipo: cifras, pedidos y productos ilustrativos.</p>
+  </div></main>
+
+  <nav class="nav-inf sobre-tinta" aria-label="Panel" data-nav-inf></nav>
+</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>Boceto — El Álbum (inicio, celular)</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  :root{--tinta:#0F0F0F;--papel:#F3EDDD;--blanco:#FAF8F3;--azul:#4A86B0;--azul-prof:#2B5F86;--f:'Archivo',system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:390px;height:844px;overflow:hidden;background:var(--papel);font-family:var(--f);color:var(--tinta)}
+  header{height:56px;background:var(--tinta);color:var(--blanco);display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+  header .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-stretch:112%;font-size:17px}
+  .banda{background:var(--azul);padding:12px 14px 10px;display:flex;justify-content:space-between;align-items:end;border-bottom:3px solid var(--tinta)}
+  .banda h2{font-weight:900;font-stretch:125%;font-size:30px;line-height:.9;color:var(--tinta)}
+  .banda span{font-weight:700;font-size:14px}
+  .pagina{padding:16px 14px 0;display:grid;grid-template-columns:1fr 84px;gap:12px}
+  .figurita{position:relative;background:var(--blanco);border-radius:14px;padding:9px;box-shadow:0 0 0 2px var(--tinta)}
+  .figurita .foto{background:var(--tinta);border-radius:7px;height:262px;display:grid;place-items:center}
+  .num{position:absolute;top:-10px;left:-8px;width:52px;height:52px;border-radius:50%;background:var(--blanco);border:2px solid var(--tinta);display:grid;place-items:center;font-weight:900;font-stretch:80%;font-size:22px}
+  .casilleros{display:grid;gap:12px;align-content:start}
+  .casillero{height:125px;border:2px dashed #8E897C;border-radius:10px;display:grid;place-items:center;font-weight:900;font-stretch:80%;font-size:26px;color:#8E897C}
+  .datos{padding:14px}
+  h1{font-weight:900;font-stretch:118%;font-size:30px;line-height:.95}
+  .meta{font-size:15px;font-weight:600;margin-top:4px}
+  .precio{display:flex;gap:10px;align-items:baseline;margin-top:10px}
+  .precio b{font-weight:900;font-stretch:110%;font-size:28px}
+  .precio s{font-size:14px;color:#55524A}
+  .talles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+  .talles button{height:46px;border:2px solid var(--tinta);background:var(--blanco);border-radius:8px;font-family:var(--f);font-weight:800;font-size:18px}
+  .talles .sel{background:var(--azul-prof);border-color:var(--azul-prof);color:var(--blanco)}
+  .talles .off{color:#9A968C;border-color:#C9C4B8;text-decoration:line-through}
+  .agregar{width:100%;height:52px;border:0;border-radius:8px;background:var(--azul-prof);color:var(--blanco);font-family:var(--f);font-weight:700;font-size:17px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#FAF8F3"/><circle cx="20" cy="20" r="16" fill="#F3EDDD" stroke="#0F0F0F" stroke-width="2"/><text x="20" y="25" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="14" fill="#4A86B0" stroke="#0F0F0F" stroke-width=".6">TRF</text></svg>Todo Retro Fútbol</div>
+  <span>Bolsa (2)</span>
+</header>
+<div class="banda"><h2>Boca<br>Juniors</h2><span>Clubes argentinos · pág. 12</span></div>
+<div class="pagina">
+  <div class="figurita">
+    <span class="num">147</span>
+    <div class="foto">
+      <svg width="200" height="218" viewBox="0 0 240 262" aria-label="Ilustración provisoria de camiseta">
+        <defs><clipPath id="c"><path d="M78 30 C92 40 148 40 162 30 L214 52 L236 116 L196 128 L190 104 L190 258 L50 258 L50 104 L44 128 L4 116 L26 52 Z"/></clipPath></defs>
+        <g clip-path="url(#c)"><rect width="240" height="262" fill="#1D3A8A"/><rect y="126" width="240" height="40" fill="#F2C230"/></g>
+        <path d="M78 30 C92 40 148 40 162 30 L214 52 L236 116 L196 128 L190 104 L190 258 L50 258 L50 104 L44 128 L4 116 L26 52 Z" fill="none" stroke="#FAF8F3" stroke-width="4.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="casilleros"><div class="casillero">148</div><div class="casillero">149</div></div>
+</div>
+<div class="datos">
+  <h1>Boca Juniors 1981</h1>
+  <p class="meta">Titular · Reedición</p>
+  <div class="precio"><b>$ 85.000</b><s>$ 95.000</s></div>
+  <div class="talles"><button>S</button><button class="sel">M</button><button>L</button><button class="off" disabled>XL</button></div>
+  <button class="agregar">Pegala en tu bolsa</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:4px 14px 0">
+  <div class="casillero" style="height:120px">150</div><div class="casillero" style="height:120px">151</div><div class="casillero" style="height:120px">152</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo — Boca Juniors 1981 · Todo Retro Fútbol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Big+Shoulders+Stencil+Display:wght@900&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="tienda.css">
+<link rel="stylesheet" href="tienda-flujos.css">
+<script src="tienda-marco.js" defer></script>
+<script src="proto.js" defer></script>
+<script src="tienda.js" defer></script>
+</head>
+<body class="tienda">
+<header data-cartel="Catálogo"></header>
+
+<main class="contenedor">
+  <ol class="migas" aria-label="Estás en"><li><a href="index.html">Inicio</a></li><li><a href="catalogo.html">80s</a></li><li aria-current="page">Boca Juniors 1981</li></ol>
+
+  <div class="ficha">
+    <div>
+      <div class="galeria" aria-roledescription="galería" aria-label="Fotos del producto">
+        <p class="gancho-ficha stencil" aria-hidden="true">07</p>
+        <div class="galeria-pista azulejo" tabindex="0">
+          <figure><div data-kit="boca" data-percha data-alt="Frente de la camiseta (ilustración provisoria)"></div><figcaption>Frente. Ilustración provisoria</figcaption></figure>
+          <figure><div data-kit="boca" data-alt="Dorso de la camiseta (ilustración provisoria)"></div><figcaption>Dorso. Ilustración provisoria</figcaption></figure>
+          <figure><p class="detalle">Foto del escudo</p><figcaption>Se reemplaza por foto real</figcaption></figure>
+          <figure><p class="detalle">Foto del cuello y la etiqueta</p><figcaption>Se reemplaza por foto real</figcaption></figure>
+        </div>
+        <div class="galeria-puntos" aria-hidden="true"><span data-activo></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+
+    <div class="ficha-compra">
+      <article class="etiqueta" data-compra data-prod="boca" data-nombre="Boca Juniors 1981" data-precio="85000" aria-labelledby="nombre">
+        <div class="etq-cabeza">
+          <div>
+            <h1 id="nombre" class="etq-nombre display">Boca Juniors</h1>
+            <dl class="etq-datos"><div><dt>Temporada</dt><dd class="stencil" style="font-size:20px">1981</dd></div><div><dt>Tipo</dt><dd>Titular</dd></div></dl>
+          </div>
+          <p class="etq-precio num-tab"><span class="sr">Precio:</span>$ 85.000<s><span class="sr">Antes:</span>$ 95.000</s></p>
+        </div>
+        <p style="margin-top:var(--space-3)"><span class="marca marca-oferta">Oferta −11%</span></p>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:var(--space-4)">
+          <p id="talle-t" style="font-weight:700">Talle</p><a href="#guia" style="font-size:var(--type-text-sm);font-weight:600">Guía de talles</a>
+        </div>
+        <div class="talles" role="group" aria-labelledby="talle-t" style="margin-top:var(--space-2)">
+          <button type="button" class="talle" aria-pressed="false">S</button>
+          <button type="button" class="talle" aria-pressed="false">M</button>
+          <button type="button" class="talle" aria-pressed="false" data-ultimo data-stock="1">L</button>
+          <button type="button" class="talle" disabled aria-label="XL agotado">XL</button>
+        </div>
+        <p class="falta-talle" role="status"></p>
+        <button type="button" class="btn btn-primario btn-ancho js-agregar">Agregar a la bolsa</button>
+        <a class="etq-ayuda" href="#"><svg class="ico" aria-hidden="true"><use href="iconos.svg#whatsapp"/></svg>Consultar por WhatsApp</a>
+      </article>
+
+      <ul class="datos-envio">
+        <li><svg class="ico" aria-hidden="true"><use href="iconos.svg#camion"/></svg><div><b>Envío por Correo Argentino</b>A domicilio o a sucursal. El costo se calcula con tu código postal.</div></li>
+        <li><svg class="ico" aria-hidden="true"><use href="iconos.svg#local"/></svg><div><b>Retiro en persona</b>Sin costo. Coordinamos día y horario por WhatsApp.</div></li>
+        <li><svg class="ico" aria-hidden="true"><use href="iconos.svg#tarjeta"/></svg><div><b>Mercado Pago o transferencia</b>También efectivo si la retirás.</div></li>
+        <li><svg class="ico" aria-hidden="true"><use href="iconos.svg#cambio"/></svg><div><b>Cambios de talle</b>Según la política de cambios. <a href="#">Ver condiciones</a></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="bloque" aria-labelledby="ft">
+    <h2 id="ft" class="display">Ficha técnica</h2>
+    <dl class="ficha-tecnica">
+      <dt>Equipo</dt><dd>Boca Juniors</dd>
+      <dt>Temporada</dt><dd>1981</dd>
+      <dt>Tipo</dt><dd>Titular</dd>
+      <dt>Producto</dt><dd>Reedición nueva</dd>
+      <dt>Tela</dt><dd>Dato a completar por la tienda</dd>
+      <dt>Código</dt><dd class="num-tab">BOC-1981-TIT</dd>
+    </dl>
+  </section>
+
+  <section class="bloque" id="guia" aria-labelledby="gt">
+    <h2 id="gt" class="display">Guía de talles</h2>
+    <p class="muted" style="margin-bottom:var(--space-4)">Medidas de la prenda en centímetros, tomadas con la camiseta apoyada. Valores ilustrativos: la tienda carga los reales de cada molde.</p>
+    <div style="overflow-x:auto">
+      <table class="planilla">
+        <thead><tr><th scope="col">Talle</th><th scope="col" class="num">Ancho de pecho</th><th scope="col" class="num">Largo</th><th scope="col" class="num">Manga</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">S</th><td class="num">50</td><td class="num">70</td><td class="num">20</td></tr>
+          <tr><th scope="row">M</th><td class="num">53</td><td class="num">72</td><td class="num">21</td></tr>
+          <tr><th scope="row">L</th><td class="num">56</td><td class="num">74</td><td class="num">22</td></tr>
+          <tr><th scope="row">XL</th><td class="num">59</td><td class="num">76</td><td class="num">23</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="bloque seccion" aria-labelledby="rel" style="padding-bottom:var(--space-16)">
+    <div class="seccion-cabeza"><h2 id="rel" class="seccion-titulo display">Del mismo armario</h2><a href="catalogo.html">Ver los 80s</a></div>
+    <ul class="estante" data-columnas="4" data-estante="relacionadas"></ul>
+  </section>
+</main>
+
+<div class="barra-compra" aria-hidden="true">
+  <p class="num-tab">$ 85.000<small>Boca Juniors 1981</small></p>
+  <a class="btn btn-primario" href="#nombre" tabindex="-1">Elegir talle</a>
+</div>
+
+<footer data-pie></footer>
+</body>
+</html>
