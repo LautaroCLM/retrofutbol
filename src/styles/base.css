@@ -1,0 +1,115 @@
+/* Piso de calidad: selección, foco, cursor y barras de desplazamiento con los colores de la marca. */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--ink-500) var(--cream-100);
+  }
+
+  body {
+    font-family: var(--font-text);
+    font-size: var(--type-text-md);
+    line-height: var(--leading-text);
+    color: var(--text-strong);
+    background: var(--surface-wall);
+    caret-color: var(--action);
+    font-variant-numeric: lining-nums;
+  }
+
+  ::selection {
+    background: var(--blue-500);
+    color: var(--ink-900);
+  }
+
+  :focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  .sobre-tinta :focus-visible {
+    outline: var(--focus-ring-on-dark);
+  }
+
+  a {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+  }
+}
+
+/* Big Shoulders se publica con eje de tamaño óptico: 72 equivale al corte "Display". */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-variation-settings: "opsz" 72;
+  line-height: var(--leading-display);
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+}
+
+@utility stencil {
+  font-family: var(--font-stencil);
+  font-weight: 900;
+  font-variation-settings: "opsz" 72;
+  line-height: var(--leading-num);
+}
+
+@utility num-tab {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pared de azulejo: juntas de 46 px sobre crema. */
+@utility azulejo {
+  background-color: var(--surface-wall);
+  background-image:
+    linear-gradient(var(--tile-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tile-line) 1px, transparent 1px);
+  background-size: var(--tile-size) var(--tile-size);
+}
+
+/* Panel lateral (dialog nativo): foco atrapado, Esc y fondo los da el navegador. */
+@layer components {
+  dialog.lateral {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    width: min(420px, 100%);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: var(--surface-wall);
+    color: var(--text-strong);
+    flex-direction: column;
+    transform: translateX(100%);
+    transition:
+      transform var(--dur-drawer) var(--ease-drawer),
+      display var(--dur-drawer) allow-discrete,
+      overlay var(--dur-drawer) allow-discrete;
+  }
+
+  dialog.lateral[open] {
+    display: flex;
+    transform: none;
+  }
+
+  dialog.lateral::backdrop {
+    background: rgb(15 15 15 / 0);
+    transition:
+      background-color var(--dur-drawer) ease,
+      display var(--dur-drawer) allow-discrete,
+      overlay var(--dur-drawer) allow-discrete;
+  }
+
+  dialog.lateral[open]::backdrop {
+    background: rgb(15 15 15 / 0.5);
+  }
+
+  @starting-style {
+    dialog.lateral[open] {
+      transform: translateX(100%);
+    }
+    dialog.lateral[open]::backdrop {
+      background: rgb(15 15 15 / 0);
+    }
+  }
+}

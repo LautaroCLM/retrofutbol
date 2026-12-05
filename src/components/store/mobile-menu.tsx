@@ -1,0 +1,46 @@
+"use client";
+
+import Link from "next/link";
+import { useRef } from "react";
+
+import { IconButton } from "@/components/ui/icon-button";
+
+import { STORE_NAV } from "./nav-links";
+
+export function MobileMenu() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const close = () => dialog.current?.close();
+  return (
+    <>
+      <IconButton
+        icon="menu"
+        label="Menú"
+        className="lg:hidden"
+        onClick={() => dialog.current?.showModal()}
+      />
+      <dialog
+        ref={dialog}
+        className="lateral"
+        aria-label="Menú"
+        onClick={(event) => event.target === dialog.current && close()}
+      >
+        <div className="sobre-tinta flex h-16 items-center justify-between bg-band pr-2 pl-4 text-on-band">
+          <p className="display text-display-xs">Menú</p>
+          <IconButton icon="cerrar" label="Cerrar el menú" onClick={close} />
+        </div>
+        <nav aria-label="Principal" className="grid p-4">
+          {STORE_NAV.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={close}
+              className="display border-b border-border-subtle py-3 text-display-sm no-underline"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+      </dialog>
+    </>
+  );
+}

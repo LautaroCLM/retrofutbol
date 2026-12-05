@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 
+import { fontVariables } from "@/lib/fonts";
+
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Todo Retro Fútbol",
+  title: { default: "Todo Retro Fútbol", template: "%s · Todo Retro Fútbol" },
   description: "Camisetas retro de clubes y selecciones.",
 };
 
-// Las tipografías y los tokens del sistema de diseño (DESIGN.md) entran en la Etapa 3.1.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-AR">
+    <html lang="es-AR" className={fontVariables}>
       <body>{children}</body>
     </html>
   );

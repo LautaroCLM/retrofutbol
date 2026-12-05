@@ -1,8 +1,4 @@
 @import "tailwindcss";
-
-/* Base provisoria de la Etapa 3.0. En 3.1 se reemplaza por los tokens de DESIGN.md. */
-:root {
-  color-scheme: light;
-  background: #f3eddd;
-  color: #0f0f0f;
-}
+@import "../styles/tokens.css";
+@import "../styles/theme.css";
+@import "../styles/base.css";

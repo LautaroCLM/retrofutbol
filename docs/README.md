@@ -1,6 +1,6 @@
 # Todo Retro Fútbol — Documentación del proyecto
 
-Etapa actual: **3 — Implementación** (3.0 Fundaciones en revisión). Las Etapas 1 y 2 están aprobadas; el sistema de diseño vive en [`../DESIGN.md`](../DESIGN.md).
+Etapa actual: **3 — Implementación** (3.0 Fundaciones ✅ · 3.1 Design system en revisión). Las Etapas 1 y 2 están aprobadas; el sistema de diseño vive en [`../DESIGN.md`](../DESIGN.md).
 
 | Documento | Contenido |
 |---|---|

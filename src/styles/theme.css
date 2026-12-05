@@ -1,0 +1,83 @@
+/* Puente entre los tokens (tokens.css) y las utilidades de Tailwind.
+   Familias, radios y curvas se declaran acá porque son espacios de nombres de Tailwind. */
+
+@theme {
+  --font-stencil: var(--font-big-shoulders-stencil), Impact, sans-serif;
+  --font-display: var(--font-big-shoulders), Impact, "Arial Narrow", sans-serif;
+  --font-text: var(--font-hanken-grotesk), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-chapa: 3px;
+  --radius-etiqueta: 4px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@theme inline {
+  --color-ink: var(--ink-900);
+  --color-ink-700: var(--ink-700);
+  --color-ink-500: var(--ink-500);
+  --color-ink-400: var(--ink-400);
+  --color-ink-200: var(--ink-200);
+  --color-ink-100: var(--ink-100);
+  --color-cream-50: var(--cream-50);
+  --color-cream-100: var(--cream-100);
+  --color-cream-200: var(--cream-200);
+  --color-white: var(--white);
+
+  --color-wall: var(--surface-wall);
+  --color-tag: var(--surface-tag);
+  --color-band: var(--surface-band);
+  --color-locker: var(--surface-locker);
+  --color-locker-hover: var(--surface-locker-hover);
+  --color-signature: var(--brand-signature);
+
+  --color-strong: var(--text-strong);
+  --color-muted: var(--text-muted);
+  --color-disabled: var(--text-disabled);
+  --color-on-band: var(--text-on-band);
+
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-selected: var(--selected);
+  --color-selected-soft: var(--selected-soft);
+
+  --color-border-strong: var(--border-strong);
+  --color-border-control: var(--border-control);
+  --color-border-subtle: var(--border-subtle);
+
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --color-admin-bg: var(--admin-bg);
+  --color-admin-surface: var(--admin-surface);
+  --color-admin-row-hover: var(--admin-row-hover);
+
+  --text-num-hook: var(--type-num-hook);
+  --text-num-hook--line-height: var(--leading-num);
+  --text-display-lg: var(--type-display-lg);
+  --text-display-lg--line-height: var(--leading-display);
+  --text-display-md: var(--type-display-md);
+  --text-display-md--line-height: var(--leading-display);
+  --text-display-sm: var(--type-display-sm);
+  --text-display-sm--line-height: var(--leading-display);
+  --text-display-xs: var(--type-display-xs);
+  --text-display-xs--line-height: var(--leading-display);
+
+  --text-admin-h1: var(--admin-type-h1);
+  --text-admin-h2: var(--admin-type-h2);
+  --text-admin-h3: var(--admin-type-h3);
+  --text-admin-body: var(--admin-type-body);
+  --text-admin-small: var(--admin-type-small);
+  --text-admin-kpi: var(--admin-type-kpi);
+
+  --shadow-overlay: var(--shadow-overlay);
+}

@@ -4,7 +4,7 @@ import { parseEnv, publicEnvSchema, serverEnvSchema } from "./schema";
 
 const valid = {
   NEXT_PUBLIC_SITE_URL: "http://localhost:3000",
-  NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:54321",
+  NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:56321",
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_clave_de_prueba_local",
   SUPABASE_SECRET_KEY: "sb_secret_clave_de_prueba_local_123",
 };
