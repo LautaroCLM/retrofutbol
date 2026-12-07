@@ -2,8 +2,11 @@
 
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 
+import { notifyOrderCreated } from "@/features/notifications/notify-order-created";
 import { CATALOG_TAG } from "@/features/storefront/catalog-tag";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 import { createOrder } from "./create-order";
 import { checkoutSchema } from "./schemas";
@@ -72,6 +75,17 @@ export async function placeOrder(_prev: PlaceOrderState, form: FormData): Promis
     return fail("Revisá los datos marcados.", errors);
   }
 
+  // El token de Turnstile vale una sola vez: se verifica recién con los datos ya validados.
+  const human = await verifyTurnstile(field(form, "cf-turnstile-response"));
+  if (!human.ok) {
+    if (human.reason === "misconfigured") console.error("Turnstile sin configurar en producción.");
+    return fail(
+      human.reason === "failed"
+        ? "No pudimos verificar que sos una persona. Probá de nuevo."
+        : "No pudimos verificar tu pedido en este momento. Probá de nuevo en un minuto.",
+    );
+  }
+
   let result;
   try {
     result = await createOrder(parsed.data);
@@ -81,5 +95,20 @@ export async function placeOrder(_prev: PlaceOrderState, form: FormData): Promis
   if (!result.ok) return fail(result.error, {}, Boolean(result.problems));
 
   updateTag(CATALOG_TAG); // el stock cambió
+  if (result.created && result.total !== null) {
+    const { contact, paymentMethod } = parsed.data;
+    // Después de responder: el email no demora ni puede romper la confirmación.
+    after(() =>
+      notifyOrderCreated({
+        to: contact.email,
+        name: contact.name,
+        number: result.number,
+        token: result.token,
+        total: result.total!,
+        paymentMethod,
+        expiresAtMs: result.expiresAtMs,
+      }),
+    );
+  }
   redirect(`/pedido/${result.token}`);
 }

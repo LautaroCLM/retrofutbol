@@ -4,6 +4,7 @@ import { Suspense } from "react";
 
 import { CheckoutForm } from "@/features/orders/components/checkout-form";
 import { getCheckoutOptions } from "@/features/orders/queries";
+import { getPublicEnv } from "@/lib/env/public";
 
 export const metadata: Metadata = { title: "Finalizar compra", robots: { index: false } };
 
@@ -20,5 +21,6 @@ export default function CheckoutPage() {
 
 async function Options() {
   await connection();
-  return <CheckoutForm options={await getCheckoutOptions()} />;
+  const siteKey = getPublicEnv().NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? null;
+  return <CheckoutForm options={await getCheckoutOptions()} turnstileSiteKey={siteKey} />;
 }

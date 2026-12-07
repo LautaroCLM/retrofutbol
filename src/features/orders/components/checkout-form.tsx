@@ -14,6 +14,7 @@ import { placeOrder, type PlaceOrderState } from "../actions";
 import { computeTotals } from "../pricing";
 import type { CheckoutOptions } from "../queries";
 import { PAYMENT_LABELS, type PaymentMethod } from "../types";
+import { TurnstileWidget } from "./turnstile-widget";
 import { OrderSummary } from "./order-summary";
 
 const INITIAL: PlaceOrderState = { error: null, fieldErrors: {}, stockChanged: false };
@@ -21,7 +22,13 @@ const legend = "mb-2 text-lg font-bold";
 const radioRow =
   "flex min-h-14 items-start gap-3 rounded-chapa border-2 border-ink bg-tag p-3 has-[:checked]:bg-cream-200";
 
-export function CheckoutForm({ options }: { options: CheckoutOptions }) {
+export function CheckoutForm({
+  options,
+  turnstileSiteKey,
+}: {
+  options: CheckoutOptions;
+  turnstileSiteKey: string | null;
+}) {
   const cart = useCart();
   const [state, action, pending] = useActionState(placeOrder, INITIAL);
   const [requestId] = useState(() => crypto.randomUUID());
@@ -296,6 +303,10 @@ export function CheckoutForm({ options }: { options: CheckoutOptions }) {
             />
           )}
         </Field>
+
+        {turnstileSiteKey ? (
+          <TurnstileWidget siteKey={turnstileSiteKey} resetSignal={state} />
+        ) : null}
 
         <Button type="submit" full disabled={pending || lines.length === 0 || chosen === null}>
           {pending ? "Creando tu pedido…" : "Confirmar pedido"}

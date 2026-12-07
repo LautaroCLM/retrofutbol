@@ -1,0 +1,69 @@
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
+
+const env = vi.hoisted(() => ({
+  key: "re_test" as string | undefined,
+  from: "TRF <p@x.com>" as string | undefined,
+}));
+vi.mock("@/lib/env/server", () => ({
+  getServerEnv: () => ({ RESEND_API_KEY: env.key, EMAIL_FROM: env.from }),
+}));
+
+const { sendEmail } = await import("./send-email");
+const { orderReceivedEmail } = await import("./order-received");
+
+const mail = { to: "c@x.com", subject: "s", html: "<p>h</p>", text: "t", idempotencyKey: "k1" };
+const reply = (ok: boolean) => vi.fn(async () => ({ ok }) as Response);
+
+describe("sendEmail", () => {
+  it("manda a Resend con la clave, el remitente y la clave de idempotencia", async () => {
+    const fetcher = reply(true);
+    expect(await sendEmail(mail, fetcher)).toBe("sent");
+    const [url, init] = fetcher.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe("https://api.resend.com/emails");
+    expect((init.headers as Record<string, string>).Authorization).toBe("Bearer re_test");
+    expect((init.headers as Record<string, string>)["Idempotency-Key"]).toBe("k1");
+    expect(JSON.parse(init.body as string)).toMatchObject({
+      from: "TRF <p@x.com>",
+      to: ["c@x.com"],
+    });
+  });
+  it("sin configuración no envía nada ni lo simula", async () => {
+    env.key = undefined;
+    const fetcher = reply(true);
+    expect(await sendEmail(mail, fetcher)).toBe("skipped");
+    expect(fetcher).not.toHaveBeenCalled();
+    env.key = "re_test";
+  });
+  it("informa el fallo sin lanzar", async () => {
+    expect(await sendEmail(mail, reply(false))).toBe("failed");
+    const boom = vi.fn(async () => {
+      throw new Error("red");
+    });
+    expect(await sendEmail(mail, boom as unknown as typeof fetch)).toBe("failed");
+  });
+});
+
+describe("orderReceivedEmail", () => {
+  const base = {
+    name: "Ana",
+    number: "TRF-000007",
+    total: 159000,
+    paymentMethod: "bank_transfer" as const,
+    link: "https://x.ar/pedido/abc",
+    expiresAtMs: null,
+  };
+  it("incluye número, total y link, y no datos bancarios", () => {
+    const { subject, text, html } = orderReceivedEmail(base);
+    expect(subject).toContain("TRF-000007");
+    expect(text).toContain("$ 159.000");
+    expect(html).toContain("https://x.ar/pedido/abc");
+    expect(text).not.toMatch(/CBU|alias/i);
+  });
+  it("escapa HTML en el nombre", () => {
+    const { html } = orderReceivedEmail({ ...base, name: "<img src=x onerror=alert(1)>" });
+    expect(html).not.toContain("<img");
+    expect(html).toContain("&lt;img");
+  });
+});

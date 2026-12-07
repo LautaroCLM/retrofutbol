@@ -11,7 +11,16 @@ import { priceOrder, type PricingProduct, type Problem } from "./pricing";
 import type { CheckoutInput } from "./schemas";
 
 export type CreateOrderResult =
-  { ok: true; token: string; number: string } | { ok: false; error: string; problems?: Problem[] };
+  | {
+      ok: true;
+      token: string;
+      number: string;
+      /** false si el envío ya estaba procesado (doble clic): no hay que avisar de nuevo. */
+      created: boolean;
+      total: number | null;
+      expiresAtMs: number | null;
+    }
+  | { ok: false; error: string; problems?: Problem[] };
 
 type Raw = Record<string, unknown>;
 const DEFAULT_RESERVATION_HOURS = 24;
@@ -34,6 +43,9 @@ export async function createOrder(input: CheckoutInput): Promise<CreateOrderResu
         ok: true,
         token: String(requestSnap.get("token")),
         number: String(requestSnap.get("number")),
+        created: false,
+        total: null,
+        expiresAtMs: null,
       };
     }
 
@@ -205,6 +217,13 @@ export async function createOrder(input: CheckoutInput): Promise<CreateOrderResu
       orderId: orderRef.id,
       createdAt: FieldValue.serverTimestamp(),
     });
-    return { ok: true, token, number };
+    return {
+      ok: true,
+      token,
+      number,
+      created: true,
+      total: priced.total,
+      expiresAtMs: expiresAt.toMillis(),
+    };
   });
 }

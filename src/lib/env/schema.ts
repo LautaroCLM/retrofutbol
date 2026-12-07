@@ -10,6 +10,8 @@ const url = z.url({ protocol: /^https?$/ });
 
 export const publicEnvSchema = z.object({
   NEXT_PUBLIC_SITE_URL: url,
+  /** Clave pública de Cloudflare Turnstile (la ve el navegador; no es secreta). */
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().min(1).optional(),
 });
 
 export const serverEnvSchema = publicEnvSchema.extend({
@@ -20,6 +22,11 @@ export const serverEnvSchema = publicEnvSchema.extend({
   FIREBASE_SERVICE_ACCOUNT_JSON: z.string().min(2).optional(),
   /** Bucket de Storage para las fotos. Si falta se usa `<proyecto>.firebasestorage.app`. */
   FIREBASE_STORAGE_BUCKET: z.string().min(1).optional(),
+  /** Clave secreta de Turnstile. En producción es obligatoria: sin ella no se aceptan pedidos. */
+  TURNSTILE_SECRET_KEY: z.string().min(1).optional(),
+  /** Resend: clave de API y remitente verificado (ej. «Todo Retro Fútbol <pedidos@tudominio.com.ar>»). */
+  RESEND_API_KEY: z.string().min(1).optional(),
+  EMAIL_FROM: z.string().min(3).optional(),
 });
 
 export type PublicEnv = z.infer<typeof publicEnvSchema>;
