@@ -24,7 +24,7 @@ function readServiceAccount(json: string) {
   }
 }
 
-function getAdminApp(): App {
+export function getAdminApp(): App {
   const existing = getApps()[0];
   if (existing) return existing;
 

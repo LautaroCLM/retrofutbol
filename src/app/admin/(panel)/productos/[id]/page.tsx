@@ -4,6 +4,9 @@ import { notFound } from "next/navigation";
 import { requireStaff } from "@/features/auth/staff";
 import { ProductForm } from "@/features/catalog/products/components/product-form";
 import { StockForm } from "@/features/catalog/products/components/stock-form";
+import { ImageGrid } from "@/features/catalog/images/components/image-grid";
+import { UploadForm } from "@/features/catalog/images/components/upload-form";
+import { MAX_IMAGES_PER_PRODUCT } from "@/features/catalog/images/limits";
 import { loadFormOptions } from "@/features/catalog/products/form-options";
 import { productInitialValues } from "@/features/catalog/products/initial-values";
 import { getProduct } from "@/features/catalog/products/repository";
@@ -49,6 +52,14 @@ export default async function EditarProductoPage({ params, searchParams }: Props
           El producto se guardó, pero no pudimos cargar todo el stock inicial. Revisalo abajo.
         </p>
       ) : null}
+      <section className="mb-10 grid gap-4">
+        <h2 className="text-admin-h2 font-bold">Fotos</h2>
+        <ImageGrid productId={product.id} images={product.images} />
+        <UploadForm
+          productId={product.id}
+          remaining={MAX_IMAGES_PER_PRODUCT - product.images.length}
+        />
+      </section>
       <ProductForm
         key={product.id}
         editingId={product.id}

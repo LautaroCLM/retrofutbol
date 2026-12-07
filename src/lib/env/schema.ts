@@ -18,6 +18,8 @@ export const serverEnvSchema = publicEnvSchema.extend({
   FIREBASE_WEB_API_KEY: z.string().min(1),
   /** JSON de la cuenta de servicio. Obligatorio fuera de los emuladores (se verifica en el Admin SDK). */
   FIREBASE_SERVICE_ACCOUNT_JSON: z.string().min(2).optional(),
+  /** Bucket de Storage para las fotos. Si falta se usa `<proyecto>.firebasestorage.app`. */
+  FIREBASE_STORAGE_BUCKET: z.string().min(1).optional(),
 });
 
 export type PublicEnv = z.infer<typeof publicEnvSchema>;

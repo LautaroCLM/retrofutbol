@@ -109,8 +109,11 @@ export async function updateProduct(
     );
     const variants = input.variants.map((v) => ({ ...v, stock: current.get(v.id) ?? 0 }));
     const previous = snap.get("status") as string;
+    // Las fotos las administra su propio módulo: acá no se reescriben para no pisar una subida.
+    const fields: Record<string, unknown> = documentFor({ ...input, variants }, refs);
+    delete fields.images;
     tx.update(ref, {
-      ...documentFor({ ...input, variants }, refs),
+      ...fields,
       ...(input.status === "published" && previous !== "published"
         ? { publishedAt: FieldValue.serverTimestamp() }
         : {}),
