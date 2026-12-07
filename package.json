@@ -16,6 +16,7 @@
     "emulators": "node scripts/emulators.mjs",
     "test:rules": "firebase emulators:exec --only firestore,storage \"vitest run --config vitest.rules.config.mts\"",
     "staff:create": "node --env-file=.env.local scripts/create-staff.mjs",
+    "seed:demo": "node --env-file=.env.local scripts/seed-demo.mjs",
     "test:integration": "firebase emulators:exec --only firestore \"vitest run --config vitest.integration.config.mts\""
   },
   "dependencies": {

@@ -21,6 +21,17 @@ npm run dev                  # http://localhost:3000 (en otra terminal)
 
 La primera vez, los emuladores descargan sus componentes. Los datos se guardan en `.firebase-data/` al cerrarlos.
 
+## Datos de ejemplo
+
+Con los emuladores corriendo, cargá camisetas ficticias (con imágenes, talles, stock, formas de entrega y datos bancarios inventados):
+
+```bash
+npm run seed:demo              # carga lo que falte, sin pisar lo tuyo
+npm run seed:demo -- --borrar  # borra los datos de ejemplo
+```
+
+Solo funciona contra los emuladores locales.
+
 ## Scripts
 
 | Script                                | Qué hace                                                         |
