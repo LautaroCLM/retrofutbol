@@ -1,8 +1,8 @@
 import { slugify } from "../slugify";
-import type { TaxonomyDef } from "./config";
+import type { FieldDef, TaxonomyDef } from "./config";
 
 /** Lee el FormData según los campos declarados: lo que no está declarado se ignora. */
-export function readRaw(def: TaxonomyDef, formData: FormData): Record<string, unknown> {
+export function readRaw(def: { fields: FieldDef[] }, formData: FormData): Record<string, unknown> {
   const raw: Record<string, unknown> = {};
   for (const field of def.fields) {
     const value = formData.get(field.name);
@@ -36,6 +36,8 @@ export function withDerived(
   const data = { ...raw };
   if (def.kind === "temporadas") Object.assign(data, seasonYears(String(raw.label ?? "")));
   if (def.hasSlug) data.slug = id;
+  // Sin monto cargado = sin envío gratis.
+  if (def.kind === "envios" && !data.freeOverAmount) data.freeOverAmount = null;
   if (def.kind === "categorias") data.parentId = existing?.parentId ?? null;
   return data;
 }

@@ -7,7 +7,14 @@ export type StoreImage = {
   blurDataUrl: string | null;
 };
 
-export type StoreSize = { sizeId: string; label: string; stock: number; sortOrder: number };
+export type StoreSize = {
+  variantId: string;
+  sizeId: string;
+  label: string;
+  stock: number;
+  sortOrder: number;
+  priceOverride: number | null;
+};
 
 export type StoreProduct = {
   id: string;

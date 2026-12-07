@@ -10,7 +10,7 @@ import { decadeLabel } from "../format";
 import type { StoreProduct } from "../types";
 import { Gallery } from "./gallery";
 import { ProductCard } from "./product-card";
-import { SizeAvailability } from "./size-availability";
+import { AddToBag } from "@/features/cart/components/add-to-bag";
 
 export function ProductDetail({
   product,
@@ -67,9 +67,7 @@ export function ProductDetail({
             </div>
             <div>
               <p className="mb-2 font-bold">Talle</p>
-              <div className="pb-3">
-                <SizeAvailability sizes={product.sizes} />
-              </div>
+              <AddToBag productId={product.id} sizes={product.sizes} />
             </div>
           </Tag>
         </div>

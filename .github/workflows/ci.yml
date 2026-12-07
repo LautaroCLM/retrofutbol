@@ -33,6 +33,8 @@ jobs:
           java-version: 21
       - name: Reglas de seguridad de Firebase
         run: npm run test:rules
+      - name: Pruebas de integración (pedidos y stock)
+        run: npm run test:integration
       - name: Build
         run: npm run build
         env:

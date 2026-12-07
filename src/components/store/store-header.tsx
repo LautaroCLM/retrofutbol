@@ -3,13 +3,14 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { Plate } from "@/components/ui/plate";
 
+import { BagLink } from "./bag-link";
 import { MobileMenu } from "./mobile-menu";
 import { STORE_NAV } from "./nav-links";
 
 const iconLink =
   "relative inline-grid size-11 place-items-center rounded-chapa transition-colors duration-[var(--dur-fast)] hover:bg-cream-50/[.12]";
 
-/** Cartel de tinta fijo arriba, con la placa esmaltada. La bolsa se conecta en la Etapa 3.5. */
+/** Cartel de tinta fijo arriba, con la placa esmaltada. */
 export function StoreHeader() {
   return (
     <header className="sobre-tinta sticky top-0 z-[var(--z-sticky)] bg-band text-on-band">
@@ -30,9 +31,7 @@ export function StoreHeader() {
           <Link href="/catalogo" aria-label="Buscar" className={iconLink}>
             <Icon name="buscar" />
           </Link>
-          <Link href="/bolsa" aria-label="Bolsa" className={iconLink}>
-            <Icon name="bolsa" />
-          </Link>
+          <BagLink />
           <MobileMenu />
         </div>
       </div>

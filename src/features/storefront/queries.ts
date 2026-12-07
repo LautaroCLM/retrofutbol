@@ -63,6 +63,8 @@ export async function getPublishedProducts(): Promise<StoreProduct[]> {
         sizes: variants
           .filter((v) => v.isActive === true)
           .map((v) => ({
+            variantId: String(v.id),
+            priceOverride: typeof v.priceOverride === "number" ? v.priceOverride : null,
             sizeId: String(v.sizeId),
             label: sizeInfo.get(String(v.sizeId))?.label ?? String(v.sizeId),
             stock: num(v.stock),

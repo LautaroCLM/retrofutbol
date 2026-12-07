@@ -33,6 +33,19 @@ const nextConfig: NextConfig = {
     ],
     dangerouslyAllowLocalIP: dev,
   },
+  async headers() {
+    return [
+      {
+        // El link del pedido es secreto: no se indexa, no se guarda en cachés compartidas y no se filtra por Referer.
+        source: "/pedido/:path*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

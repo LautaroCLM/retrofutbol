@@ -7,6 +7,7 @@ import {
   sizeSchema,
   teamSchema,
 } from "../schemas/taxonomy";
+import { shippingMethodSchema } from "@/features/settings/schemas";
 
 export type FieldDef = {
   name: string;
@@ -17,7 +18,7 @@ export type FieldDef = {
   hint?: string;
 };
 
-export type TaxonomyKind = "categorias" | "equipos" | "temporadas" | "marcas" | "talles";
+export type TaxonomyKind = "categorias" | "equipos" | "temporadas" | "marcas" | "talles" | "envios";
 
 export type TaxonomyDef = {
   kind: TaxonomyKind;
@@ -29,6 +30,8 @@ export type TaxonomyDef = {
   /** Los documentos con slug lo guardan además como campo. */
   hasSlug: boolean;
   schema: ZodType<Record<string, unknown>>;
+  /** A dónde vuelve el enlace de arriba. Por defecto, el Catálogo. */
+  back?: { href: string; label: string };
   fields: FieldDef[];
 };
 
@@ -122,6 +125,51 @@ export const TAXONOMIES: Record<TaxonomyKind, TaxonomyDef> = {
         ],
       },
       { name: "sortOrder", label: "Orden", type: "number", hint: "Define el orden en la tienda." },
+    ],
+  },
+  envios: {
+    kind: "envios",
+    collection: "shippingMethods",
+    singular: "método de entrega",
+    plural: "Métodos de entrega",
+    titleField: "name",
+    hasSlug: false,
+    schema: shippingMethodSchema,
+    back: { href: "/admin/configuracion", label: "Configuración" },
+    fields: [
+      { name: "name", label: "Nombre", type: "text", hint: "Ej.: Correo Argentino a domicilio." },
+      {
+        name: "kind",
+        label: "Tipo",
+        type: "select",
+        options: [
+          { value: "shipping", label: "Envío" },
+          { value: "pickup", label: "Retiro en persona" },
+        ],
+      },
+      { name: "description", label: "Descripción", type: "text", optional: true },
+      {
+        name: "price",
+        label: "Costo (ARS)",
+        type: "number",
+        hint: "Solo números. 0 si no tiene costo.",
+      },
+      {
+        name: "freeOverAmount",
+        label: "Gratis desde (ARS)",
+        type: "number",
+        optional: true,
+        hint: "Dejá 0 si no hay envío gratis.",
+      },
+      {
+        name: "etaText",
+        label: "Plazo",
+        type: "text",
+        optional: true,
+        hint: "Ej.: 3 a 6 días hábiles.",
+      },
+      { name: "sortOrder", label: "Orden", type: "number" },
+      { name: "isActive", label: "Disponible en el checkout", type: "checkbox" },
     ],
   },
 };

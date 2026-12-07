@@ -15,7 +15,8 @@
     "check": "npm run lint && npm run typecheck && npm run format:check && npm run test",
     "emulators": "node scripts/emulators.mjs",
     "test:rules": "firebase emulators:exec --only firestore,storage \"vitest run --config vitest.rules.config.mts\"",
-    "staff:create": "node --env-file=.env.local scripts/create-staff.mjs"
+    "staff:create": "node --env-file=.env.local scripts/create-staff.mjs",
+    "test:integration": "firebase emulators:exec --only firestore \"vitest run --config vitest.integration.config.mts\""
   },
   "dependencies": {
     "firebase-admin": "^14.5.1",

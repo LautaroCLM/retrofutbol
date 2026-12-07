@@ -24,7 +24,9 @@ const base: StoreProduct = {
   isFeatured: false,
   totalStock: 5,
   publishedAtMs: 1,
-  sizes: [{ sizeId: "m", label: "M", stock: 5, sortOrder: 2 }],
+  sizes: [
+    { variantId: "v-m", priceOverride: null, sizeId: "m", label: "M", stock: 5, sortOrder: 2 },
+  ],
   images: [],
   seoTitle: null,
   seoDescription: null,
@@ -43,7 +45,9 @@ const catalog = [
     price: 200,
     minPrice: 200,
     publishedAtMs: 2,
-    sizes: [{ sizeId: "l", label: "L", stock: 0, sortOrder: 3 }],
+    sizes: [
+      { variantId: "v-l", priceOverride: null, sizeId: "l", label: "L", stock: 0, sortOrder: 3 },
+    ],
     totalStock: 0,
   }),
   make({

@@ -29,8 +29,8 @@ export default async function TaxonomyPage({ params, searchParams }: Props) {
 
   return (
     <>
-      <Link href="/admin/catalogo" className="text-admin-small font-semibold">
-        ← Catálogo
+      <Link href={def.back?.href ?? "/admin/catalogo"} className="text-admin-small font-semibold">
+        ← {def.back?.label ?? "Catálogo"}
       </Link>
       <h1 className="mt-2 text-admin-h1 font-bold">{def.plural}</h1>
 

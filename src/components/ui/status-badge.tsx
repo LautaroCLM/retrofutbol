@@ -3,13 +3,24 @@ import { cx } from "@/lib/cx";
 import { Icon, type IconName } from "./icon";
 
 export type OrderStatus =
-  "pendiente_pago" | "pagado" | "en_preparacion" | "despachado" | "entregado" | "cancelado";
+  | "pendiente_pago"
+  | "pagado"
+  | "en_preparacion"
+  | "despachado"
+  | "listo_retiro"
+  | "entregado"
+  | "cancelado";
 
 const STATUS: Record<OrderStatus, { label: string; icon: IconName; tone: string }> = {
   pendiente_pago: { label: "Esperando pago", icon: "reloj", tone: "bg-warning-soft text-warning" },
   pagado: { label: "Pagado", icon: "check", tone: "bg-info-soft text-info" },
   en_preparacion: { label: "En preparación", icon: "stock", tone: "bg-cream-200 text-ink" },
   despachado: { label: "Despachado", icon: "camion", tone: "bg-success-soft text-success" },
+  listo_retiro: {
+    label: "Listo para retirar",
+    icon: "local",
+    tone: "bg-success-soft text-success",
+  },
   entregado: { label: "Entregado", icon: "check", tone: "bg-success-soft text-success" },
   cancelado: { label: "Cancelado", icon: "cerrar", tone: "bg-danger-soft text-danger" },
 };
