@@ -1,0 +1,133 @@
+import Link from "next/link";
+
+import { Mark } from "@/components/ui/mark";
+import { Price } from "@/components/ui/price";
+import { Tag } from "@/components/ui/tag";
+import { KIT_LABELS } from "@/features/catalog/products/labels";
+import { discountPercent } from "@/lib/format";
+
+import { decadeLabel } from "../format";
+import type { StoreProduct } from "../types";
+import { Gallery } from "./gallery";
+import { ProductCard } from "./product-card";
+import { SizeAvailability } from "./size-availability";
+
+export function ProductDetail({
+  product,
+  related,
+}: {
+  product: StoreProduct;
+  related: StoreProduct[];
+}) {
+  const percent = discountPercent(product.price, product.compareAtPrice);
+  const soldOut = product.totalStock <= 0;
+  const facts: [string, string | null][] = [
+    ["Equipo", product.teamName],
+    ["Temporada", product.seasonLabel],
+    ["Tipo", KIT_LABELS[product.kitType] ?? null],
+    ["Marca", product.brandName],
+  ];
+
+  return (
+    <div className="mx-auto max-w-[var(--container-max)] px-3 pb-16 lg:px-8">
+      <ol aria-label="Estás en" className="flex flex-wrap gap-2 py-3 text-sm text-muted">
+        <li>
+          <Link href="/">Inicio</Link>
+        </li>
+        <li className="before:mr-2 before:content-['/']">
+          <Link href="/catalogo">Catálogo</Link>
+        </li>
+        <li aria-current="page" className="before:mr-2 before:content-['/']">
+          {product.name}
+        </li>
+      </ol>
+
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start">
+        <Gallery images={product.images} name={product.name} />
+
+        <div className="lg:sticky lg:top-20">
+          <Tag className="grid gap-4" aria-labelledby="nombre">
+            <div className="grid grid-cols-[1fr_auto] items-end gap-3">
+              <div>
+                <h1 id="nombre" className="display text-display-md normal-case">
+                  {product.name}
+                </h1>
+                <p className="mt-1 text-sm font-semibold text-muted">
+                  {[product.teamName, product.seasonLabel, KIT_LABELS[product.kitType]]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+              </div>
+              <Price price={product.minPrice} compareAt={product.compareAtPrice} />
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {percent ? <Mark kind="oferta" percent={percent} /> : null}
+              {product.isNew ? <Mark kind="nuevo" /> : null}
+              {soldOut ? <Mark kind="agotado" /> : null}
+            </div>
+            <div>
+              <p className="mb-2 font-bold">Talle</p>
+              <div className="pb-3">
+                <SizeAvailability sizes={product.sizes} />
+              </div>
+            </div>
+          </Tag>
+        </div>
+      </div>
+
+      {product.description || product.features.length > 0 ? (
+        <section className="mt-12 max-w-2xl" aria-labelledby="desc">
+          <h2 id="desc" className="display text-display-sm">
+            Sobre esta camiseta
+          </h2>
+          {product.description ? (
+            <p className="mt-3 whitespace-pre-line">{product.description}</p>
+          ) : null}
+          {product.features.length > 0 ? (
+            <ul className="mt-3 list-disc pl-5">
+              {product.features.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+          ) : null}
+        </section>
+      ) : null}
+
+      <section className="mt-12 max-w-2xl" aria-labelledby="ficha">
+        <h2 id="ficha" className="display text-display-sm">
+          Ficha técnica
+        </h2>
+        <dl className="mt-3 grid grid-cols-[8rem_1fr] gap-y-2 border-t-2 border-ink pt-3">
+          {facts
+            .filter((row): row is [string, string] => row[1] !== null)
+            .map(([label, value]) => (
+              <div key={label} className="contents">
+                <dt className="text-muted">{label}</dt>
+                <dd className="font-semibold">{value}</dd>
+              </div>
+            ))}
+        </dl>
+      </section>
+
+      {related.length > 0 ? (
+        <section className="mt-14" aria-labelledby="rel">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 id="rel" className="display text-display-sm">
+              Del mismo armario
+            </h2>
+            {product.decade !== null ? (
+              <Link href={`/catalogo?epoca=${product.decade}`} className="font-semibold">
+                Ver los {decadeLabel(product.decade)}
+              </Link>
+            ) : null}
+          </div>
+          <ul className="mt-6 grid grid-cols-2 gap-x-3 gap-y-10 overflow-x-clip md:grid-cols-4 lg:gap-x-6">
+            {related.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </ul>
+        </section>
+      ) : null}
+    </div>
+  );
+}

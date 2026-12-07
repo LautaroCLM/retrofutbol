@@ -2,8 +2,9 @@
 
 import { randomUUID } from "node:crypto";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 
+import { CATALOG_TAG } from "@/features/storefront/catalog-tag";
 import { requireStaff } from "@/features/auth/staff";
 import { adminDb } from "@/lib/firebase/admin";
 import { adminBucket } from "@/lib/firebase/storage";
@@ -94,6 +95,7 @@ export async function uploadImages(
     };
   }
   revalidatePath(`/admin/productos/${productId}`);
+  updateTag(CATALOG_TAG);
   return { error: null, done: true };
 }
 
@@ -107,6 +109,7 @@ export async function deleteImage(productId: string, imageId: string) {
   });
   if (removedPath) await adminBucket().file(removedPath).delete({ ignoreNotFound: true });
   revalidatePath(`/admin/productos/${productId}`);
+  updateTag(CATALOG_TAG);
 }
 
 export async function moveImageAction(productId: string, imageId: string, direction: -1 | 1) {
@@ -114,4 +117,5 @@ export async function moveImageAction(productId: string, imageId: string, direct
   if (!PRODUCT_ID.test(productId) || (direction !== -1 && direction !== 1)) return;
   await mutateImages(productId, (current) => moveImage(current, imageId, direction));
   revalidatePath(`/admin/productos/${productId}`);
+  updateTag(CATALOG_TAG);
 }

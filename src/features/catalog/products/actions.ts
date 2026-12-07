@@ -1,11 +1,13 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { requireStaff } from "@/features/auth/staff";
 import { applyStockMovement } from "@/features/inventory/apply-stock-movement";
+
+import { CATALOG_TAG } from "@/features/storefront/catalog-tag";
 
 import { productSchema } from "../schemas/product";
 import { slugify } from "../slugify";
@@ -126,6 +128,7 @@ export async function saveProduct(
     if (!result.ok) stockFailed = true;
   }
   revalidatePath("/admin/productos");
+  updateTag(CATALOG_TAG);
   redirect(`/admin/productos/${id}${stockFailed ? "?aviso=stock" : "?guardado=1"}`);
 }
 
@@ -150,5 +153,6 @@ export async function adjustStock(
   });
   if (!result.ok) return { error: result.message, done: false };
   revalidatePath(`/admin/productos/${productId}`);
+  updateTag(CATALOG_TAG);
   return { error: null, done: true };
 }

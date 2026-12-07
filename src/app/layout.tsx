@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 
+import { getPublicEnv } from "@/lib/env/public";
 import { fontVariables } from "@/lib/fonts";
 
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getPublicEnv().NEXT_PUBLIC_SITE_URL),
   title: { default: "Todo Retro Fútbol", template: "%s · Todo Retro Fútbol" },
   description: "Camisetas retro de clubes y selecciones.",
 };

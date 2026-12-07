@@ -1,7 +1,9 @@
 "use server";
 
+import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 
+import { CATALOG_TAG } from "@/features/storefront/catalog-tag";
 import { requireStaff } from "@/features/auth/staff";
 
 import { getTaxonomy } from "./config";
@@ -64,5 +66,6 @@ export async function saveTaxonomy(
     }
     return { error: GENERIC, fieldErrors: {}, values };
   }
+  updateTag(CATALOG_TAG);
   redirect(`/admin/catalogo/${def.kind}`);
 }
