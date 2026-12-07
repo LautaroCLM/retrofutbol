@@ -92,6 +92,12 @@ describe("productSchema", () => {
     expect(sameSku.error?.issues[0]?.message).toBe("Hay SKU repetidos.");
   });
 
+  it("el precio anterior tiene que ser mayor que el actual", () => {
+    const base = { ...product, price: 100 };
+    expect(productSchema.safeParse({ ...base, compareAtPrice: 100 }).success).toBe(false);
+    expect(productSchema.safeParse({ ...base, compareAtPrice: 150 }).success).toBe(true);
+  });
+
   it("no deja publicar sin talles activos", () => {
     const result = productSchema.safeParse({
       ...product,

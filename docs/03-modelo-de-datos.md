@@ -33,7 +33,7 @@ counters/orders                    ← siguiente número de pedido
 
 | Campo | Nota |
 |---|---|
-| `slug` | único, ej. `boca-juniors-1981-titular`. La unicidad se garantiza con un documento `slugs/{slug}` creado en la misma transacción |
+| `slug` | único, ej. `boca-juniors-1981-titular`. Es también el id del documento: la unicidad la garantiza `create` de Firestore, sin colección aparte |
 | `name, description, features[]` | descripción en markdown; `features` son viñetas |
 | `categoryId, teamId, seasonId, brandId` | referencias por id; `teamId`, `seasonId` y `brandId` admiten `null` |
 | `kitType` | `home`, `away`, `third`, `goalkeeper`, `training`, `other` |

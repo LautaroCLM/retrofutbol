@@ -1,0 +1,65 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import { requireStaff } from "@/features/auth/staff";
+import { ProductForm } from "@/features/catalog/products/components/product-form";
+import { StockForm } from "@/features/catalog/products/components/stock-form";
+import { loadFormOptions } from "@/features/catalog/products/form-options";
+import { productInitialValues } from "@/features/catalog/products/initial-values";
+import { getProduct } from "@/features/catalog/products/repository";
+
+export const instant = false;
+
+type Props = {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ guardado?: string; aviso?: string }>;
+};
+
+export default async function EditarProductoPage({ params, searchParams }: Props) {
+  await requireStaff();
+  const [{ id }, query] = await Promise.all([params, searchParams]);
+  const [product, options] = await Promise.all([getProduct(id), loadFormOptions()]);
+  if (!product) notFound();
+
+  const labelOf = new Map(options.sizes.map((s) => [s.value, s.label]));
+  const stockBySize = Object.fromEntries(product.variants.map((v) => [v.sizeId, v.stock]));
+  const variants = product.variants
+    .filter((v) => v.isActive)
+    .map((v) => ({ id: v.id, label: labelOf.get(v.sizeId) ?? v.sizeId, stock: v.stock }));
+
+  return (
+    <>
+      <Link href="/admin/productos" className="text-admin-small font-semibold">
+        ← Productos
+      </Link>
+      <h1 className="mt-2 mb-6 text-admin-h1 font-bold">{product.name}</h1>
+      {query.guardado ? (
+        <p
+          role="status"
+          className="mb-6 rounded-chapa bg-success-soft px-3 py-2 text-admin-body font-semibold text-success"
+        >
+          Guardado.
+        </p>
+      ) : null}
+      {query.aviso === "stock" ? (
+        <p
+          role="alert"
+          className="mb-6 rounded-chapa bg-warning-soft px-3 py-2 text-admin-body font-semibold text-warning"
+        >
+          El producto se guardó, pero no pudimos cargar todo el stock inicial. Revisalo abajo.
+        </p>
+      ) : null}
+      <ProductForm
+        key={product.id}
+        editingId={product.id}
+        initial={productInitialValues(product)}
+        stockBySize={stockBySize}
+        {...options}
+      />
+      <section className="mt-10 grid gap-4 border-t border-border pt-6">
+        <h2 className="text-admin-h2 font-bold">Ajustar stock</h2>
+        <StockForm productId={product.id} variants={variants} />
+      </section>
+    </>
+  );
+}

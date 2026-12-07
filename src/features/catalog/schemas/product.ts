@@ -70,6 +70,13 @@ export const productSchema = z
     if (new Set(p.variants.map((v) => v.sku)).size !== p.variants.length) {
       ctx.addIssue({ code: "custom", path: ["variants"], message: "Hay SKU repetidos." });
     }
+    if (p.compareAtPrice !== null && p.compareAtPrice <= p.price) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["compareAtPrice"],
+        message: "Tiene que ser mayor que el precio actual.",
+      });
+    }
     if (p.status === "published" && p.variants.every((v) => !v.isActive)) {
       ctx.addIssue({
         code: "custom",
