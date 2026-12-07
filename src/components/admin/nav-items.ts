@@ -8,6 +8,7 @@ export const ADMIN_NAV: AdminNavItem[] = [
   { href: "/admin/productos", label: "Productos", icon: "camiseta" },
   { href: "/admin/stock", label: "Stock", icon: "stock" },
   { href: "/admin/catalogo", label: "Catálogo", icon: "etiquetas" },
+  { href: "/admin/paginas", label: "Páginas", icon: "ojo" },
   { href: "/admin/configuracion", label: "Configuración", icon: "ajustes" },
 ];
 

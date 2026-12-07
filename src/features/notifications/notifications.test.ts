@@ -12,6 +12,7 @@ vi.mock("@/lib/env/server", () => ({
 
 const { sendEmail } = await import("./send-email");
 const { orderReceivedEmail } = await import("./order-received");
+const { withdrawalReceivedEmail } = await import("./withdrawal-received");
 
 const mail = { to: "c@x.com", subject: "s", html: "<p>h</p>", text: "t", idempotencyKey: "k1" };
 const reply = (ok: boolean) => vi.fn(async () => ({ ok }) as Response);
@@ -65,5 +66,18 @@ describe("orderReceivedEmail", () => {
     const { html } = orderReceivedEmail({ ...base, name: "<img src=x onerror=alert(1)>" });
     expect(html).not.toContain("<img");
     expect(html).toContain("&lt;img");
+  });
+});
+
+describe("withdrawalReceivedEmail", () => {
+  it("incluye el código y escapa el nombre", () => {
+    const mail = withdrawalReceivedEmail({
+      name: "<b>Ana</b>",
+      orderNumber: "TRF-000001",
+      code: "ARR-ABCDEFGH",
+    });
+    expect(mail.text).toContain("ARR-ABCDEFGH");
+    expect(mail.html).not.toContain("<b>Ana");
+    expect(mail.html).toContain("&lt;b&gt;Ana");
   });
 });

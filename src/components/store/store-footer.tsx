@@ -4,7 +4,7 @@ import { Plate } from "@/components/ui/plate";
 
 import { FOOTER_GROUPS } from "./nav-links";
 
-/** Pie de tinta. El Botón de arrepentimiento es obligatorio (Res. SCI 424/2020) y se implementa en 3.8. */
+/** Pie de tinta. El Botón de arrepentimiento es obligatorio (Res. SCI 424/2020). */
 export function StoreFooter() {
   return (
     <footer className="sobre-tinta bg-band pt-12 pb-8 text-on-band">
