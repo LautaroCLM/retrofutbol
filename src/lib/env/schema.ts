@@ -25,6 +25,10 @@ export const serverEnvSchema = publicEnvSchema.extend({
   /** Clave secreta de Turnstile. En producción es obligatoria: sin ella no se aceptan pedidos. */
   TURNSTILE_SECRET_KEY: z.string().min(1).optional(),
   /** Resend: clave de API y remitente verificado (ej. «Todo Retro Fútbol <pedidos@tudominio.com.ar>»). */
+  /** Cloudinary para las fotos. Con las tres, las fotos nuevas van ahí; sin ellas, a Firebase Storage. */
+  CLOUDINARY_CLOUD_NAME: z.string().min(1).optional(),
+  CLOUDINARY_API_KEY: z.string().min(1).optional(),
+  CLOUDINARY_API_SECRET: z.string().min(1).optional(),
   RESEND_API_KEY: z.string().min(1).optional(),
   EMAIL_FROM: z.string().min(3).optional(),
 });

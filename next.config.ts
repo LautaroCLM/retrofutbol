@@ -4,6 +4,8 @@ const dev = process.env.NODE_ENV !== "production";
 const bucket =
   process.env.FIREBASE_STORAGE_BUCKET ?? `${process.env.FIREBASE_PROJECT_ID}.firebasestorage.app`;
 
+const cloud = process.env.CLOUDINARY_CLOUD_NAME;
+
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
@@ -11,8 +13,17 @@ const nextConfig: NextConfig = {
   // Las fotos de producto se suben por Server Action: hasta 6 fotos de 10 MB por envío.
   experimental: { serverActions: { bodySizeLimit: "64mb" } },
   images: {
-    // Solo las fotos de producto de nuestro bucket (y el emulador en desarrollo).
+    // Solo las fotos de producto de nuestra cuenta (y el emulador en desarrollo).
     remotePatterns: [
+      ...(cloud
+        ? [
+            {
+              protocol: "https" as const,
+              hostname: "res.cloudinary.com",
+              pathname: `/${cloud}/image/upload/**`,
+            },
+          ]
+        : []),
       {
         protocol: "https",
         hostname: "firebasestorage.googleapis.com",

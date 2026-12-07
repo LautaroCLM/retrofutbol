@@ -7,7 +7,7 @@ import { revalidatePath, updateTag } from "next/cache";
 import { CATALOG_TAG } from "@/features/storefront/catalog-tag";
 import { requireStaff } from "@/features/auth/staff";
 import { adminDb } from "@/lib/firebase/admin";
-import { adminBucket } from "@/lib/firebase/storage";
+import { deletePhoto, newPhotoPath, savePhoto } from "@/lib/media/storage";
 
 import { MAX_FILES_PER_UPLOAD, MAX_IMAGES_PER_PRODUCT, MAX_UPLOAD_BYTES } from "./limits";
 import { moveImage, removeImage } from "./list";
@@ -54,15 +54,9 @@ export async function uploadImages(
       };
     }
     const id = randomUUID();
-    const storagePath = `products/${productId}/${id}.webp`;
+    const storagePath = newPhotoPath(productId, id);
     try {
-      await adminBucket()
-        .file(storagePath)
-        .save(processed.buffer, {
-          resumable: false,
-          contentType: "image/webp",
-          metadata: { cacheControl: "public, max-age=31536000, immutable" },
-        });
+      await savePhoto(storagePath, processed.buffer);
     } catch {
       return { error: GENERIC, done: false };
     }
@@ -88,7 +82,7 @@ export async function uploadImages(
 
   if (!saved) {
     // No quedaron referenciadas: se borran para no dejar archivos huérfanos.
-    await Promise.allSettled(uploaded.map((i) => adminBucket().file(i.storagePath).delete()));
+    await Promise.allSettled(uploaded.map((i) => deletePhoto(i.storagePath)));
     return {
       error: tooMany ? `Un producto admite hasta ${MAX_IMAGES_PER_PRODUCT} fotos.` : GENERIC,
       done: false,
@@ -107,7 +101,12 @@ export async function deleteImage(productId: string, imageId: string) {
     removedPath = current.find((i) => i.id === imageId)?.storagePath ?? null;
     return removedPath ? removeImage(current, imageId) : null;
   });
-  if (removedPath) await adminBucket().file(removedPath).delete({ ignoreNotFound: true });
+  // La foto ya salió del producto: si falla borrar el archivo, queda huérfano pero no se ve.
+  if (removedPath) {
+    await deletePhoto(removedPath).catch(() =>
+      console.error("No se pudo borrar un archivo de foto."),
+    );
+  }
   revalidatePath(`/admin/productos/${productId}`);
   updateTag(CATALOG_TAG);
 }

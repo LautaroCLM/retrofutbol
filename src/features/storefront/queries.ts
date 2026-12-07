@@ -4,7 +4,7 @@ import { cacheLife, cacheTag } from "next/cache";
 
 import { SALE_STATUSES, type OrderItem } from "@/features/orders/types";
 import { adminDb } from "@/lib/firebase/admin";
-import { publicFileUrl } from "@/lib/firebase/storage";
+import { publicFileUrl } from "@/lib/media/storage";
 
 import { CATALOG_TAG } from "./catalog-tag";
 import type { StoreCategory, StoreProduct } from "./types";

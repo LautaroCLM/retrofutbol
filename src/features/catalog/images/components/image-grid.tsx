@@ -1,4 +1,4 @@
-import { publicFileUrl } from "@/lib/firebase/storage";
+import { publicFileUrl } from "@/lib/media/storage";
 
 import { deleteImage, moveImageAction } from "../actions";
 import type { ProductImage } from "../repository";
