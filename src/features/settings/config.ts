@@ -21,7 +21,7 @@ export const SETTINGS: Record<SettingsId, SettingsDef> = {
     title: "Tienda",
     intro: "Datos de contacto y reglas de los pedidos.",
     schema: storeSettingsSchema,
-    defaults: { reservationHours: "24", transferDiscountPercent: "0" },
+    defaults: { reservationHours: "24", transferDiscountPercent: "0", lowStockThreshold: "2" },
     fields: [
       { name: "contactEmail", label: "Email de contacto", type: "text", optional: true },
       {
@@ -49,6 +49,12 @@ export const SETTINGS: Record<SettingsId, SettingsDef> = {
         label: "Descuento por transferencia (%)",
         type: "number",
         hint: "0 si no hay descuento.",
+      },
+      {
+        name: "lowStockThreshold",
+        label: "Aviso de stock bajo",
+        type: "number",
+        hint: "Un talle con esta cantidad o menos aparece en el inicio del panel. Cada producto puede tener el suyo.",
       },
     ],
   },

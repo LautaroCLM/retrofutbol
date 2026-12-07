@@ -26,6 +26,7 @@ export const storeSettingsSchema = z.object({
   pickupNote: optionalText(300),
   reservationHours: z.number().int().min(1).max(168),
   transferDiscountPercent: z.number().min(0).max(50),
+  lowStockThreshold: z.number().int().min(0).max(1_000),
 });
 
 export const bankTransferSchema = z.object({
