@@ -4,9 +4,8 @@ import { parseEnv, publicEnvSchema, serverEnvSchema } from "./schema";
 
 const valid = {
   NEXT_PUBLIC_SITE_URL: "http://localhost:3000",
-  NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:56321",
-  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_clave_de_prueba_local",
-  SUPABASE_SECRET_KEY: "sb_secret_clave_de_prueba_local_123",
+  FIREBASE_PROJECT_ID: "demo-todo-retro-futbol",
+  FIREBASE_WEB_API_KEY: "clave-web-de-prueba",
 };
 
 describe("parseEnv", () => {
@@ -14,26 +13,34 @@ describe("parseEnv", () => {
     expect(parseEnv(serverEnvSchema, valid)).toEqual(valid);
   });
 
-  it("el esquema público no expone el secreto", () => {
-    const parsed = parseEnv(publicEnvSchema, valid);
-    expect(parsed).not.toHaveProperty("SUPABASE_SECRET_KEY");
+  it("la cuenta de servicio es opcional (los emuladores no la necesitan)", () => {
+    const withAccount = { ...valid, FIREBASE_SERVICE_ACCOUNT_JSON: "{}" };
+    expect(parseEnv(serverEnvSchema, withAccount)).toEqual(withAccount);
+  });
+
+  it("el esquema público no expone variables de servidor", () => {
+    const parsed = parseEnv(publicEnvSchema, {
+      ...valid,
+      FIREBASE_SERVICE_ACCOUNT_JSON: "{}",
+    });
+    expect(parsed).toEqual({ NEXT_PUBLIC_SITE_URL: "http://localhost:3000" });
   });
 
   it("nombra las variables faltantes sin mostrar valores", () => {
     const roto = {
       ...valid,
-      SUPABASE_SECRET_KEY: undefined,
+      FIREBASE_PROJECT_ID: undefined,
       NEXT_PUBLIC_SITE_URL: "no-es-una-url",
     };
     expect(() => parseEnv(serverEnvSchema, roto)).toThrowError(
-      /NEXT_PUBLIC_SITE_URL, SUPABASE_SECRET_KEY/,
+      /NEXT_PUBLIC_SITE_URL, FIREBASE_PROJECT_ID/,
     );
     expect(() => parseEnv(serverEnvSchema, roto)).not.toThrowError(/no-es-una-url/);
   });
 
   it("rechaza protocolos que no son http o https", () => {
     expect(() =>
-      parseEnv(publicEnvSchema, { ...valid, NEXT_PUBLIC_SUPABASE_URL: "javascript:alert(1)" }),
-    ).toThrowError(/NEXT_PUBLIC_SUPABASE_URL/);
+      parseEnv(publicEnvSchema, { ...valid, NEXT_PUBLIC_SITE_URL: "javascript:alert(1)" }),
+    ).toThrowError(/NEXT_PUBLIC_SITE_URL/);
   });
 });

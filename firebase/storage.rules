@@ -1,0 +1,23 @@
+rules_version = '2';
+
+// Fotos de producto: products/{productId}/{archivo}.
+// Lectura pública por URL; subir, reemplazar o borrar solo el staff (custom claim `role`).
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isStaff() {
+      return request.auth != null && request.auth.token.get('role', '') in ['owner', 'staff'];
+    }
+
+    function isProductImage() {
+      return request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(webp|jpeg|png|avif)');
+    }
+
+    match /products/{productId}/{fileName} {
+      allow read: if true;
+      allow create, update: if isStaff() && isProductImage();
+      allow delete: if isStaff();
+    }
+  }
+}

@@ -66,9 +66,9 @@ Validación: aprobar los prototipos en celular y escritorio.
 ### Etapa 3 — Implementación (por módulos)
 | Módulo | Contenido | Cómo se valida |
 |---|---|---|
-| 3.0 Fundaciones | Repositorio Git, Next.js + TypeScript + Tailwind, lint, formato, variables de entorno validadas, Supabase local y CI (tipos, lint y tests) | El proyecto corre y el CI pasa |
+| 3.0 Fundaciones | Repositorio Git, Next.js + TypeScript + Tailwind, lint, formato, variables de entorno validadas, Supabase local (luego Firebase, ver `06-decisiones.md`) y CI (tipos, lint y tests) | El proyecto corre y el CI pasa |
 | 3.1 Design system | Tokens, tipografías, componentes base y estructura de tienda y panel | Página de referencia de componentes revisada |
-| 3.2 Datos y acceso | Migraciones del catálogo, RLS, tests de RLS, login del panel y roles | Tests de seguridad en verde |
+| 3.2 Datos y acceso | Modelo del catálogo en Firestore (esquemas Zod), reglas de seguridad, tests de reglas, login del panel y roles | Tests de seguridad en verde |
 | 3.3 Productos (panel) | Taxonomías, editor de productos, fotos, talles y stock inicial | Alta de un producto real de punta a punta desde el celular |
 | 3.4 Catálogo (tienda) | Inicio, catálogo, búsqueda, filtros, ficha y SEO base | Navegación real con productos cargados |
 | 3.5 Compra | Carrito, checkout, `create_order`, confirmación, seguimiento, Turnstile y emails | E2E de compra completa; prueba de concurrencia sobre la última unidad |
@@ -78,7 +78,7 @@ Validación: aprobar los prototipos en celular y escritorio.
 | 3.9 Mercado Pago (confirmado, D2) | Checkout Pro, webhook con firma, idempotencia y conciliación | Pagos en modo prueba de MP aprobados y rechazados |
 
 ### Etapa 4 — Pruebas, calidad y lanzamiento
-- Revisión de seguridad (RLS, Server Actions, secretos, abuso del checkout).
+- Revisión de seguridad (reglas de Firebase, Server Actions, secretos, abuso del checkout).
 - E2E en celular y escritorio; responsive en 375, 768, 1024 y 1440 px.
 - Rendimiento (Core Web Vitals) y SEO técnico.
 - Auditoría de UX y accesibilidad con las skills de diseño.

@@ -110,7 +110,7 @@ Todo Retro Fútbol (TRF) vende camisetas de fútbol retro y hoy usa Instagram co
 
 | Área | Requerimiento |
 |---|---|
-| Seguridad | Toda escritura (productos, precios, stock, pedidos) se valida en el servidor y se protege con políticas en la base de datos (RLS). El público nunca puede modificar datos del catálogo ni de los pedidos. |
+| Seguridad | Toda escritura (productos, precios, stock, pedidos) se valida en el servidor y se protege con reglas de seguridad de Firebase (el navegador nunca escribe). El público nunca puede modificar datos del catálogo ni de los pedidos. |
 | Integridad | Crear un pedido y reservar stock es una sola operación atómica. Los precios se recalculan en el servidor y nunca se toman del navegador. |
 | Rendimiento | En el celular, objetivo de LCP < 2,5 s, CLS < 0,1 e INP < 200 ms (Core Web Vitals) en catálogo y ficha. Imágenes en AVIF/WebP con tamaños adaptados. |
 | SEO | Páginas renderizadas en el servidor, URLs legibles en español, metadatos, Open Graph para compartir en redes, sitemap y datos estructurados de producto. |

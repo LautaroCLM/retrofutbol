@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Elegido por el usuario y aprobado en la Etapa 1: Next.js (App Router) + TypeScript estricto, Supabase (Postgres con RLS, Auth y Storage), Tailwind CSS con tokens propios, primitivas Radix UI solo para componentes complejos y hosting en Vercel. Detalle en `docs/02-arquitectura.md`.
+Elegido por el usuario y aprobado en la Etapa 1: Next.js (App Router) + TypeScript estricto, Firebase (Firestore, Auth y Storage; cambio del 2026-12-06, ver `docs/06-decisiones.md`), Tailwind CSS con tokens propios, primitivas Radix UI solo para componentes complejos y hosting en Vercel. Detalle en `docs/02-arquitectura.md`.
 
 ## Users
 

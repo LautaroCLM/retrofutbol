@@ -43,3 +43,12 @@ next-env.d.ts
 
 # claude code (local)
 .claude/settings.local.json
+
+# firebase (datos locales de los emuladores)
+.firebase-data/
+.firebase/
+*-debug.log
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.emulators.log

@@ -1,0 +1,54 @@
+rules_version = '2';
+
+// Reglas de Firestore de Todo Retro Fútbol.
+//
+// Principios:
+//  1. TODA escritura pasa por el servidor de Next.js con el Admin SDK, que ignora estas reglas
+//     y valida con Zod + requireStaff(). Desde un navegador, nadie escribe: ni el público ni el staff.
+//  2. El público solo lee el catálogo visible (productos publicados y taxonomías activas).
+//  3. Lo que no aparece acá queda denegado (pedidos, clientes, pagos, configuración bancaria,
+//     inventario, arrepentimientos): solo el servidor accede.
+//
+// El rol viaja en el token como custom claim `role` ('owner' | 'staff'), fijado por el servidor.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isStaff() {
+      return request.auth != null && request.auth.token.get('role', '') in ['owner', 'staff'];
+    }
+
+    // Catálogo con estado: el público ve solo lo publicado.
+    match /products/{productId} {
+      allow read: if resource.data.status == 'published' || isStaff();
+      allow write: if false;
+    }
+
+    // Taxonomías con interruptor de visibilidad.
+    match /categories/{id} {
+      allow read: if resource.data.isActive == true || isStaff();
+      allow write: if false;
+    }
+    match /teams/{id} {
+      allow read: if resource.data.isActive == true || isStaff();
+      allow write: if false;
+    }
+    match /brands/{id} {
+      allow read: if resource.data.isActive == true || isStaff();
+      allow write: if false;
+    }
+
+    // Taxonomías sin estado propio.
+    match /seasons/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /sizes/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /sizeCharts/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

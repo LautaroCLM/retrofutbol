@@ -1,172 +1,110 @@
-# 03 — Modelo inicial de base de datos (PostgreSQL / Supabase)
+# 03 — Modelo de datos (Cloud Firestore)
 
-Modelo inicial para validar, no el SQL definitivo. Convenciones: claves `uuid`, `created_at` y `updated_at` en todas las tablas, nombres en inglés en la base (consistencia con el código) y textos visibles en español. Dinero en `numeric(12,2)` (ARS).
+> **Reescrito el 2026-12-06** al pasar de Supabase (Postgres) a Firebase. Cambia la forma, no el negocio: las entidades, los estados y las reglas son las mismas que se aprobaron en la Etapa 1. Convenciones: documentos con id legible o generado, campos en inglés `camelCase` (consistencia con el código), textos visibles en español, fechas como `Timestamp`, dinero como número en pesos (ARS) con hasta dos decimales.
 
-## 1. Diagrama de relaciones
+Firestore no tiene esquema, claves foráneas ni restricciones: **lo que antes hacían los `CHECK`, las claves y los triggers lo hacen los esquemas Zod** (`src/features/catalog/schemas/`) en cada Server Action, y las transacciones del servidor. Las reglas de seguridad (`firebase/firestore.rules`) son una segunda barrera para el acceso directo desde el navegador.
 
-```mermaid
-erDiagram
-    categories ||--o{ products : agrupa
-    teams ||--o{ products : ""
-    seasons ||--o{ products : ""
-    brands ||--o{ products : ""
-    size_charts ||--o{ products : ""
-    products ||--o{ product_images : tiene
-    products ||--o{ product_variants : tiene
-    sizes ||--o{ product_variants : ""
-    product_variants ||--o{ inventory_movements : registra
-    customers ||--o{ orders : realiza
-    orders ||--o{ order_items : contiene
-    product_variants ||--o{ order_items : ""
-    orders ||--o{ order_status_history : ""
-    orders ||--o{ payments : ""
-    shipping_methods ||--o{ orders : ""
-    orders ||--o{ inventory_movements : origina
+## 1. Mapa de colecciones
+
+```
+categories/{id}  teams/{id}  seasons/{id}  brands/{id}  sizes/{id}  sizeCharts/{id}
+products/{id}                      ← incluye variants[] e images[]
+inventoryMovements/{id}            ← libro de movimientos, solo inserción
+customers/{id}
+orders/{id}                        ← incluye items[]
+orders/{id}/statusHistory/{id}
+orders/{id}/payments/{id}
+withdrawalRequests/{id}
+shippingMethods/{id}   pages/{slug}
+settings/store   settings/bankTransfer
+counters/orders                    ← siguiente número de pedido
 ```
 
 ## 2. Catálogo
 
-### `categories`
-`id, name, slug (único), description, parent_id (null), sort_order, show_in_nav, is_active`
-Ejemplos: Clubes argentinos, Selecciones, Clubes de Europa, Mundiales. Se admite un nivel de subcategoría, pero no se usará si no hace falta.
-
-### `teams`
-`id, name, slug, short_name, kind ('club' | 'national_team'), country, is_active`
-
-### `seasons`
-`id, label ('1986', '1993/94'), start_year, end_year (null), decade (generada: 1980)`
-La década alimenta el filtro "Por época", propio de una tienda retro.
-
-### `brands`
-`id, name, slug, is_active` — Adidas, Le Coq Sportif, Topper, Umbro, Kappa, Puma, Penalty, etc.
-
-### `sizes`
-`id, label ('S', 'M', 'XL', '10 años'), group ('adulto' | 'niño'), sort_order`
-Los talles son una tabla y no un texto libre, así el filtro y el orden de visualización son consistentes.
-
-### `size_charts` (guías de talles)
-`id, name ('Molde retro adulto', 'Molde niño'), rows jsonb ([{ size_id, chest_cm, length_cm }]), notes`
-Como el negocio vende reediciones nuevas (D1), las medidas dependen del molde y no de cada prenda: se cargan una vez y se asignan a muchos productos.
+- **`categories`**: `name, slug, description, parentId, sortOrder, showInNav, isActive`. Ejemplos: Clubes argentinos, Selecciones, Clubes de Europa, Mundiales. Un nivel de subcategoría, solo si hace falta.
+- **`teams`**: `name, slug, shortName, kind ('club' | 'national_team'), country, isActive`.
+- **`seasons`**: `label ('1986', '1993/94'), startYear, endYear, decade`. La década (`1980`) se calcula al guardar y alimenta el filtro "Por época".
+- **`brands`**: `name, slug, isActive`.
+- **`sizes`**: `label ('S', 'XL', '10 años'), group ('adult' | 'kid'), sortOrder`. Los talles son una colección y no texto libre, así el filtro y el orden son consistentes.
+- **`sizeCharts`**: `name, rows [{ sizeId, chestCm, lengthCm }], notes`. Como el negocio vende reediciones nuevas (D1), las medidas dependen del molde y no de la prenda.
 
 ### `products`
-| Columna | Tipo | Nota |
-|---|---|---|
-| `id, slug` | uuid, text único | slug: `boca-juniors-1981-titular` |
-| `name` | text | |
-| `description` | text (markdown) | |
-| `features` | text[] | viñetas de características |
-| `category_id, team_id, season_id, brand_id` | FK | `team`, `season` y `brand` admiten null para casos especiales |
-| `kit_type` | enum | `home`, `away`, `third`, `goalkeeper`, `training`, `other` |
-| `size_chart_id` | FK null | guía de talles del molde (ver `size_charts`) |
-| `price` | numeric | precio de venta |
-| `compare_at_price` | numeric null | precio anterior; si es mayor que `price`, el producto está "en oferta" |
-| `status` | enum | `draft`, `published`, `archived` |
-| `is_featured, featured_order` | bool, int | |
-| `is_new` | bool | marca manual "Nuevo" |
-| `low_stock_threshold` | int null | null usa el valor global |
-| `seo_title, seo_description` | text null | null genera el valor automáticamente |
-| `search_vector` | tsvector generado | nombre, equipo, temporada, marca y características; `unaccent` + configuración en español |
-| `published_at, archived_at` | timestamptz | "novedades" ordena por `published_at` |
 
-### `product_variants`
-| Columna | Nota |
+| Campo | Nota |
 |---|---|
-| `id, product_id, size_id` | |
-| `option_label` | text null. Segunda dimensión opcional ("Manga larga"). Único por `(product_id, size_id, option_label)` |
-| `sku` | único |
-| `price_override` | null usa el precio del producto |
-| `stock` | int `>= 0`. **Solo lo modifican las funciones de inventario**, nunca un UPDATE directo |
-| `is_active` | |
+| `slug` | único, ej. `boca-juniors-1981-titular`. La unicidad se garantiza con un documento `slugs/{slug}` creado en la misma transacción |
+| `name, description, features[]` | descripción en markdown; `features` son viñetas |
+| `categoryId, teamId, seasonId, brandId` | referencias por id; `teamId`, `seasonId` y `brandId` admiten `null` |
+| `kitType` | `home`, `away`, `third`, `goalkeeper`, `training`, `other` |
+| `sizeChartId` | guía de talles del molde, o `null` |
+| `price`, `compareAtPrice` | si `compareAtPrice` > `price`, el producto está "en oferta" |
+| `status` | `draft`, `published`, `archived` |
+| `isFeatured, featuredOrder, isNew` | destacados y marca manual "Nuevo" |
+| `lowStockThreshold` | `null` usa el valor global |
+| `seoTitle, seoDescription` | `null` genera el valor automáticamente |
+| `publishedAt, archivedAt, createdAt, updatedAt` | los fija el servidor |
+| **`variants[]`** | talles: `id, sizeId, optionLabel, sku, priceOverride, stock, isActive` |
+| **`images[]`** | fotos: `id, storagePath, alt, sortOrder, width, height, blurDataUrl`; la primera es la portada |
+| denormalizados | `teamName, seasonLabel, decade, brandName, categorySlug, totalStock, minPrice` para listar y filtrar sin combinar colecciones |
 
-### `product_images`
-`id, product_id, storage_path, alt, sort_order, is_cover, width, height, blur_data_url`
+**Por qué los talles viven dentro del producto.** Un producto tiene unos 6 a 12 talles; guardarlos en el mismo documento hace que la ficha cueste **una** lectura (cada lectura se factura) y que descontar stock sea una transacción sobre un solo documento. Si un producto llegara a superar los límites de Firestore (1 MiB por documento) se pasaría a subcolección, sin cambiar la API del módulo. `stock` **no se edita desde el formulario**: solo lo modifican las funciones de inventario.
 
 ## 3. Inventario
 
-### `inventory_movements` (libro de movimientos, solo inserción)
-| Columna | Nota |
-|---|---|
-| `variant_id` | |
-| `kind` | enum: `restock` (entrada), `sale_reservation` (reserva por pedido), `reservation_release` (liberación por cancelación o vencimiento), `adjustment` (ajuste manual), `return` (devolución) |
-| `quantity` | int con signo (+ entra, − sale) |
-| `stock_after` | stock resultante, para auditar sin recalcular |
-| `order_id` | null si no viene de un pedido |
-| `note` | obligatoria en `adjustment` |
-| `created_by` | usuario del staff o null (sistema) |
+### `inventoryMovements` (libro, solo inserción)
+`productId, variantId, kind, quantity (con signo), stockAfter, orderId, note, createdBy, createdAt`
 
-El stock de la variante es una caché del libro: toda modificación pasa por `apply_stock_movement()`, que inserta el movimiento y actualiza `product_variants.stock` en la misma transacción.
+`kind`: `restock` (entrada), `sale_reservation` (reserva por pedido), `reservation_release` (liberación por cancelación o vencimiento), `adjustment` (ajuste manual, con `note` obligatoria), `return` (devolución).
+
+El stock del talle es una caché del libro. **Toda modificación pasa por `applyStockMovement()`**, que en una transacción verifica que el stock no quede negativo, actualiza el talle dentro del producto y agrega el movimiento.
 
 ## 4. Clientes y pedidos
 
-### `customers`
-`id, email (único, normalizado), full_name, phone, created_at`
-Clientes invitados que se agrupan por email. No tienen login en el MVP.
-
-### `orders`
-| Columna | Nota |
-|---|---|
-| `number` | serie legible: `TRF-000123` |
-| `access_token` | token aleatorio para `/pedido/[token]` |
-| `customer_id` + `contact_name, contact_email, contact_phone` | copia de los datos de contacto |
-| `status` | enum: `pending_payment`, `paid`, `preparing`, `shipped`, `ready_for_pickup`, `delivered`, `cancelled` |
-| `payment_method` | enum: `bank_transfer`, `cash_on_pickup`, `mercadopago` (futuro) |
-| `shipping_method_id` + `shipping_snapshot` | jsonb: nombre, tipo y costo al momento de la compra |
-| `shipping_address` | jsonb: calle, número, piso, ciudad, provincia, código postal y referencias |
-| `subtotal, discount_total, shipping_total, total` | calculados por el servidor |
-| `customer_notes, internal_notes` | |
-| `carrier, tracking_code, tracking_url` | |
-| `expires_at` | vencimiento de la reserva si sigue pendiente |
-| `paid_at, shipped_at, delivered_at, cancelled_at` | |
-
-### `order_items`
-`id, order_id, variant_id, product_id, product_name, variant_label, unit_price, quantity, line_total, image_path`
-Todo copiado al momento de la compra.
-
-### `order_status_history`
-`id, order_id, from_status, to_status, note, changed_by, created_at`
-
-### `payments` (preparada para Mercado Pago)
-`id, order_id, provider ('manual' | 'mercadopago'), method, status ('pending' | 'approved' | 'rejected' | 'refunded'), amount, provider_payment_id, raw_payload jsonb, created_at`
-En el MVP, marcar un pedido como pagado crea un `payment` manual aprobado.
-
-### `withdrawal_requests` (botón de arrepentimiento)
-`id, code, order_number, full_name, email, phone, reason, status, created_at`
+- **`customers`**: `email (normalizado; también es el id), fullName, phone`. Invitados agrupados por email; sin login en el MVP.
+- **`orders`**: `number ('TRF-000123', de counters/orders), accessToken (aleatorio, para /pedido/[token]), customerId + contactName/Email/Phone, status, paymentMethod, shippingMethodId + shippingSnapshot, shippingAddress, subtotal, discountTotal, shippingTotal, total, customerNotes, internalNotes, carrier, trackingCode, trackingUrl, expiresAt, paidAt, shippedAt, deliveredAt, cancelledAt`, y **`items[]`**: `variantId, productId, productName, variantLabel, unitPrice, quantity, lineTotal, imagePath` (todo copiado al momento de la compra).
+  - `status`: `pending_payment`, `paid`, `preparing`, `shipped`, `ready_for_pickup`, `delivered`, `cancelled`.
+  - `paymentMethod`: `bank_transfer`, `cash_on_pickup`, `mercadopago` (futuro).
+- **`orders/{id}/statusHistory`**: `fromStatus, toStatus, note, changedBy, createdAt`.
+- **`orders/{id}/payments`** (preparada para Mercado Pago): `provider ('manual' | 'mercadopago'), method, status ('pending' | 'approved' | 'rejected' | 'refunded'), amount, providerPaymentId, rawPayload`. En el MVP, marcar un pedido como pagado crea un pago manual aprobado.
+- **`withdrawalRequests`** (botón de arrepentimiento): `code, orderNumber, fullName, email, phone, reason, status, createdAt`.
 
 ## 5. Configuración y contenido
 
-- **`store_settings`** (una sola fila): nombre comercial, email, WhatsApp, teléfono, dirección o zona de retiro, redes sociales (`jsonb`), umbral global de stock bajo, horas de reserva de pedidos y descuento por transferencia (%).
-- **`bank_transfer_settings`**: titular, banco, alias, CBU y CUIT. Se muestran al cliente **solo** en la confirmación de su pedido.
-- **`shipping_methods`**: `name, kind ('shipping' | 'pickup'), description, price, free_over_amount, eta_text, is_active, sort_order`.
-- **`pages`**: `slug, title, body (markdown), is_published`. Envíos, cambios, preguntas frecuentes, talles, términos y privacidad.
-- **`staff_members`**: `user_id (FK auth.users), role ('owner' | 'staff'), display_name`.
+- **`settings/store`** (documento único): nombre comercial, email, WhatsApp, teléfono, retiro, redes, umbral global de stock bajo, horas de reserva y descuento por transferencia (%).
+- **`settings/bankTransfer`**: titular, banco, alias, CBU y CUIT. Se muestran al cliente **solo** en la confirmación de su pedido.
+- **`shippingMethods`**: `name, kind ('shipping' | 'pickup'), description, price, freeOverAmount, etaText, isActive, sortOrder`.
+- **`pages`**: `slug (id), title, body (markdown), isPublished`. Envíos, cambios, preguntas frecuentes, talles, términos y privacidad.
+- **Staff**: no es una colección. Es una cuenta de Firebase Auth con el *custom claim* `role` (`owner` | `staff`), fijado solo por el servidor.
 
-## 6. Funciones transaccionales (Postgres)
+## 6. Operaciones transaccionales (servidor)
+
+Viven en `src/features/*/` como funciones que usan el Admin SDK. Cada una corre en una transacción de Firestore.
 
 | Función | Qué garantiza |
 |---|---|
-| `create_order(payload)` | `SECURITY DEFINER`. Bloquea las variantes (`FOR UPDATE`), verifica el stock, **recalcula los precios desde la base**, aplica el costo de envío y el descuento según la configuración, crea el cliente, el pedido, los ítems y las reservas de stock en una transacción. Devuelve el número y el token. Es la única vía de escritura para `anon`. |
-| `apply_stock_movement(variant, qty, kind, note, order)` | Inserta el movimiento y actualiza el stock sin permitir valores negativos. |
-| `transition_order_status(order, to, note)` | Valida la transición permitida, registra el historial y, si es `cancelled`, libera la reserva. |
-| `expire_pending_orders()` | Ejecutada por `pg_cron` cada 15 minutos: cancela los pedidos vencidos y libera el stock. |
-| `is_staff()`, `is_owner()` | Usadas en las políticas RLS. |
+| `createOrder(payload)` | Lee los productos y verifica el stock, **recalcula los precios desde la base** (nunca confía en el cliente), aplica envío y descuento según la configuración, y en una transacción descuenta el stock, escribe el pedido, los movimientos y el cliente. Devuelve número y token. Es la **única** vía para que el público cree un pedido. |
+| `applyStockMovement(...)` | Inserta el movimiento y actualiza el stock sin permitir valores negativos. |
+| `transitionOrderStatus(order, to, note)` | Valida la transición permitida, registra el historial y, si es `cancelled`, libera la reserva. |
+| `expirePendingOrders()` | La invoca Vercel Cron cada 15 minutos sobre `/api/cron/...` (protegido con un secreto): cancela los pedidos vencidos y libera el stock. |
 
-## 7. Políticas RLS (resumen)
+## 7. Permisos
 
-| Tabla | anon | staff | owner |
+Las **reglas** (`firebase/firestore.rules`, `firebase/storage.rules`) cubren solo el acceso directo desde el navegador. Toda escritura es del servidor.
+
+| Colección | Público (navegador) | Staff y propietario (navegador) | Servidor (Admin SDK) |
 |---|---|---|---|
-| `products`, `product_variants`, `product_images` | SELECT de publicados o activos | todo | todo |
-| `categories`, `teams`, `seasons`, `brands`, `sizes` | SELECT de activos | todo | todo |
-| `orders`, `order_items`, `customers`, `payments` | ninguno (el pedido propio se lee por token desde una función del servidor) | todo | todo |
-| `inventory_movements`, `order_status_history` | ninguno | SELECT + INSERT vía funciones | ídem |
-| `store_settings`, `shipping_methods`, `pages` | SELECT de lo público | SELECT | todo |
-| `bank_transfer_settings` | ninguno | SELECT | todo |
-| `staff_members` | ninguno | SELECT propio | todo |
-| `withdrawal_requests` | INSERT con límite de frecuencia | SELECT y UPDATE | todo |
+| `products` | lee los `published` | lee todos | todo, tras `requireStaff()` |
+| `categories`, `teams`, `brands` | leen las `isActive` | leen todas | ídem |
+| `seasons`, `sizes`, `sizeCharts` | leen | leen | ídem |
+| `orders`, `customers`, `inventoryMovements`, `settings`, `withdrawalRequests`, etc. | **nada** | **nada** | todo, con la autorización de cada acción (configuración y usuarios: solo `requireOwner()`) |
+| Storage `products/**` | lee | sube, reemplaza y borra (solo imágenes, hasta 5 MiB) | todo |
 
-## 8. Índices y vistas
+El pedido propio se lee por token desde una Server Action. `withdrawalRequests` lo crea el servidor con límite de frecuencia por IP y email.
 
-- GIN sobre `products.search_vector` y trigramas (`pg_trgm`) sobre `name` para la búsqueda tolerante.
-- Índices por `status`, `category_id`, `team_id`, `season_id`, `brand_id`, `published_at` y `(product_id, size_id)`.
-- Vista `product_listing`: producto, precio efectivo, stock total, talles disponibles y portada. Es la base del catálogo.
-- Vista `product_sales_90d`: unidades vendidas en los últimos 90 días (orden "más vendidos" y dashboard).
-- Las métricas del dashboard se calculan por consulta; con este volumen no hace falta un data warehouse.
+## 8. Índices, búsqueda y métricas
+
+- **Índices compuestos** en `firebase/firestore.indexes.json`, según las consultas del catálogo (por `status` + categoría, equipo, década, marca y orden de publicación). Se definen en la 3.4 junto con los filtros.
+- **Búsqueda de texto**: Firestore no la ofrece. Con un catálogo de cientos de productos, el servidor carga el listado liviano (cacheado) y filtra en memoria con normalización sin tildes. Si el catálogo crece, se evalúa un buscador externo. Decisión pendiente en la 3.4.
+- **Listado del catálogo**: los campos denormalizados del producto sirven de "vista" (`product_listing`); se mantienen en cada guardado.
+- **Más vendidos y dashboard**: contadores por producto actualizados dentro de la transacción de `createOrder`, y consultas de agregación (`count`, `sum`) de Firestore para ventas por período. Sin data warehouse.

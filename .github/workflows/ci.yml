@@ -27,11 +27,16 @@ jobs:
       - run: npm run typecheck
       - run: npm run format:check
       - run: npm test
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Reglas de seguridad de Firebase
+        run: npm run test:rules
       - name: Build
         run: npm run build
         env:
           # Valores de ejemplo: el build no se conecta a ningún servicio.
           NEXT_PUBLIC_SITE_URL: http://localhost:3000
-          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:56321
-          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_placeholder
-          SUPABASE_SECRET_KEY: sb_secret_ci_placeholder_value
+          FIREBASE_PROJECT_ID: demo-todo-retro-futbol
+          FIREBASE_WEB_API_KEY: ci-placeholder

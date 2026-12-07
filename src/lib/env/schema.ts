@@ -10,12 +10,14 @@ const url = z.url({ protocol: /^https?$/ });
 
 export const publicEnvSchema = z.object({
   NEXT_PUBLIC_SITE_URL: url,
-  NEXT_PUBLIC_SUPABASE_URL: url,
-  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(20),
 });
 
 export const serverEnvSchema = publicEnvSchema.extend({
-  SUPABASE_SECRET_KEY: z.string().min(20),
+  FIREBASE_PROJECT_ID: z.string().min(1),
+  /** Clave web de Firebase: identifica el proyecto ante Auth. No es secreta, pero solo la usa el servidor. */
+  FIREBASE_WEB_API_KEY: z.string().min(1),
+  /** JSON de la cuenta de servicio. Obligatorio fuera de los emuladores (se verifica en el Admin SDK). */
+  FIREBASE_SERVICE_ACCOUNT_JSON: z.string().min(2).optional(),
 });
 
 export type PublicEnv = z.infer<typeof publicEnvSchema>;

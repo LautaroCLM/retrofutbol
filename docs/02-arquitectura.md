@@ -1,10 +1,13 @@
 # 02 — Arquitectura propuesta
 
+> **Cambio de decisión (2026-12-06):** la Etapa 1 recomendó Supabase (Postgres). A pedido del usuario se pasó a **Firebase** (Firestore, Auth y Storage) antes de implementar el catálogo, cuando el costo de cambiar era mínimo. Las secciones de abajo ya reflejan Firebase; la comparación original de la sección 1 se conserva como registro de las alternativas. Ver el registro en [`06-decisiones.md`](06-decisiones.md).
+
 ## 1. Alternativas evaluadas
 
 | Opción | A favor | En contra | Veredicto |
 |---|---|---|---|
-| **Next.js (App Router) + Supabase** | Una sola app para tienda y panel; renderizado en servidor para SEO; Server Actions para mutaciones seguras; Postgres real con RLS; Auth y Storage incluidos; TypeScript de punta a punta. | Hay que construir la lógica de comercio (carrito, pedidos, stock): es justamente lo que se busca. | **Recomendada** |
+| **Next.js (App Router) + Firebase** | Una sola app para tienda y panel; renderizado en servidor para SEO; Server Actions para mutaciones seguras; Firestore con transacciones, Auth y Storage incluidos; emuladores locales sin Docker; plan gratuito generoso. | Sin SQL: no hay consultas relacionales ni funciones en la base, así que la lógica transaccional vive en el servidor; la búsqueda de texto y algunos reportes se resuelven aparte. Hay que construir la lógica de comercio (carrito, pedidos, stock): es justamente lo que se busca. | **Elegida (2026-12-06)** |
+| Next.js (App Router) + Supabase | Postgres real con RLS y funciones transaccionales; consultas relacionales y reportes directos. | Requiere Docker en local (la máquina de desarrollo no lo sostiene con comodidad). | Recomendada en la Etapa 1; reemplazada por Firebase |
 | Astro + Supabase | Excelente para páginas de contenido y rendimiento. | El panel es muy interactivo y pide islas por todos lados; quedarían dos estilos de desarrollo distintos. | Descartada |
 | React Router v7 (ex Remix) + Supabase | Buen modelo de datos y formularios. | Menor ecosistema y menos ejemplos con Supabase; no aporta nada decisivo sobre Next.js. | Alternativa válida, no preferida |
 | Backend de ecommerce headless (Medusa, Saleor) | Carrito, pedidos y pagos resueltos. | Un servidor más que operar y pagar; su admin no cumple el objetivo de diseño propio; sobredimensionado para este catálogo. | Descartada |
@@ -15,61 +18,61 @@
 | Capa | Tecnología | Por qué |
 |---|---|---|
 | Framework | **Next.js** (versión estable vigente) con App Router y React Server Components | SEO, rendimiento y una base de código para tienda y panel. |
-| Lenguaje | **TypeScript** en modo estricto | Tipos compartidos con los tipos generados de la base de datos. |
-| Base de datos | **Supabase Postgres** | Relacional, transacciones, funciones SQL y RLS. |
-| Autenticación | **Supabase Auth** con `@supabase/ssr` (sesión en cookies) | Login seguro del panel y MFA opcional. |
-| Archivos | **Supabase Storage** | Fotos de productos con políticas de escritura solo para el staff. |
+| Lenguaje | **TypeScript** en modo estricto | Tipos derivados de los esquemas Zod, que también validan lo que se escribe. |
+| Base de datos | **Cloud Firestore** (Admin SDK desde el servidor) | Documentos con transacciones; reglas de seguridad como segunda barrera. |
+| Autenticación | **Firebase Auth** (email y contraseña) con cookie de sesión del Admin SDK | Login seguro del panel; el rol viaja como *custom claim*. MFA opcional (pendiente). |
+| Archivos | **Cloud Storage for Firebase** | Fotos de productos con reglas de escritura solo para el staff. |
 | Validación | **Zod** | Un mismo esquema valida en el formulario y en el servidor. |
 | Formularios del panel | **React Hook Form** + resolver de Zod | El editor de productos tiene campos dinámicos (talles, fotos); el resto usa formularios nativos con Server Actions. |
 | Estilos | **Tailwind CSS** con tokens propios en variables CSS | Sistema de diseño propio, sin plantilla visual. |
 | Componentes accesibles | **Radix UI** (primitivas sin estilo), solo para diálogos, menús, selects, pestañas y popovers | Accesibilidad resuelta sin heredar ningún look prefabricado. |
 | Estado del carrito | Store mínima en el cliente, persistida en `localStorage` | El carrito es del navegador; precios y stock se revalidan en el servidor. |
 | Gráficos del panel | Pocos y simples: SVG propio o una librería liviana (se decide en la etapa del dashboard) | Evitar el look de dashboard genérico y dependencias pesadas. |
-| Testing | **Vitest** (lógica), **Playwright** (flujos E2E), tests SQL de RLS | Ver la sección 9. |
+| Testing | **Vitest** (lógica y reglas de seguridad contra los emuladores), **Playwright** (flujos E2E) | Ver la sección 9. |
 | Hosting | **Vercel** (plan Pro) | Integración nativa con Next.js. El plan Hobby no permite uso comercial. |
 
-Dependencias que **no** se agregan sin una necesidad concreta: librerías de animación (CSS alcanza para casi todo), ORMs (el cliente de Supabase más los tipos generados es suficiente), librerías de UI completas y gestores de estado globales.
+Dependencias que **no** se agregan sin una necesidad concreta: librerías de animación (CSS alcanza para casi todo), ORMs (el Admin SDK de Firebase más los esquemas Zod es suficiente), librerías de UI completas y gestores de estado globales.
 
 ## 3. Vista general
 
 ```
                 ┌──────────────────────────── Next.js (Vercel) ────────────────────────────┐
  Cliente ──────▶│  (store)  páginas públicas: RSC + caché por tags (ISR)                  │
- (celular)      │  Server Actions: carrito → checkout → create_order()                    │
+ (celular)      │  Server Actions: carrito → checkout → createOrder()                    │
                 │                                                                         │
  Propietario ──▶│  (admin)  /admin: protegido por proxy + requireStaff() en cada acción   │
                 │  Server Actions: CRUD productos, stock, estados de pedido, config       │
                 └───────────────┬─────────────────────────────────────┬───────────────────┘
-                                │ sesión del usuario (RLS aplica)     │ service role (solo servidor:
-                                ▼                                     ▼  cron, webhooks)
-                ┌────────────────────────────── Supabase ─────────────────────────────────┐
-                │ Postgres: tablas + RLS + funciones transaccionales (create_order, etc.) │
-                │ Auth: usuarios del staff (registro público deshabilitado)               │
-                │ Storage: bucket product-images (lectura pública, escritura solo staff)  │
-                │ pg_cron: vencimiento de pedidos pendientes                              │
-                └─────────────────────────────────────────────────────────────────────────┘
+                                │ Admin SDK (solo servidor: ignora las reglas;        │ cron, webhooks
+                                ▼ por eso valida y autoriza el código)                ▼
+                ┌────────────────────────────── Firebase ─────────────────────────────────┐
+                │ Firestore: documentos + reglas + transacciones (createOrder, stock, etc.)│
+                │ Auth: usuarios del staff, rol como custom claim (sin registro público)   │
+                │ Storage: products/{id}/ (lectura pública, escritura solo staff)          │
+                │ Vercel Cron → /api/cron: vencimiento de pedidos pendientes               │
+                └──────────────────────────────────────────────────────────────────────────┘
 ```
 
 ### Principios
-1. **La base de datos es la última línea de defensa.** Aunque una ruta del panel quedara mal protegida, RLS impide que un usuario anónimo escriba.
-2. **La lógica crítica es transaccional y vive en Postgres.** Crear pedidos, mover stock y cambiar estados se hace con funciones SQL que bloquean filas y validan todo en una misma transacción.
-3. **El servidor de Next.js orquesta.** Las Server Actions validan con Zod, verifican la sesión, llaman a la base y revalidan la caché de las páginas afectadas.
+1. **Las reglas de seguridad bloquean toda escritura desde el navegador.** Nadie escribe en Firestore ni en los pedidos desde el cliente: ni el público ni el staff. Toda mutación pasa por el servidor. El Admin SDK ignora las reglas, así que la autorización del servidor (`requireStaff()`) y la validación (Zod) son la barrera real; las reglas protegen contra el uso directo de la clave web pública, que cualquiera puede ver en el navegador.
+2. **La lógica crítica es transaccional.** Crear pedidos, mover stock y cambiar estados se hace con transacciones de Firestore (lectura y escritura atómicas con reintento ante conflicto), en un módulo único por dominio y con pruebas de concurrencia.
+3. **El servidor de Next.js orquesta.** Las Server Actions validan con Zod, verifican la sesión, escriben con el Admin SDK y revalidan la caché de las páginas afectadas.
 4. **La tienda es mayormente estática.** Catálogo y fichas se cachean y se invalidan por tag cuando el panel cambia un producto (`revalidateTag`). El stock exacto se consulta al agregar al carrito y en el checkout.
 
 ## 4. Autenticación y permisos
 
 | Rol | Acceso |
 |---|---|
-| `anon` (público) | Lectura de productos publicados, variantes activas, imágenes, taxonomías activas, métodos de envío y pago activos y páginas institucionales. Crear pedidos **solo** a través de la función `create_order`. Consultar **su** pedido solo con el token. |
+| Público (sin sesión) | Lectura de productos publicados, taxonomías activas, métodos de envío y pago activos y páginas institucionales. Crear pedidos **solo** a través de la Server Action `createOrder`. Consultar **su** pedido solo con el token. |
 | `staff` | Lectura y escritura de catálogo, stock y pedidos. |
 | `owner` | Todo lo de `staff`, más la configuración del negocio y la gestión de usuarios del panel. |
 
 Implementación:
-- Supabase Auth con email y contraseña. **Registro público deshabilitado**: los usuarios del panel se crean por invitación.
-- La tabla `staff_members` asocia `auth.users` con un rol. Las funciones SQL `is_staff()` e `is_owner()` se usan en todas las políticas RLS.
-- **MFA (TOTP)** recomendado para el propietario.
-- El `proxy` de Next.js (antes `middleware`) redirige a `/admin/ingresar` sin sesión. Es solo UX: cada Server Action del panel vuelve a verificar con `requireStaff()`.
-- La clave `service_role` solo existe en variables de entorno del servidor y se usa para cron y webhooks, nunca en el navegador.
+- Firebase Auth con email y contraseña. **No hay pantalla de registro**: el staff se da de alta con `npm run staff:create` o, más adelante, desde el panel (solo el propietario). La clave web de Firebase es pública, así que alguien podría crear una cuenta de Auth por su cuenta; esa cuenta **no tiene rol**, y sin el *custom claim* `role` no entra al panel ni lee ni escribe nada. Se desactiva además el alta de usuarios en la consola de Firebase (Identity Platform) antes del lanzamiento.
+- El rol (`owner` o `staff`) es un *custom claim* del usuario, fijado solo por el servidor. Las reglas de Firestore y Storage y `requireStaff()` / `requireOwner()` lo leen del token. La cookie de sesión se verifica en cada página y acción (firma, vencimiento y revocación), y siempre debe quedar al menos un propietario.
+- **MFA** recomendado para el propietario: queda pendiente (requiere Identity Platform y un flujo de verificación propio, porque el ingreso se hace en el servidor).
+- El `proxy` de Next.js (antes `middleware`) redirige a `/admin/ingresar` sin sesión. Es solo UX (solo comprueba que exista la cookie): cada página y Server Action del panel vuelve a verificar con `requireStaff()`.
+- La cuenta de servicio de Firebase (`FIREBASE_SERVICE_ACCOUNT_JSON`) solo existe en variables de entorno del servidor, nunca en el navegador. Los emuladores aceptan tokens sin firma: el código se niega a arrancar si detecta uno activo en producción.
 - El panel lleva `noindex` y no aparece en el sitemap.
 
 ### Protección del checkout (riesgo propio de este negocio)
@@ -83,9 +86,9 @@ Como un pedido pendiente **reserva stock**, alguien podría bloquear el stock co
 
 1. **Formato de origen**: fotos verticales 4:5 (el mismo formato del feed de Instagram, así una sola sesión de fotos sirve para los dos canales).
 2. **Subida**: el navegador redimensiona a un máximo de 2000 px y comprime antes de subir (clave para subir desde el celular). La Server Action valida el permiso y emite una URL de subida firmada; el archivo va directo a Storage.
-3. **Almacenamiento**: bucket `product-images`, ruta `products/{product_id}/{uuid}.webp`. Lectura pública y escritura o borrado solo para staff (RLS sobre `storage.objects`).
-4. **Metadatos** en la tabla `product_images`: orden, portada, texto alternativo, dimensiones y un placeholder de baja resolución para evitar saltos de layout.
-5. **Entrega**: `next/image` con tamaños responsivos y AVIF/WebP. Si el volumen crece, se puede mover la optimización a las transformaciones de Supabase o a un CDN de imágenes sin tocar el modelo.
+3. **Almacenamiento**: Cloud Storage, ruta `products/{product_id}/{uuid}.webp`. Lectura pública y escritura o borrado solo para staff, con tope de 5 MiB y solo imágenes (reglas de Storage).
+4. **Metadatos** dentro del documento del producto (`images`): orden (la primera es la portada), texto alternativo, dimensiones y un placeholder de baja resolución para evitar saltos de layout.
+5. **Entrega**: `next/image` con tamaños responsivos y AVIF/WebP. Si el volumen crece, se puede mover la optimización a un CDN de imágenes sin tocar el modelo.
 6. **Borrado**: al eliminar una foto se borra el objeto de Storage. Al archivar un producto se conservan sus fotos.
 
 ## 6. Estructura de carpetas
@@ -95,10 +98,11 @@ Organización **por dominio (feature-first)**: cada módulo contiene sus compone
 ```
 storeretrofutbol/
 ├── docs/                          # esta documentación
-├── supabase/
-│   ├── migrations/                # esquema versionado (SQL)
-│   ├── tests/                     # tests de RLS y funciones
-│   └── seed.sql                   # SOLO desarrollo, datos marcados como prueba
+├── firebase/
+│   ├── firestore.rules            # reglas de Firestore (versionadas)
+│   ├── storage.rules              # reglas de Storage
+│   ├── firestore.indexes.json
+│   └── tests/                     # tests de reglas contra los emuladores
 ├── public/
 └── src/
     ├── app/
@@ -138,7 +142,7 @@ storeretrofutbol/
     │   ├── ui/                    # design system: Button, Field, Sheet, Badge…
     │   └── layout/                # shells de tienda y panel
     ├── lib/
-    │   ├── supabase/              # server.ts, browser.ts, service.ts (solo servidor)
+    │   ├── firebase/              # admin.ts, identity.ts (solo servidor)
     │   ├── format/                # moneda ARS, fechas
     │   └── env.ts                 # variables de entorno validadas con Zod
     └── styles/
@@ -166,16 +170,16 @@ Convenciones: archivos de menos de unas 200 líneas, `server-only` en todo módu
 
 | Entorno | Detalle |
 |---|---|
-| Local | Supabase CLI con Docker (instalado en esta máquina) + `next dev`. Las migraciones se versionan en Git. |
-| Preview | Cada rama obtiene una URL de Vercel conectada a un proyecto Supabase de desarrollo. |
-| Producción | Proyecto Supabase propio, con backups y sin datos de prueba. |
+| Local | Emuladores de Firebase (Auth, Firestore y Storage; requieren Java, no Docker) + `next dev`. Las reglas se versionan en Git. Proyecto `demo-*`: no toca ningún servicio real. |
+| Preview | Cada rama obtiene una URL de Vercel conectada a un proyecto Firebase de desarrollo. |
+| Producción | Proyecto Firebase propio, con exportaciones programadas de Firestore y sin datos de prueba. |
 
-Costos aproximados (verificar al contratar): Supabase Pro ~US$25/mes (backups diarios y sin pausa por inactividad), Vercel Pro ~US$20/mes y dominio `.com.ar` (anual, en NIC Argentina). Turnstile y un plan inicial de email suelen ser gratuitos a este volumen. Para lanzar más barato existe la alternativa Cloudflare + OpenNext, a cambio de más configuración.
+Costos aproximados (verificar al contratar): Firebase en plan Blaze (pago por uso; el nivel gratuito de Firestore y Auth suele alcanzar a este volumen, pero Storage y las funciones de servidor requieren el plan con tarjeta), Vercel Pro ~US$20/mes y dominio `.com.ar` (anual, en NIC Argentina). Turnstile y un plan inicial de email suelen ser gratuitos a este volumen. Para lanzar más barato existe la alternativa Cloudflare + OpenNext, a cambio de más configuración.
 
 ## 9. Estrategia de calidad (se aplica desde la etapa 3)
 
 - **Unit (Vitest)**: cálculo de totales, descuentos, reglas de transición de estados y esquemas Zod.
-- **Base de datos**: tests de RLS ("anon no puede escribir en products", "anon no lee pedidos ajenos") y de las funciones (`create_order` con stock insuficiente, concurrencia sobre la última unidad).
+- **Reglas de seguridad**: tests contra los emuladores ("el público no puede escribir en products", "no lee pedidos ajenos", "una cuenta sin rol no entra") y de las transacciones (`createOrder` con stock insuficiente, concurrencia sobre la última unidad).
 - **E2E (Playwright)**: compra completa en el celular; alta de producto con fotos y talles; ciclo de vida de un pedido.
 - **Visual y UX**: capturas en 375, 768, 1024 y 1440 px con el navegador integrado; auditorías con las skills `impeccable` (audit/critique) y `web-design-guidelines`.
 - **Rendimiento**: Lighthouse y Core Web Vitals en catálogo y ficha.
