@@ -40,7 +40,7 @@
 | 2026-12-04 | **Tokens de la Etapa 2.4 aprobados** (`docs/diseno/tokens.css`); colores sujetos a ajuste con el logo original | Usuario |
 | 2026-12-04 | **Prototipos navegables de la Etapa 2.5 aprobados** (`docs/diseno/prototipo/`): tienda (inicio, catálogo, ficha, bolsa, checkout, confirmación) y panel (inicio, editor de producto, detalle de pedido) | Usuario |
 | 2026-12-04 | **Etapa 2 cerrada**: `DESIGN.md` (2.6) aprobado como sistema de diseño de referencia para la implementación | Usuario |
-| 2026-12-05 | **Etapa 3.0 (Fundaciones)**: Next.js 16.5, TypeScript estricto, Tailwind 4, ESLint, Prettier, Vitest 5, entorno validado con Zod, Supabase local y CI en GitHub Actions. Repositorio privado `LautaroCLM/todo-retro-futbol` | Usuario |
+| 2026-12-05 | **Etapa 3.0 (Fundaciones)**: Next.js 16.5, TypeScript estricto, Tailwind 4, ESLint, Prettier, Vitest 5, entorno validado con Zod, Supabase local y CI en GitHub Actions. Repositorio privado `LautaroCLM/todo-retro-futbol` (renombrado a `LautaroCLM/retrofutbol` el 2026-12-07) | Usuario |
 | 2026-12-05 | Supabase local con `auto_expose_new_tables: false`: ninguna tabla queda en la API sin un GRANT explícito en su migración | Técnica (seguridad) |
 | 2026-12-05 | Google Fonts unificó Big Shoulders Display y Text en **Big Shoulders** con eje de tamaño óptico: el corte Display se obtiene con `opsz 72` (mismo diseño aprobado, otro empaquetado). Igual para Big Shoulders Stencil | Técnica (3.1) |
 | 2026-12-05 | El panel (`/admin`) y la referencia de componentes (`/componentes`) devuelven 404 en producción hasta que exista autenticación (3.2) | Técnica (seguridad) |
