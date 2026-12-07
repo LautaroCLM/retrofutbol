@@ -81,3 +81,16 @@ describe("withdrawalReceivedEmail", () => {
     expect(mail.html).toContain("&lt;b&gt;Ana");
   });
 });
+
+describe("orderLinkEmail", () => {
+  it("lleva el link y escapa el nombre", async () => {
+    const { orderLinkEmail } = await import("./order-link");
+    const mail = orderLinkEmail({
+      name: "<i>Ana</i>",
+      number: "TRF-000001",
+      link: "https://x.com/pedido/abc",
+    });
+    expect(mail.text).toContain("https://x.com/pedido/abc");
+    expect(mail.html).not.toContain("<i>Ana");
+  });
+});
