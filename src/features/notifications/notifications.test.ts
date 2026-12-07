@@ -94,3 +94,25 @@ describe("orderLinkEmail", () => {
     expect(mail.html).not.toContain("<i>Ana");
   });
 });
+
+describe("statusUpdateEmail", () => {
+  const base = { name: "Ana", number: "TRF-000001", link: "https://x.com/pedido/abc" };
+  it("avisa el envío con el seguimiento escapado", async () => {
+    const { statusUpdateEmail } = await import("./status-update");
+    const mail = statusUpdateEmail({
+      ...base,
+      status: "shipped",
+      carrier: "<Andreani>",
+      trackingCode: "A1",
+    });
+    expect(mail.subject).toContain("TRF-000001");
+    expect(mail.text).toContain("<Andreani> · A1");
+    expect(mail.html).toContain("&lt;Andreani&gt;");
+  });
+  it("el pago confirmado no lleva seguimiento", async () => {
+    const { statusUpdateEmail } = await import("./status-update");
+    expect(statusUpdateEmail({ ...base, status: "paid", carrier: "X" }).text).not.toContain(
+      "Seguimiento",
+    );
+  });
+});

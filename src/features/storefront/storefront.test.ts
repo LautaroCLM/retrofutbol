@@ -26,6 +26,7 @@ const p = (id: string, teamId: string | null, decade: number | null): StoreProdu
   isFeatured: false,
   totalStock: 1,
   publishedAtMs: 0,
+  soldUnits: 0,
   sizes: [],
   images: [],
   seoTitle: null,

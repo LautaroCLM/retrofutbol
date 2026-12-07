@@ -22,6 +22,7 @@ import { SortSelect } from "./sort-select";
 
 const SORT_LABELS = {
   nuevas: "Más nuevas",
+  "mas-vendidas": "Más vendidas",
   "menor-precio": "Menor precio",
   "mayor-precio": "Mayor precio",
   antiguas: "Más antiguas",

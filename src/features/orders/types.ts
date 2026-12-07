@@ -29,3 +29,12 @@ export type OrderItem = {
   lineTotal: number;
   imagePath: string | null;
 };
+
+/** Estados que cuentan como venta: pagado o posterior, nunca pendiente ni cancelado. */
+export const SALE_STATUSES: OrderStatus[] = [
+  "paid",
+  "preparing",
+  "shipped",
+  "ready_for_pickup",
+  "delivered",
+];

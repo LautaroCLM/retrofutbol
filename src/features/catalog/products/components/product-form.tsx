@@ -20,6 +20,7 @@ type Props = {
   seasons: Option[];
   brands: Option[];
   sizes: Option[];
+  sizeCharts: Option[];
   /** Stock actual por talle ya creado: se muestra, no se edita acá. */
   stockBySize: Record<string, number>;
 };
@@ -133,6 +134,17 @@ export function ProductForm({ initial, editingId, ...lists }: Props) {
               Object.entries(KIT_LABELS).map(([value, label]) => ({ value, label })),
             )
           }
+        </Field>
+      </div>
+
+      <div className={section}>
+        <Field
+          label="Guía de talles"
+          optional
+          hint="Las medidas del molde. Se cargan en Catálogo → Guías de talles."
+          error={err.sizeChartId}
+        >
+          {(p) => select(p, "sizeChartId", lists.sizeCharts, "Sin guía")}
         </Field>
       </div>
 

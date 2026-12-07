@@ -2,6 +2,7 @@ import "server-only";
 
 import { cacheLife, cacheTag } from "next/cache";
 
+import { SALE_STATUSES, type OrderItem } from "@/features/orders/types";
 import { adminDb } from "@/lib/firebase/admin";
 import { publicFileUrl } from "@/lib/firebase/storage";
 
@@ -11,6 +12,22 @@ import type { StoreCategory, StoreProduct } from "./types";
 type Raw = Record<string, unknown>;
 const str = (v: unknown) => (typeof v === "string" ? v : null);
 const num = (v: unknown, fallback = 0) => (typeof v === "number" ? v : fallback);
+
+/** Unidades vendidas por producto, sumando los pedidos que cuentan como venta. */
+async function getSoldUnits(): Promise<Map<string, number>> {
+  const snap = await adminDb()
+    .collection("orders")
+    .where("status", "in", SALE_STATUSES)
+    .select("items")
+    .get();
+  const units = new Map<string, number>();
+  for (const order of snap.docs) {
+    for (const item of (order.get("items") ?? []) as OrderItem[]) {
+      units.set(item.productId, (units.get(item.productId) ?? 0) + item.quantity);
+    }
+  }
+  return units;
+}
 
 /**
  * Todos los productos publicados. Firestore no tiene búsqueda de texto, y con un catálogo de cientos
@@ -23,9 +40,10 @@ export async function getPublishedProducts(): Promise<StoreProduct[]> {
   cacheLife({ stale: 60, revalidate: 300, expire: 3600 });
 
   const db = adminDb();
-  const [productsSnap, sizesSnap] = await Promise.all([
+  const [productsSnap, sizesSnap, sold] = await Promise.all([
     db.collection("products").where("status", "==", "published").get(),
     db.collection("sizes").get(),
+    getSoldUnits(),
   ]);
   const sizeInfo = new Map(
     sizesSnap.docs.map((d) => [
@@ -59,6 +77,7 @@ export async function getPublishedProducts(): Promise<StoreProduct[]> {
         isNew: p.isNew === true,
         isFeatured: p.isFeatured === true,
         totalStock: num(p.totalStock),
+        soldUnits: sold.get(doc.id) ?? 0,
         publishedAtMs: (p.publishedAt as { toMillis?: () => number } | null)?.toMillis?.() ?? 0,
         sizes: variants
           .filter((v) => v.isActive === true)

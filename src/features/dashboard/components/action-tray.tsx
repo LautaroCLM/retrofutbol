@@ -34,7 +34,7 @@ export function ActionTray({ counts, lowStock }: Props) {
       label: "Stock bajo o agotado",
       hint: "Talles para reponer",
       count: lowStock,
-      href: "/admin/productos",
+      href: "/admin/stock?filtro=bajo",
     },
   ];
   const pending = rows.filter((r) => r.count > 0);

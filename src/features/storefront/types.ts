@@ -37,6 +37,8 @@ export type StoreProduct = {
   isFeatured: boolean;
   totalStock: number;
   publishedAtMs: number;
+  /** Unidades vendidas, solo para ordenar: no se muestra. */
+  soldUnits: number;
   sizes: StoreSize[];
   images: StoreImage[];
   seoTitle: string | null;

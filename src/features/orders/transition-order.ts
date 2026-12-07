@@ -24,7 +24,13 @@ type Input = {
 };
 
 export type TransitionResult =
-  { ok: true; from: OrderStatus; orderNumber: string } | { ok: false; error: string };
+  | {
+      ok: true;
+      from: OrderStatus;
+      orderNumber: string;
+      contact: { email: string; name: string; token: string };
+    }
+  | { ok: false; error: string };
 
 type Variant = { id: string; stock: number; isActive: boolean };
 
@@ -133,6 +139,15 @@ export async function transitionOrder(input: Input): Promise<TransitionResult> {
         createdAt: FieldValue.serverTimestamp(),
       });
     }
-    return { ok: true, from, orderNumber: number };
+    return {
+      ok: true,
+      from,
+      orderNumber: number,
+      contact: {
+        email: String(orderSnap.get("contactEmail")),
+        name: String(orderSnap.get("contactName")),
+        token: String(orderSnap.get("accessToken")),
+      },
+    };
   });
 }

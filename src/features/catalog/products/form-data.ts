@@ -11,6 +11,7 @@ export type ProductForm = {
   seasonId: string | null;
   brandId: string | null;
   kitType: string;
+  sizeChartId: string | null;
   price: number | null;
   compareAtPrice: number | null;
   status: string;
@@ -40,6 +41,7 @@ export function readProductForm(form: FormData, sizeIds: string[]): ProductForm 
     seasonId: nullable(form, "seasonId"),
     brandId: nullable(form, "brandId"),
     kitType: text(form, "kitType") || KIT_TYPES[0],
+    sizeChartId: nullable(form, "sizeChartId"),
     price: parseMoney(text(form, "price")),
     compareAtPrice: compare ? parseMoney(compare) : null,
     status: text(form, "status") || PRODUCT_STATUSES[0],

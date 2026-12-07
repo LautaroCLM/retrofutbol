@@ -4,13 +4,11 @@ import { Timestamp } from "firebase-admin/firestore";
 
 import { adminDb } from "@/lib/firebase/admin";
 
-import type { OrderItem } from "@/features/orders/types";
+import { SALE_STATUSES, type OrderItem } from "@/features/orders/types";
 
 import { findLowStock, type LowStockItem, type StockProduct } from "./low-stock";
 import type { SaleOrder } from "./metrics";
 
-/** Pedidos que cuentan como venta: pagados o posteriores, nunca pendientes ni cancelados. */
-const SALE_STATUSES = ["paid", "preparing", "shipped", "ready_for_pickup", "delivered"];
 const DEFAULT_LOW_STOCK = 2;
 const LOW_STOCK_LIMIT = 15;
 

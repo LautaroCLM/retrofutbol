@@ -1,6 +1,12 @@
 import type { StoreProduct } from "./types";
 
-export const SORTS = ["nuevas", "menor-precio", "mayor-precio", "antiguas"] as const;
+export const SORTS = [
+  "nuevas",
+  "mas-vendidas",
+  "menor-precio",
+  "mayor-precio",
+  "antiguas",
+] as const;
 export type Sort = (typeof SORTS)[number];
 
 export const PAGE_SIZE = 12;
@@ -93,6 +99,7 @@ export function applyFilters(products: StoreProduct[], f: CatalogFilters): Store
   const by: Record<Sort, (a: StoreProduct, b: StoreProduct) => number> = {
     nuevas: (a, b) => b.publishedAtMs - a.publishedAtMs,
     antiguas: (a, b) => a.publishedAtMs - b.publishedAtMs,
+    "mas-vendidas": (a, b) => b.soldUnits - a.soldUnits || b.publishedAtMs - a.publishedAtMs,
     "menor-precio": (a, b) => a.minPrice - b.minPrice,
     "mayor-precio": (a, b) => b.minPrice - a.minPrice,
   };

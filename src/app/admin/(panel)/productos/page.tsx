@@ -22,9 +22,14 @@ export default async function ProductosPage() {
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-admin-h1 font-bold">Productos</h1>
-        <ButtonLink href="/admin/productos/nuevo" size="panel">
-          Nuevo producto
-        </ButtonLink>
+        <div className="flex flex-wrap gap-2">
+          <ButtonLink href="/admin/productos/precios" size="panel" variant="secundario">
+            Ajustar precios
+          </ButtonLink>
+          <ButtonLink href="/admin/productos/nuevo" size="panel">
+            Nuevo producto
+          </ButtonLink>
+        </div>
       </div>
       {products.length === 0 ? (
         <p className="mt-6 text-muted">Todavía no cargaste productos.</p>

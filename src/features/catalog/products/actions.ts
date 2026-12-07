@@ -10,9 +10,11 @@ import { applyStockMovement } from "@/features/inventory/apply-stock-movement";
 import { CATALOG_TAG } from "@/features/storefront/catalog-tag";
 
 import { productSchema } from "../schemas/product";
+import { getSizeChart } from "../size-charts/repository";
 import { slugify } from "../slugify";
 import { TAXONOMIES } from "../taxonomies/config";
 import { listItems } from "../taxonomies/repository";
+import { duplicateProduct } from "./duplicate";
 import { readProductForm } from "./form-data";
 import { createProduct, getProduct, loadReferences, updateProduct } from "./repository";
 import type { ProductFormState, StockFormState } from "./types";
@@ -77,7 +79,7 @@ export async function saveProduct(
     seasonId: form.seasonId,
     brandId: form.brandId,
     kitType: form.kitType,
-    sizeChartId: existing?.sizeChartId ?? null,
+    sizeChartId: form.sizeChartId,
     price: form.price,
     compareAtPrice: form.compareAtPrice,
     status: form.status,
@@ -102,6 +104,10 @@ export async function saveProduct(
   const refs = await loadReferences(parsed.data);
   if (refs.missing.length) {
     return fail(Object.fromEntries(refs.missing.map((k) => [k, "Elegí una opción válida."])));
+  }
+
+  if (parsed.data.sizeChartId && !(await getSizeChart(parsed.data.sizeChartId))) {
+    return fail({ sizeChartId: "Elegí una opción válida." });
   }
 
   try {
@@ -153,6 +159,18 @@ export async function adjustStock(
   });
   if (!result.ok) return { error: result.message, done: false };
   revalidatePath(`/admin/productos/${productId}`);
+  revalidatePath("/admin/stock");
   updateTag(CATALOG_TAG);
   return { error: null, done: true };
+}
+
+/** Duplica un producto como borrador y abre la copia. */
+export async function duplicateProductAction(form: FormData) {
+  await requireStaff();
+  const source = String(form.get("id") ?? "");
+  if (!/^[a-z0-9-]{1,130}$/.test(source)) return;
+  const id = await duplicateProduct(source);
+  if (!id) return;
+  revalidatePath("/admin/productos");
+  redirect(`/admin/productos/${id}?copia=1`);
 }

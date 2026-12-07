@@ -1,9 +1,11 @@
 "use server";
 
 import { revalidatePath, updateTag } from "next/cache";
+import { after } from "next/server";
 import { z } from "zod";
 
 import { requireStaff } from "@/features/auth/staff";
+import { notifyStatus } from "@/features/notifications/notify-status";
 import { CATALOG_TAG } from "@/features/storefront/catalog-tag";
 import { adminDb } from "@/lib/firebase/admin";
 
@@ -67,7 +69,21 @@ export async function changeOrderStatus(
     return { error: "No pudimos cambiar el estado. Probá de nuevo.", done: false };
   }
   if (!result.ok) return { error: result.error, done: false };
-  if (to === "cancelled") updateTag(CATALOG_TAG); // volvió stock a la tienda
+  updateTag(CATALOG_TAG); // puede cambiar el stock o el orden «más vendidas»
+  if (to === "paid" || to === "shipped" || to === "ready_for_pickup") {
+    const { contact, orderNumber } = result;
+    after(() =>
+      notifyStatus({
+        status: to,
+        to: contact.email,
+        name: contact.name,
+        number: orderNumber,
+        token: contact.token,
+        carrier,
+        trackingCode,
+      }),
+    );
+  }
   revalidatePath("/admin/pedidos");
   revalidatePath(`/admin/pedidos/${orderId}`);
   return { error: null, done: true };

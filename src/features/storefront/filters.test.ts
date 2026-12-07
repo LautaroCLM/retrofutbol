@@ -24,6 +24,7 @@ const base: StoreProduct = {
   isFeatured: false,
   totalStock: 5,
   publishedAtMs: 1,
+  soldUnits: 0,
   sizes: [
     { variantId: "v-m", priceOverride: null, sizeId: "m", label: "M", stock: 5, sortOrder: 2 },
   ],
@@ -127,4 +128,19 @@ describe("buildFacets / normalize", () => {
     expect(facets.maxPrice).toBe(200);
   });
   it("normalize quita tildes", () => expect(normalize("Vélez Ñandú")).toBe("velez nandu"));
+});
+
+describe("orden «más vendidas»", () => {
+  it("ordena por unidades y desempata por novedad", () => {
+    const list = [
+      { ...catalog[0]!, id: "a", soldUnits: 1, publishedAtMs: 1 },
+      { ...catalog[0]!, id: "b", soldUnits: 5, publishedAtMs: 1 },
+      { ...catalog[0]!, id: "c", soldUnits: 1, publishedAtMs: 9 },
+    ];
+    expect(applyFilters(list, f({ orden: "mas-vendidas" })).map((p) => p.id)).toEqual([
+      "b",
+      "c",
+      "a",
+    ]);
+  });
 });

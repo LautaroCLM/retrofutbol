@@ -10,6 +10,7 @@ import { decadeLabel } from "../format";
 import type { StoreProduct } from "../types";
 import { Gallery } from "./gallery";
 import { ProductCard } from "./product-card";
+import { SizeChartSection } from "./size-chart";
 import { AddToBag } from "@/features/cart/components/add-to-bag";
 
 export function ProductDetail({
@@ -106,6 +107,8 @@ export function ProductDetail({
             ))}
         </dl>
       </section>
+
+      <SizeChartSection product={product} />
 
       {related.length > 0 ? (
         <section className="mt-14" aria-labelledby="rel">

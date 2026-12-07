@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { Button } from "@/components/ui/button";
 import { requireStaff } from "@/features/auth/staff";
+import { duplicateProductAction } from "@/features/catalog/products/actions";
 import { ProductForm } from "@/features/catalog/products/components/product-form";
 import { StockForm } from "@/features/catalog/products/components/stock-form";
 import { ImageGrid } from "@/features/catalog/images/components/image-grid";
@@ -15,7 +17,7 @@ export const instant = false;
 
 type Props = {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ guardado?: string; aviso?: string }>;
+  searchParams: Promise<{ guardado?: string; aviso?: string; copia?: string }>;
 };
 
 export default async function EditarProductoPage({ params, searchParams }: Props) {
@@ -35,7 +37,23 @@ export default async function EditarProductoPage({ params, searchParams }: Props
       <Link href="/admin/productos" className="text-admin-small font-semibold">
         ← Productos
       </Link>
-      <h1 className="mt-2 mb-6 text-admin-h1 font-bold">{product.name}</h1>
+      <div className="mt-2 mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-admin-h1 font-bold">{product.name}</h1>
+        <form action={duplicateProductAction}>
+          <input type="hidden" name="id" value={product.id} />
+          <Button type="submit" size="panel" variant="secundario">
+            Duplicar
+          </Button>
+        </form>
+      </div>
+      {query.copia ? (
+        <p
+          role="status"
+          className="mb-6 rounded-chapa bg-warning-soft px-3 py-2 font-semibold text-warning"
+        >
+          Esta es la copia, en borrador. Cambiale el nombre, cargá fotos y stock, y publicala.
+        </p>
+      ) : null}
       {query.guardado ? (
         <p
           role="status"

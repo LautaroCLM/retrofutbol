@@ -28,6 +28,15 @@ export default async function CatalogoPage() {
             </Link>
           </li>
         ))}
+        <li>
+          <Link
+            href="/admin/catalogo/guias"
+            className="flex min-h-14 items-center justify-between gap-3 py-3 text-admin-body font-semibold no-underline"
+          >
+            Guías de talles
+            <Icon name="chevron-der" size="sm" />
+          </Link>
+        </li>
       </ul>
     </>
   );
