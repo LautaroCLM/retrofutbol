@@ -79,6 +79,16 @@ const SHIPPING = [
     sortOrder: 2,
   },
 ];
+/** Colección de ejemplo con las dos camisetas del 86. */
+const COLLECTION = {
+  id: "prueba-mexico-86",
+  name: "México 86 (prueba)",
+  description: "Colección de prueba: las camisetas del año del Mundial. Reemplazala por una real.",
+  productIds: ["prueba-albiceleste-1986", "prueba-banda-roja-1986"],
+  sortOrder: 0,
+  isActive: true,
+};
+
 /** Datos bancarios imposibles de confundir con reales. */
 const BANK = {
   holder: "PRUEBA - NO TRANSFERIR",
@@ -336,6 +346,9 @@ async function seed() {
   for (const item of PRODUCTS) {
     console.log(`${await seedProduct(item)}: ${item.name}`);
   }
+  const { id: collectionId, ...collection } = COLLECTION;
+  const created = await createIfMissing(`collections/${collectionId}`, collection);
+  console.log(`${created ? "Creada" : "Ya existía"}: ${COLLECTION.name}`);
   console.log("La tienda los muestra en hasta 5 minutos (caché del catálogo).");
 }
 
@@ -356,9 +369,11 @@ async function remove() {
     await ref.delete();
   }
   await Promise.all(
-    [...SHIPPING.map((s) => `shippingMethods/${s.id}`), `sizeCharts/${CHART.id}`].map((p) =>
-      db.doc(p).delete(),
-    ),
+    [
+      ...SHIPPING.map((s) => `shippingMethods/${s.id}`),
+      `sizeCharts/${CHART.id}`,
+      `collections/${COLLECTION.id}`,
+    ].map((p) => db.doc(p).delete()),
   );
   const bank = await db.doc("settings/bankTransfer").get();
   if (bank.get("alias") === BANK.alias) await bank.ref.delete();

@@ -27,6 +27,7 @@ counters/orders                    ← siguiente número de pedido
 - **`seasons`**: `label ('1986', '1993/94'), startYear, endYear, decade`. La década (`1980`) se calcula al guardar y alimenta el filtro "Por época".
 - **`brands`**: `name, slug, isActive`.
 - **`sizes`**: `label ('S', 'XL', '10 años'), group ('adult' | 'kid'), sortOrder`. Los talles son una colección y no texto libre, así el filtro y el orden son consistentes.
+- **`collections`** (colecciones armadas a mano, p. ej. «México 86»): `name, description, productIds[] (en el orden elegido), sortOrder, isActive`. El id es el slug y no cambia.
 - **`sizeCharts`**: `name, rows [{ sizeId, chestCm, lengthCm }], notes`. Como el negocio vende reediciones nuevas (D1), las medidas dependen del molde y no de la prenda.
 
 ### `products`

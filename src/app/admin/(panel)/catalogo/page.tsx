@@ -37,6 +37,15 @@ export default async function CatalogoPage() {
             <Icon name="chevron-der" size="sm" />
           </Link>
         </li>
+        <li>
+          <Link
+            href="/admin/catalogo/colecciones"
+            className="flex min-h-14 items-center justify-between gap-3 py-3 text-admin-body font-semibold no-underline"
+          >
+            Colecciones
+            <Icon name="chevron-der" size="sm" />
+          </Link>
+        </li>
       </ul>
     </>
   );

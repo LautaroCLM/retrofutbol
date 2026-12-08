@@ -2,6 +2,9 @@ import Link from "next/link";
 import { connection } from "next/server";
 
 import { buttonClasses } from "@/components/ui/button";
+import { CollectionCard } from "@/features/collections/components/collection-card";
+import { getActiveCollections } from "@/features/collections/repository";
+import { resolveCollections } from "@/features/collections/resolve";
 import { RecentlyViewed } from "@/features/recently-viewed/recently-viewed";
 
 import { buildFacets } from "../filters";
@@ -14,7 +17,8 @@ import { CraftSection } from "./craft-section";
 /** Portada, épocas y novedades, calculadas del catálogo publicado. */
 export async function HomeSections() {
   await connection();
-  const all = await getPublishedProducts();
+  const [all, active] = await Promise.all([getPublishedProducts(), getActiveCollections()]);
+  const collections = resolveCollections(active, all).slice(0, 6);
   const decades = buildFacets(all).decades;
   const latest = all.slice(0, 8);
 
@@ -49,6 +53,27 @@ export async function HomeSections() {
                   count={d.count}
                   cover={all.find((p) => p.decade === d.value && p.images.length > 0)?.images[0]}
                 />
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
+      {collections.length > 0 ? (
+        <section
+          id="colecciones"
+          aria-labelledby="colecciones-t"
+          className="mx-auto max-w-[var(--container-max)] scroll-mt-16 px-3 pb-12 lg:px-8 lg:pb-16"
+        >
+          <h2 id="colecciones-t" className="aparecer display text-display-sm">
+            Colecciones
+          </h2>
+          <p className="mt-1 text-muted">
+            Camisetas agrupadas por historia: torneos, épocas e ídolos.
+          </p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            {collections.map((c) => (
+              <div key={c.id} className="aparecer">
+                <CollectionCard collection={c} />
               </div>
             ))}
           </div>
