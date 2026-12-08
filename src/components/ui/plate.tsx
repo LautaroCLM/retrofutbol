@@ -1,35 +1,18 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { cx } from "@/lib/cx";
 
-/** Monograma PROVISORIO: se reemplaza por el logo original en vector cuando esté en assets/brand/ (D4). */
+/** Logo original de la marca (recorte circular de assets/brand/logo-original.jpg). Decorativo: el nombre va al lado. */
 export function Monogram({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 40 40" aria-hidden="true" className={cx("size-10 shrink-0", className)}>
-      <circle cx="20" cy="20" r="20" fill="var(--ink-900)" />
-      <circle cx="20" cy="20" r="17" fill="var(--cream-50)" />
-      <circle
-        cx="20"
-        cy="20"
-        r="14.5"
-        fill="var(--cream-100)"
-        stroke="var(--ink-900)"
-        strokeWidth="1.5"
-      />
-      <text
-        x="20"
-        y="24"
-        textAnchor="middle"
-        fontFamily="var(--font-display)"
-        fontWeight="900"
-        fontSize="11.5"
-        fill="var(--blue-500)"
-        stroke="var(--ink-900)"
-        strokeWidth=".6"
-      >
-        TRF
-      </text>
-    </svg>
+    <Image
+      src="/brand/logo.png"
+      alt=""
+      width={80}
+      height={80}
+      className={cx("size-10 shrink-0", className)}
+    />
   );
 }
 
@@ -39,7 +22,7 @@ type PlateProps = { href?: string; label?: string; className?: string };
 export function Plate({ href = "/", label = "Todo Retro Fútbol", className }: PlateProps) {
   return (
     <Link href={href} className={cx("inline-flex items-center gap-2.5 no-underline", className)}>
-      <Monogram className="size-9" />
+      <Monogram className="size-11" />
       <span className="display text-[17px] leading-none whitespace-nowrap">{label}</span>
     </Link>
   );

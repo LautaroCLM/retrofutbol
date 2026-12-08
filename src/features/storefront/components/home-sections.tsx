@@ -8,7 +8,7 @@ import { getPublishedProducts } from "../queries";
 import { EraCard } from "./era-card";
 import { HomeHero } from "./home-hero";
 import { ProductCard } from "./product-card";
-import { ServiceBand } from "./service-band";
+import { CraftSection } from "./craft-section";
 
 /** Portada, épocas y novedades, calculadas del catálogo publicado. */
 export async function HomeSections() {
@@ -78,7 +78,7 @@ export async function HomeSections() {
           </Link>
         </div>
       </section>
-      <ServiceBand />
+      <CraftSection />
     </>
   );
 }
