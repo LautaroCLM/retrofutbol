@@ -2,20 +2,35 @@ import Link from "next/link";
 
 import { pagesIn } from "@/features/pages/config";
 
-export const metadata = { title: "Ayuda" };
+export const metadata = {
+  title: "Ayuda",
+  description:
+    "Envíos, cambios, talles, formas de pago y preguntas frecuentes de Todo Retro Fútbol.",
+};
+
+const links = [
+  { href: "/como-comprar", label: "Cómo comprar" },
+  ...pagesIn("ayuda").map((p) => ({ href: p.path, label: p.title })),
+  { href: "/pedido", label: "Seguir mi pedido" },
+  { href: "/contacto", label: "Contacto" },
+];
 
 export default function AyudaIndex() {
   return (
     <section className="mx-auto grid max-w-2xl gap-6 px-3 pt-8 pb-16">
       <h1 className="display text-display-lg">Ayuda</h1>
+      <p>
+        Todo lo que necesitás saber para comprar tu camiseta. Si no encontrás tu respuesta,
+        escribinos.
+      </p>
       <ul className="divide-y divide-border-subtle border-y border-border-subtle">
-        {pagesIn("ayuda").map((p) => (
-          <li key={p.slug}>
+        {links.map((p) => (
+          <li key={p.href}>
             <Link
-              href={p.path}
+              href={p.href}
               className="flex min-h-14 items-center py-3 font-semibold no-underline"
             >
-              {p.title}
+              {p.label}
             </Link>
           </li>
         ))}
