@@ -15,7 +15,9 @@ export function FavoritesLink() {
   return (
     <Link
       href="/favoritos"
-      aria-label={count > 0 ? `Favoritos, ${count} guardadas` : "Favoritos"}
+      aria-label={
+        count > 0 ? `Favoritos, ${count} ${count === 1 ? "guardada" : "guardadas"}` : "Favoritos"
+      }
       className={iconLink}
       style={{ "--icono-relleno": count > 0 ? "currentColor" : "none" } as CSSProperties}
     >

@@ -4,11 +4,14 @@ import Link from "next/link";
 import { Mark } from "@/components/ui/mark";
 import { Price } from "@/components/ui/price";
 import { FavoriteButton } from "@/features/favorites/components/favorite-button";
+import { cx } from "@/lib/cx";
 import { discountPercent } from "@/lib/format";
 
 import type { StoreProduct } from "../types";
 
-export function ProductCard({ product, priority }: { product: StoreProduct; priority?: boolean }) {
+type Props = { product: StoreProduct; priority?: boolean; className?: string };
+
+export function ProductCard({ product, priority, className }: Props) {
   const cover = product.images[0];
   const percent = discountPercent(product.price, product.compareAtPrice);
   const soldOut = product.totalStock <= 0;
@@ -16,7 +19,7 @@ export function ProductCard({ product, priority }: { product: StoreProduct; prio
   const meta = [product.seasonLabel, product.teamName].filter(Boolean).join(" · ");
 
   return (
-    <li className="aparecer relative">
+    <li className={cx("aparecer relative", className)}>
       {/* Fuera del enlace: un botón no puede ir dentro de otro elemento interactivo. */}
       <FavoriteButton
         productId={product.id}

@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
 import { buttonClasses } from "@/components/ui/button";
+import { getProductsByIds } from "@/features/storefront/actions";
 import { ProductCard } from "@/features/storefront/components/product-card";
 import type { StoreProduct } from "@/features/storefront/types";
 
-import { getFavoriteProducts } from "../actions";
 import { useFavorites } from "../favorites-store";
 
 export function FavoritesView() {
@@ -19,7 +19,7 @@ export function FavoritesView() {
   useEffect(() => {
     let cancelled = false;
     if (favorites.ids.length === 0) return;
-    getFavoriteProducts(JSON.parse(key)).then((next) => {
+    getProductsByIds(JSON.parse(key)).then((next) => {
       if (!cancelled) setProducts(next);
     });
     return () => {

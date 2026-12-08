@@ -5,6 +5,7 @@ import { Price } from "@/components/ui/price";
 import { Tag } from "@/components/ui/tag";
 import { KIT_LABELS } from "@/features/catalog/products/labels";
 import { FavoriteButton } from "@/features/favorites/components/favorite-button";
+import { RecentlyViewed, TrackView } from "@/features/recently-viewed/recently-viewed";
 import { getPublicEnv } from "@/lib/env/public";
 import { discountPercent } from "@/lib/format";
 
@@ -147,6 +148,9 @@ export function ProductDetail({
           </ul>
         </section>
       ) : null}
+
+      <TrackView productId={product.id} />
+      <RecentlyViewed exclude={product.id} className="mt-14" />
     </div>
   );
 }

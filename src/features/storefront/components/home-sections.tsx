@@ -2,6 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 
 import { buttonClasses } from "@/components/ui/button";
+import { RecentlyViewed } from "@/features/recently-viewed/recently-viewed";
 
 import { buildFacets } from "../filters";
 import { getPublishedProducts } from "../queries";
@@ -76,6 +77,7 @@ export async function HomeSections() {
           </Link>
         </div>
       </section>
+      <RecentlyViewed className="mx-auto max-w-[var(--container-max)] px-3 pb-16 lg:px-8" />
       <CraftSection />
     </>
   );
