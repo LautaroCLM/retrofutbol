@@ -12,8 +12,11 @@ export type PasswordSignIn =
 export async function signInWithPassword(email: string, password: string): Promise<PasswordSignIn> {
   const { FIREBASE_WEB_API_KEY } = getServerEnv();
   const emulatorHost = process.env.FIREBASE_AUTH_EMULATOR_HOST;
-  const base = emulatorHost ? `http://${emulatorHost}` : "https://identitytoolkit.googleapis.com";
-  const url = `${base}/identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(FIREBASE_WEB_API_KEY)}`;
+  // El emulador antepone su host a la ruta completa del servicio; el servicio real no la repite.
+  const base = emulatorHost
+    ? `http://${emulatorHost}/identitytoolkit.googleapis.com`
+    : "https://identitytoolkit.googleapis.com";
+  const url = `${base}/v1/accounts:signInWithPassword?key=${encodeURIComponent(FIREBASE_WEB_API_KEY)}`;
 
   let response: Response;
   try {

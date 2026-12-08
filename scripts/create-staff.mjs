@@ -3,6 +3,8 @@
 //
 //   npm run staff:create -- --email dueno@ejemplo.com --name "Nombre" --role owner
 //
+// Con --reset se pide una contraseña nueva para una cuenta que ya existe.
+//
 // La contraseña se pide por consola (no se pasa como argumento para que no quede en el historial).
 // Sin credenciales y con FIREBASE_AUTH_EMULATOR_HOST definida, actúa sobre el emulador local.
 import { parseArgs } from "node:util";
@@ -15,6 +17,7 @@ const { values } = parseArgs({
     email: { type: "string" },
     name: { type: "string" },
     role: { type: "string", default: "staff" },
+    reset: { type: "boolean", default: false },
   },
 });
 
@@ -52,7 +55,8 @@ function readPassword(prompt) {
           return;
         }
         if (c === "\u0003") process.exit(130);
-        typed = c === "\u007f" ? typed.slice(0, -1) : typed + c;
+        // Borrar llega como DEL (\u007f) o, en la consola de Windows, como \b.
+        typed = c === "\u007f" || c === "\b" ? typed.slice(0, -1) : typed + c;
       }
     });
   });
@@ -65,17 +69,25 @@ initializeApp({
 const auth = getAuth();
 const email = values.email.trim().toLowerCase();
 
-let user = await auth.getUserByEmail(email).catch(() => null);
-if (!user) {
+async function askPassword() {
   const password = await readPassword("Contraseña (10 o más, con letras y números): ");
   if (password.length < 10 || !/[a-z]/i.test(password) || !/\d/.test(password)) {
     fail("La contraseña no cumple los requisitos.");
   }
+  return password;
+}
+
+let user = await auth.getUserByEmail(email).catch(() => null);
+if (!user) {
+  const password = await askPassword();
   user = await auth.createUser({ email, password, displayName: values.name, emailVerified: true });
   console.log(`Cuenta creada: ${email}`);
 } else {
-  await auth.updateUser(user.uid, { displayName: values.name });
-  console.log(`La cuenta ya existía: se actualizan nombre y rol (${email}).`);
+  const password = values.reset ? await askPassword() : undefined;
+  await auth.updateUser(user.uid, { displayName: values.name, ...(password ? { password } : {}) });
+  console.log(
+    `La cuenta ya existía: se actualizan nombre${password ? ", contraseña" : ""} y rol (${email}).`,
+  );
 }
 
 await auth.setCustomUserClaims(user.uid, { role: values.role });
