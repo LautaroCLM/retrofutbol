@@ -141,7 +141,7 @@ En el panel el diseño sirve a la tarea. La marca vive en los detalles (barra la
 
 - Diseño mobile-first; se valida en 375, 768, 1024 y 1440 px. Áreas táctiles de al menos 44 px. Sin scroll horizontal.
 - WCAG 2.2 AA, foco visible con el contorno de tinta y azul, textos alternativos obligatorios en las fotos y orden de lectura lógico.
-- **Movimiento**: transiciones de interfaz de menos de 300 ms con curvas *ease-out*, para paneles, hojas inferiores, cambio de foto y respuesta al tocar. Un único momento orquestado: la confirmación del pedido. Nada de animaciones de entrada en cada sección, parallax ni efectos de scroll. Se respeta `prefers-reduced-motion`.
+- **Movimiento**: transiciones de interfaz de menos de 300 ms con curvas *ease-out*, para paneles, hojas inferiores, cambio de foto y respuesta al tocar. Un único momento orquestado: la confirmación del pedido (excepción posterior, pedida por el negocio: la pantalla de entrada de la primera visita; ver `06-decisiones.md`). Nada de animaciones de entrada en cada sección, parallax ni efectos de scroll. Se respeta `prefers-reduced-motion`.
 
 ## 9. Fotografía (lo que más impacta en el resultado)
 
