@@ -1,7 +1,9 @@
 import { connection } from "next/server";
 import { Suspense } from "react";
 
+import { InstagramButton } from "@/components/store/instagram-button";
 import { getContactInfo } from "@/features/contact/queries";
+import { INSTAGRAM } from "@/lib/social";
 
 export const metadata = { title: "Contacto" };
 
@@ -19,11 +21,17 @@ export default function ContactoPage() {
 async function Info() {
   await connection();
   const { email, whatsapp, pickupNote } = await getContactInfo();
-  if (!email && !whatsapp && !pickupNote) {
-    return <p>Estamos terminando de cargar nuestros datos de contacto.</p>;
-  }
   return (
     <dl className="grid gap-4">
+      <div>
+        <dt className="font-bold">Instagram</dt>
+        <dd className="mt-1 flex items-center gap-3">
+          <InstagramButton />
+          <a href={INSTAGRAM.url} className="underline" target="_blank" rel="noopener noreferrer">
+            {INSTAGRAM.handle}
+          </a>
+        </dd>
+      </div>
       {whatsapp ? (
         <div>
           <dt className="font-bold">WhatsApp</dt>

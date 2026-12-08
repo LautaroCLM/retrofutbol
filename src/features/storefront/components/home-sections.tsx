@@ -11,6 +11,7 @@ import { buildFacets } from "../filters";
 import { getPublishedProducts } from "../queries";
 import { EraCard } from "./era-card";
 import { HomeHero } from "./home-hero";
+import { InstagramSection } from "./instagram-section";
 import { ProductCard } from "./product-card";
 import { CraftSection } from "./craft-section";
 
@@ -104,6 +105,7 @@ export async function HomeSections() {
       </section>
       <RecentlyViewed className="mx-auto max-w-[var(--container-max)] px-3 pb-16 lg:px-8" />
       <CraftSection />
+      <InstagramSection />
     </>
   );
 }
