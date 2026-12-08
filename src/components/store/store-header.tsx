@@ -28,10 +28,17 @@ export function StoreHeader() {
           ))}
         </nav>
         <div className="ml-auto flex lg:ml-0">
-          <Link href="/catalogo" aria-label="Buscar" className={iconLink}>
+          {/* En el celular, buscar y la bolsa viven en la barra inferior. */}
+          <Link
+            href="/catalogo?buscar=1"
+            aria-label="Buscar"
+            className={`${iconLink} max-lg:hidden`}
+          >
             <Icon name="buscar" />
           </Link>
-          <BagLink />
+          <span className="contents max-lg:hidden">
+            <BagLink />
+          </span>
           <MobileMenu />
         </div>
       </div>

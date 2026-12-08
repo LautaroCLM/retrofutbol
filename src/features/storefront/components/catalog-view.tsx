@@ -28,7 +28,14 @@ const SORT_LABELS = {
   antiguas: "Más antiguas",
 } as const;
 
-export async function CatalogView({ filters }: { filters: CatalogFilters }) {
+export async function CatalogView({
+  filters,
+  focusSearch = false,
+}: {
+  filters: CatalogFilters;
+  /** Desde el botón Buscar: el cursor arranca en el buscador. */
+  focusSearch?: boolean;
+}) {
   // Los datos se leen al pedir la página, nunca al compilar: el build no depende de Firebase.
   await connection();
   const [all, categories] = await Promise.all([getPublishedProducts(), getActiveCategories()]);
@@ -68,6 +75,7 @@ export async function CatalogView({ filters }: { filters: CatalogFilters }) {
             type="search"
             name="q"
             defaultValue={filters.q}
+            autoFocus={focusSearch}
             placeholder="Buscá un equipo, una época o una camiseta"
             className={controlClasses()}
           />

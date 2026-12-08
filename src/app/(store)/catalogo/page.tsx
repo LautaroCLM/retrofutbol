@@ -23,5 +23,6 @@ export default function CatalogoPage({ searchParams }: Props) {
 }
 
 async function Results({ searchParams }: Props) {
-  return <CatalogView filters={parseFilters(await searchParams)} />;
+  const params = await searchParams;
+  return <CatalogView filters={parseFilters(params)} focusSearch={params.buscar === "1"} />;
 }

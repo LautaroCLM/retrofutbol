@@ -7,7 +7,7 @@ import { FOOTER_GROUPS } from "./nav-links";
 /** Pie claro. El Botón de arrepentimiento es obligatorio (Res. SCI 424/2020). */
 export function StoreFooter() {
   return (
-    <footer className="border-t border-border-subtle bg-cream-200 pt-12 pb-8">
+    <footer className="border-t border-border-subtle bg-cream-200 pt-12 pb-32 lg:pb-8">
       <div className="mx-auto max-w-[var(--container-max)] px-4 lg:px-8">
         <div className="grid gap-8 md:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>

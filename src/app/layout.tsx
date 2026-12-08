@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 import { getPublicEnv } from "@/lib/env/public";
 import { fontVariables } from "@/lib/fonts";
@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: { default: "Todo Retro Fútbol", template: "%s · Todo Retro Fútbol" },
   description: "Camisetas retro de clubes y selecciones.",
 };
+
+// viewport-fit=cover: la barra inferior del celular respeta la zona del gesto de inicio.
+export const viewport: Viewport = { viewportFit: "cover", themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
