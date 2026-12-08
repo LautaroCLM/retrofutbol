@@ -18,11 +18,11 @@ export function Monogram({ className }: { className?: string }) {
       />
       <text
         x="20"
-        y="25"
+        y="24"
         textAnchor="middle"
         fontFamily="var(--font-display)"
         fontWeight="900"
-        fontSize="15"
+        fontSize="11.5"
         fill="var(--blue-500)"
         stroke="var(--ink-900)"
         strokeWidth=".6"
@@ -35,21 +35,12 @@ export function Monogram({ className }: { className?: string }) {
 
 type PlateProps = { href?: string; label?: string; className?: string };
 
-/** Placa esmaltada con triple filete: la firma del cartel. */
+/** Logo y nombre. Toma el color del texto de su contenedor. */
 export function Plate({ href = "/", label = "Todo Retro Fútbol", className }: PlateProps) {
   return (
-    <Link
-      href={href}
-      className={cx(
-        "inline-flex items-center gap-2 rounded-[6px] bg-cream-50 py-[5px] pr-3.5 pl-[5px] text-ink no-underline",
-        "shadow-[inset_0_0_0_2px_var(--ink-900),inset_0_0_0_4px_var(--cream-50),inset_0_0_0_5px_var(--ink-900)]",
-        className,
-      )}
-    >
-      <Monogram />
-      <span className="display text-[22px] leading-none tracking-[.01em] whitespace-nowrap normal-case">
-        {label}
-      </span>
+    <Link href={href} className={cx("inline-flex items-center gap-2.5 no-underline", className)}>
+      <Monogram className="size-9" />
+      <span className="display text-[17px] leading-none whitespace-nowrap">{label}</span>
     </Link>
   );
 }

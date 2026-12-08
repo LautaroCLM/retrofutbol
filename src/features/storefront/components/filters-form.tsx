@@ -93,7 +93,7 @@ export function FiltersForm({ id, filters, facets, categories }: Props) {
                   defaultChecked={filters.sizes.includes(s.id)}
                   className="peer sr-only"
                 />
-                <span className="display grid h-11 min-w-12 place-items-center rounded-chapa border-2 border-ink bg-tag px-3 normal-case peer-checked:bg-selected peer-checked:text-cream-50 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2">
+                <span className="display grid h-11 min-w-12 place-items-center rounded-chapa border border-border-control bg-tag px-3 peer-checked:bg-selected peer-checked:text-cream-50 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2">
                   {s.label}
                 </span>
               </label>

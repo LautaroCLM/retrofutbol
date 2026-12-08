@@ -79,9 +79,8 @@ export async function CatalogView({ filters }: { filters: CatalogFilters }) {
       </form>
 
       {facets.decades.length > 0 && (
-        <nav id="epocas" aria-label="Época" className="mt-6 grid grid-cols-5 gap-2 lg:max-w-xl">
+        <nav id="epocas" aria-label="Época" className="mt-6 flex flex-wrap gap-2">
           <LockerDoor
-            size="casillero"
             href={catalogHref(filters, { decades: [], page: 1 })}
             decade="Todas"
             current={filters.decades.length === 0}
@@ -89,7 +88,6 @@ export async function CatalogView({ filters }: { filters: CatalogFilters }) {
           {facets.decades.slice(0, 4).map((d) => (
             <LockerDoor
               key={d.value}
-              size="casillero"
               href={catalogHref(filters, { decades: [d.value], page: 1 })}
               decade={decadeLabel(d.value)}
               current={onlyDecade === d.value}
@@ -98,7 +96,7 @@ export async function CatalogView({ filters }: { filters: CatalogFilters }) {
         </nav>
       )}
 
-      <div className="mt-6 flex items-center justify-between gap-3 border-y-2 border-ink py-3 lg:hidden">
+      <div className="mt-6 flex items-center justify-between gap-3 border-y border-border-subtle py-3 lg:hidden">
         <details className="relative">
           <summary
             className={`${buttonClasses({ variant: "secundario" })} cursor-pointer list-none`}
@@ -106,7 +104,7 @@ export async function CatalogView({ filters }: { filters: CatalogFilters }) {
             <Icon name="filtro" size="sm" />
             Filtrar{count ? ` (${count})` : ""}
           </summary>
-          <div className="absolute left-0 z-[var(--z-sticky)] mt-2 max-h-[70dvh] w-[min(92vw,22rem)] overflow-y-auto rounded-chapa border-2 border-ink bg-tag p-4 shadow-lg">
+          <div className="absolute left-0 z-[var(--z-sticky)] mt-2 max-h-[70dvh] w-[min(92vw,22rem)] overflow-y-auto rounded-chapa border border-border-subtle bg-tag p-4 shadow-lg">
             <FiltersForm
               id="filtros-movil"
               filters={filters}
@@ -161,7 +159,7 @@ export async function CatalogView({ filters }: { filters: CatalogFilters }) {
             </div>
           ) : (
             <>
-              <ul className="grid grid-cols-2 gap-x-3 gap-y-10 overflow-x-clip pt-2 md:grid-cols-3 lg:gap-x-6">
+              <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-6">
                 {shown.map((p, i) => (
                   <ProductCard key={p.id} product={p} priority={i < 2} />
                 ))}

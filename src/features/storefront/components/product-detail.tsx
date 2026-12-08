@@ -96,7 +96,7 @@ export function ProductDetail({
         <h2 id="ficha" className="display text-display-sm">
           Ficha técnica
         </h2>
-        <dl className="mt-3 grid grid-cols-[8rem_1fr] gap-y-2 border-t-2 border-ink pt-3">
+        <dl className="mt-3 grid grid-cols-[8rem_1fr] gap-y-2 border-t border-border-subtle pt-3">
           {facts
             .filter((row): row is [string, string] => row[1] !== null)
             .map(([label, value]) => (
@@ -122,7 +122,7 @@ export function ProductDetail({
               </Link>
             ) : null}
           </div>
-          <ul className="mt-6 grid grid-cols-2 gap-x-3 gap-y-10 overflow-x-clip md:grid-cols-4 lg:gap-x-6">
+          <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 lg:gap-6">
             {related.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}

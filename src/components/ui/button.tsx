@@ -9,13 +9,14 @@ type Size = "tienda" | "panel";
 type StyleProps = { variant?: Variant; size?: Size; full?: boolean };
 
 const base =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-chapa font-bold no-underline " +
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-pill font-semibold no-underline " +
   "transition-[background-color,transform] duration-[var(--dur-fast)] ease-out active:scale-[.97] " +
   "disabled:cursor-not-allowed disabled:bg-ink-100 disabled:text-disabled disabled:shadow-none disabled:active:scale-100";
 
 const variants: Record<Variant, string> = {
   primario: "bg-action text-cream-50 hover:bg-action-hover",
-  secundario: "bg-tag text-strong shadow-[inset_0_0_0_2px_var(--border-strong)] hover:bg-cream-200",
+  secundario:
+    "bg-tag text-strong shadow-[inset_0_0_0_1px_var(--border-control)] hover:bg-cream-200",
   texto: "h-auto px-0 py-2 font-semibold underline",
 };
 

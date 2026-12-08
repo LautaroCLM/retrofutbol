@@ -22,8 +22,9 @@ export function Price({ price, compareAt, size = "etiqueta", className }: PriceP
       <span className="sr-only">Precio: </span>
       <span
         className={cx(
-          "display normal-case",
-          size === "etiqueta" ? "text-[30px] leading-none" : "text-display-xs",
+          size === "etiqueta"
+            ? "display text-[28px] leading-none whitespace-nowrap [font-variant-numeric:normal]"
+            : "text-lg font-medium",
         )}
       >
         {formatPrice(price)}

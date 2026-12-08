@@ -24,7 +24,7 @@ export function MobileMenu() {
         aria-label="Menú"
         onClick={(event) => event.target === dialog.current && close()}
       >
-        <div className="sobre-tinta flex h-16 items-center justify-between bg-band pr-2 pl-4 text-on-band">
+        <div className="flex h-16 items-center justify-between border-b border-border-subtle bg-tag pr-2 pl-4">
           <p className="display text-display-xs">Menú</p>
           <IconButton icon="cerrar" label="Cerrar el menú" onClick={close} />
         </div>

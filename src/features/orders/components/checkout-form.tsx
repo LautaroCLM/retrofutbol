@@ -18,9 +18,11 @@ import { TurnstileWidget } from "./turnstile-widget";
 import { OrderSummary } from "./order-summary";
 
 const INITIAL: PlaceOrderState = { error: null, fieldErrors: {}, stockChanged: false };
-const legend = "mb-2 text-lg font-bold";
+const card = "rounded-etiqueta border border-border-subtle bg-tag p-5";
+// Flotado, el legend queda dentro de la tarjeta en vez de montado sobre el borde.
+const legend = "display float-left mb-1 w-full text-lg";
 const radioRow =
-  "flex min-h-14 items-start gap-3 rounded-chapa border-2 border-ink bg-tag p-3 has-[:checked]:bg-cream-200";
+  "flex min-h-14 items-start gap-3 rounded-chapa border border-border-subtle bg-tag p-3 has-[:checked]:border-action has-[:checked]:bg-selected-soft";
 
 export function CheckoutForm({
   options,
@@ -107,7 +109,7 @@ export function CheckoutForm({
         </label>
       </div>
 
-      <div className="grid gap-8">
+      <div className="grid gap-5">
         {state.error ? (
           <div
             role="alert"
@@ -135,7 +137,7 @@ export function CheckoutForm({
           </p>
         ) : null}
 
-        <fieldset className="grid gap-4">
+        <fieldset className={`${card} grid gap-4`}>
           <legend className={legend}>1. Tus datos</legend>
           <Field label="Nombre y apellido" error={err.name}>
             {(p) => (
@@ -174,7 +176,7 @@ export function CheckoutForm({
           </Field>
         </fieldset>
 
-        <fieldset className="grid gap-3">
+        <fieldset className={`${card} grid gap-3`}>
           <legend className={legend}>2. Entrega</legend>
           {options.shippingMethods.map((m) => (
             <label key={m.id} className={radioRow}>
@@ -259,7 +261,7 @@ export function CheckoutForm({
           ) : null}
         </fieldset>
 
-        <fieldset className="grid gap-3">
+        <fieldset className={`${card} grid gap-3`}>
           <legend className={legend}>3. Pago</legend>
           {payments.map((p) => (
             <label key={p} className={radioRow}>

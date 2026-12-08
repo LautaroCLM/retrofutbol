@@ -46,8 +46,8 @@ export function SizeSelector({
               />
               <span
                 className={cx(
-                  "display grid place-items-center rounded-chapa border-2 border-ink bg-tag normal-case",
-                  "transition-colors duration-[var(--dur-fast)] hover:bg-cream-200",
+                  "display grid place-items-center rounded-chapa border border-border-control bg-tag",
+                  "transition-colors duration-[var(--dur-fast)] hover:border-ink",
                   "peer-checked:border-selected peer-checked:bg-selected peer-checked:text-cream-50",
                   "peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink",
                   "peer-disabled:cursor-not-allowed peer-disabled:border-border-subtle peer-disabled:bg-transparent peer-disabled:text-disabled peer-disabled:line-through",

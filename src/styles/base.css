@@ -35,20 +35,19 @@
   }
 }
 
-/* Big Shoulders se publica con eje de tamaño óptico: 72 equivale al corte "Display". */
+/* Títulos: Radio Canada Big, en caja normal y apretados. */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-variation-settings: "opsz" 72;
+  font-weight: 700;
   line-height: var(--leading-display);
-  text-transform: uppercase;
-  letter-spacing: 0.005em;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
+/* Datos de archivo (años y épocas). */
 @utility stencil {
   font-family: var(--font-stencil);
-  font-weight: 900;
-  font-variation-settings: "opsz" 72;
+  font-weight: 500;
   line-height: var(--leading-num);
 }
 
@@ -56,13 +55,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Pared de azulejo: juntas de 46 px sobre crema. */
+/* Fondo suave para las fotos. */
 @utility azulejo {
-  background-color: var(--surface-wall);
-  background-image:
-    linear-gradient(var(--tile-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--tile-line) 1px, transparent 1px);
-  background-size: var(--tile-size) var(--tile-size);
+  background-color: var(--cream-200);
 }
 
 /* Panel lateral (dialog nativo): foco atrapado, Esc y fondo los da el navegador. */

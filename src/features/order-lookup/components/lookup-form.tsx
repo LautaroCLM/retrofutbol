@@ -17,7 +17,10 @@ export function LookupForm({ turnstileSiteKey }: { turnstileSiteKey: string | nu
 
   if (state.done) {
     return (
-      <p role="status" className="rounded-etiqueta border-2 border-ink bg-tag p-4 font-semibold">
+      <p
+        role="status"
+        className="rounded-etiqueta border border-border-subtle bg-tag p-4 font-semibold"
+      >
         Si los datos coinciden con un pedido, te mandamos el link a ese email. Revisá también la
         carpeta de spam.
       </p>

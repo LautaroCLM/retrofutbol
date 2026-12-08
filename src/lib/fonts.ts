@@ -1,29 +1,24 @@
-import { Big_Shoulders, Big_Shoulders_Stencil, Hanken_Grotesk } from "next/font/google";
+import { Afacad_Flux, Radio_Canada_Big, Source_Code_Pro } from "next/font/google";
 
-// Big Shoulders se distribuye con eje "opsz": el corte Display se obtiene con opsz 72 (ver styles/base.css).
-export const bigShoulders = Big_Shoulders({
+export const radioCanada = Radio_Canada_Big({
   subsets: ["latin"],
-  axes: ["opsz"],
-  variable: "--font-big-shoulders",
+  variable: "--font-radio-canada",
   display: "swap",
-  // Next no tiene métricas de reemplazo para Big Shoulders: se usa el fallback declarado en theme.css.
-  adjustFontFallback: false,
 });
 
-export const bigShouldersStencil = Big_Shoulders_Stencil({
+export const afacad = Afacad_Flux({
   subsets: ["latin"],
-  axes: ["opsz"],
-  variable: "--font-big-shoulders-stencil",
+  variable: "--font-afacad",
   display: "swap",
   adjustFontFallback: false,
 });
 
-export const hankenGrotesk = Hanken_Grotesk({
+export const sourceCode = Source_Code_Pro({
   subsets: ["latin"],
-  variable: "--font-hanken-grotesk",
+  variable: "--font-source-code",
   display: "swap",
 });
 
-export const fontVariables = [bigShoulders, bigShouldersStencil, hankenGrotesk]
+export const fontVariables = [radioCanada, afacad, sourceCode]
   .map((font) => font.variable)
   .join(" ");

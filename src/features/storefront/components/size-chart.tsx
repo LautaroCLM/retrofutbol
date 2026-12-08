@@ -22,7 +22,7 @@ export async function SizeChartSection({ product }: { product: StoreProduct }) {
       <h2 id="talles" className="display text-display-sm">
         Guía de talles
       </h2>
-      <table className="num-tab mt-3 w-full border-t-2 border-ink text-left">
+      <table className="num-tab mt-3 w-full border-t border-border-subtle text-left">
         <thead>
           <tr className="text-sm text-muted">
             <th scope="col" className="py-2 font-semibold">
@@ -38,7 +38,7 @@ export async function SizeChartSection({ product }: { product: StoreProduct }) {
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={r.sizeId} className="border-t border-border">
+            <tr key={r.sizeId} className="border-t border-border-subtle">
               <th scope="row" className="py-2">
                 {r.label}
               </th>

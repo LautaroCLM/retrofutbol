@@ -168,16 +168,16 @@ export default function ComponentsReference() {
       <Section title="Armarios por época">
         <div className="sobre-tinta bg-band px-4 pt-3">
           <div className="grid grid-cols-4 gap-1.5 lg:gap-3">
-            <LockerDoor href="/catalogo" decade="70s" count={14} />
-            <LockerDoor href="/catalogo" decade="80s" count={52} />
-            <LockerDoor href="/catalogo" decade="90s" count={61} />
-            <LockerDoor href="/catalogo" decade="00s" count={23} />
+            <LockerDoor href="/catalogo" decade="70s" />
+            <LockerDoor href="/catalogo" decade="80s" />
+            <LockerDoor href="/catalogo" decade="90s" />
+            <LockerDoor href="/catalogo" decade="00s" />
           </div>
         </div>
         <div className="mt-4 flex gap-1.5">
-          <LockerDoor href="/catalogo" decade="70s" size="casillero" />
-          <LockerDoor href="/catalogo" decade="80s" size="casillero" current />
-          <LockerDoor href="/catalogo" decade="90s" size="casillero" />
+          <LockerDoor href="/catalogo" decade="70s" />
+          <LockerDoor href="/catalogo" decade="80s" current />
+          <LockerDoor href="/catalogo" decade="90s" />
         </div>
       </Section>
 

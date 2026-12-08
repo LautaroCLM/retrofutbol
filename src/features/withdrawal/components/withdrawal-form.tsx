@@ -20,7 +20,10 @@ export function WithdrawalForm({ turnstileSiteKey }: { turnstileSiteKey: string 
 
   if (state.code) {
     return (
-      <div role="status" className="grid gap-4 rounded-etiqueta border-2 border-ink bg-tag p-4">
+      <div
+        role="status"
+        className="grid gap-4 rounded-etiqueta border border-border-subtle bg-tag p-4"
+      >
         <h2 className="display text-display-xs">Recibimos tu solicitud</h2>
         <p>Guardá tu código de trámite:</p>
         <p className="flex items-center gap-3">

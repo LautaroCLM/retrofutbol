@@ -13,7 +13,7 @@ export function OrderSummary({ lines, totals, shippingLabel }: Props) {
   return (
     <aside
       aria-label="Resumen del pedido"
-      className="grid gap-3 rounded-etiqueta border-2 border-ink bg-tag p-4 lg:sticky lg:top-20"
+      className="grid gap-3 rounded-etiqueta border border-border-subtle bg-tag p-5 lg:sticky lg:top-20"
     >
       <h2 className="display text-display-xs">Tu pedido</h2>
       <ul className="grid gap-2 text-sm">
@@ -27,7 +27,7 @@ export function OrderSummary({ lines, totals, shippingLabel }: Props) {
           </li>
         ))}
       </ul>
-      <dl className="num-tab grid grid-cols-[1fr_auto] gap-y-1 border-t-2 border-ink pt-3 text-sm">
+      <dl className="num-tab grid grid-cols-[1fr_auto] gap-y-1 border-t border-border-subtle pt-3 text-sm">
         <dt>Subtotal</dt>
         <dd>{formatPrice(totals.subtotal)}</dd>
         {totals.discountTotal > 0 ? (
@@ -39,9 +39,9 @@ export function OrderSummary({ lines, totals, shippingLabel }: Props) {
         <dt>{shippingLabel}</dt>
         <dd>{totals.shippingTotal === 0 ? "Sin costo" : formatPrice(totals.shippingTotal)}</dd>
       </dl>
-      <p className="flex items-baseline justify-between border-t-2 border-ink pt-3">
+      <p className="flex items-baseline justify-between border-t border-border-subtle pt-3">
         <span className="font-bold">Total</span>
-        <span className="display num-tab text-display-sm normal-case">
+        <span className="display text-display-sm [font-variant-numeric:normal]">
           {formatPrice(totals.total)}
         </span>
       </p>

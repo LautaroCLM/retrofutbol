@@ -2,12 +2,13 @@
    Familias, radios y curvas se declaran acá porque son espacios de nombres de Tailwind. */
 
 @theme {
-  --font-stencil: var(--font-big-shoulders-stencil), Impact, sans-serif;
-  --font-display: var(--font-big-shoulders), Impact, "Arial Narrow", sans-serif;
-  --font-text: var(--font-hanken-grotesk), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-stencil: var(--font-source-code), ui-monospace, monospace;
+  --font-display: var(--font-radio-canada), system-ui, sans-serif;
+  --font-text: var(--font-afacad), system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --radius-chapa: 3px;
-  --radius-etiqueta: 4px;
+  --radius-chapa: 10px;
+  --radius-etiqueta: 16px;
+  --radius-panel: 24px;
   --radius-pill: 999px;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);

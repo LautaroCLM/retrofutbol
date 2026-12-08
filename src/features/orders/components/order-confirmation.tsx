@@ -46,7 +46,7 @@ export function OrderConfirmation({ order, bank, whatsapp, pickupNote }: Props) 
       {awaitingTransfer ? (
         <section
           aria-labelledby="pago"
-          className="grid gap-3 rounded-etiqueta border-2 border-ink bg-tag p-4"
+          className="grid gap-3 rounded-etiqueta border border-border-subtle bg-tag p-5"
         >
           <h2 id="pago" className="display text-display-xs">
             Cómo pagar
@@ -88,7 +88,7 @@ export function OrderConfirmation({ order, bank, whatsapp, pickupNote }: Props) 
       ) : null}
 
       {order.paymentMethod === "cash_on_pickup" && order.status === "pending_payment" ? (
-        <section className="rounded-etiqueta border-2 border-ink bg-tag p-4">
+        <section className="rounded-etiqueta border border-border-subtle bg-tag p-5">
           <h2 className="display text-display-xs">Cómo retirar</h2>
           <p className="mt-2">
             Pagás en efectivo cuando retirás.{pickupNote ? ` ${pickupNote}` : ""}
@@ -103,7 +103,7 @@ export function OrderConfirmation({ order, bank, whatsapp, pickupNote }: Props) 
         <h2 id="detalle" className="display text-display-xs">
           Detalle
         </h2>
-        <ul className="mt-3 divide-y-2 divide-ink border-y-2 border-ink">
+        <ul className="mt-3 divide-y divide-border-subtle border-y border-border-subtle">
           {order.items.map((i) => (
             <li key={i.variantId} className="flex justify-between gap-3 py-3">
               <span>

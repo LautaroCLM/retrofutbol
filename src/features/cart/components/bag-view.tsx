@@ -13,7 +13,7 @@ import { useCart } from "../cart-store";
 import type { CartView } from "../types";
 
 const step =
-  "grid size-11 place-items-center rounded-chapa bg-tag text-lg font-bold shadow-[inset_0_0_0_2px_var(--border-strong)] disabled:opacity-40";
+  "grid size-11 place-items-center rounded-pill bg-tag text-lg font-bold shadow-[inset_0_0_0_1px_var(--border-control)] disabled:opacity-40";
 
 export function BagView() {
   const cart = useCart();
@@ -55,7 +55,7 @@ export function BagView() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-      <ul className="divide-y-2 divide-ink border-y-2 border-ink">
+      <ul className="divide-y divide-border-subtle rounded-etiqueta border border-border-subtle bg-tag px-4">
         {view.lines.map((line) => (
           <li key={line.variantId} className="grid grid-cols-[5.5rem_1fr] gap-4 py-4">
             <div className="relative aspect-[4/5] overflow-hidden rounded-chapa bg-cream-200">
@@ -133,11 +133,11 @@ export function BagView() {
 
       <aside
         aria-label="Resumen"
-        className="grid gap-3 rounded-etiqueta border-2 border-ink bg-tag p-4 lg:sticky lg:top-20"
+        className="grid gap-3 rounded-etiqueta border border-border-subtle bg-tag p-5 lg:sticky lg:top-20"
       >
         <p className="flex items-baseline justify-between">
           <span className="font-semibold">Subtotal</span>
-          <span className="display num-tab text-display-xs normal-case">
+          <span className="display text-display-xs [font-variant-numeric:normal]">
             {formatPrice(view.subtotal)}
           </span>
         </p>
