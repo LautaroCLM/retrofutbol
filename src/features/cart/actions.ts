@@ -4,7 +4,9 @@ import { z } from "zod";
 
 import { lineSchema, MAX_LINES } from "@/features/orders/schemas";
 import { getPublishedProducts } from "@/features/storefront/queries";
+import { adminDb } from "@/lib/firebase/admin";
 
+import { pickFreeShipping } from "./free-shipping";
 import type { CartLineView, CartView } from "./types";
 
 const input = z.array(lineSchema).max(MAX_LINES);
@@ -15,9 +17,13 @@ const input = z.array(lineSchema).max(MAX_LINES);
  */
 export async function getCartView(raw: unknown): Promise<CartView> {
   const parsed = input.safeParse(raw);
-  if (!parsed.success) return { lines: [], subtotal: 0 };
+  if (!parsed.success) return { lines: [], subtotal: 0, freeShipping: null };
 
-  const products = new Map((await getPublishedProducts()).map((p) => [p.id, p]));
+  const [all, methods] = await Promise.all([
+    getPublishedProducts(),
+    adminDb().collection("shippingMethods").where("isActive", "==", true).get(),
+  ]);
+  const products = new Map(all.map((p) => [p.id, p]));
   const lines: CartLineView[] = parsed.data.map((item) => {
     const product = products.get(item.productId);
     const size = product?.sizes.find((s) => s.variantId === item.variantId);
@@ -52,5 +58,12 @@ export async function getCartView(raw: unknown): Promise<CartView> {
     };
   });
   const subtotal = lines.reduce((sum, l) => sum + l.unitPrice * l.quantity, 0);
-  return { lines, subtotal };
+  const freeShipping = pickFreeShipping(
+    methods.docs.map((d) => ({
+      name: String(d.get("name")),
+      kind: String(d.get("kind")),
+      freeOverAmount: (d.get("freeOverAmount") as number | null) ?? null,
+    })),
+  );
+  return { lines, subtotal, freeShipping };
 }

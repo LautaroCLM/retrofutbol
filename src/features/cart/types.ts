@@ -1,3 +1,5 @@
+import type { FreeShipping } from "./free-shipping";
+
 export type CartLineView = {
   productId: string;
   variantId: string;
@@ -14,4 +16,9 @@ export type CartLineView = {
   state: "ok" | "reduced" | "sold_out" | "unavailable";
 };
 
-export type CartView = { lines: CartLineView[]; subtotal: number };
+export type CartView = {
+  lines: CartLineView[];
+  subtotal: number;
+  /** Envío gratis configurado en algún envío a domicilio, o null. */
+  freeShipping: FreeShipping | null;
+};

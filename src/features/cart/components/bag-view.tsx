@@ -9,6 +9,7 @@ import { Price } from "@/components/ui/price";
 import { formatPrice } from "@/lib/format";
 
 import { getCartView } from "../actions";
+import { FreeShippingBar } from "./free-shipping-bar";
 import { useCart } from "../cart-store";
 import type { CartView } from "../types";
 
@@ -135,6 +136,9 @@ export function BagView() {
         aria-label="Resumen"
         className="grid gap-3 rounded-etiqueta border border-border-subtle bg-tag p-5 lg:sticky lg:top-20"
       >
+        {view.freeShipping ? (
+          <FreeShippingBar subtotal={view.subtotal} offer={view.freeShipping} />
+        ) : null}
         <p className="flex items-baseline justify-between">
           <span className="font-semibold">Subtotal</span>
           <span className="display text-display-xs [font-variant-numeric:normal]">
