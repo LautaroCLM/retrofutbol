@@ -117,6 +117,10 @@ const PRODUCTS = [
     name: "Albiceleste '86",
     file: "unnamed (2).jpg",
     alt: "Camiseta retro a bastones celestes y blancos con cuello en V",
+    extra: [
+      { file: "unnamed (5).jpg", alt: "La misma camiseta sobre fondo negro" },
+      { file: "unnamed (4).jpg", alt: "Detalle del cuello en V con costura azul" },
+    ],
     category: "selecciones",
     year: 1986,
     price: 89900,
@@ -189,16 +193,53 @@ async function createIfMissing(path, data) {
   return true;
 }
 
-async function seedProduct(item) {
-  if ((await db.doc(`products/${item.id}`).get()).exists) return false;
-  const photo = await processPhoto(`img test/${item.file}`);
-  const imageId = `cld-${randomUUID()}`;
-  const storagePath = `products/${item.id}/${imageId}.webp`;
+/** Procesa y sube una foto; devuelve la entrada para `images` del producto. */
+async function uploadImage(productId, file, alt, sortOrder) {
+  const photo = await processPhoto(`img test/${file}`);
+  const id = `cld-${randomUUID()}`;
+  const storagePath = `products/${productId}/${id}.webp`;
   await cloudinary(
     "upload",
-    { public_id: storagePath.replace(/\.webp$/, ""), asset_folder: `products/${item.id}` },
+    { public_id: storagePath.replace(/\.webp$/, ""), asset_folder: `products/${productId}` },
     new Blob([new Uint8Array(photo.data)], { type: "image/webp" }),
   );
+  return {
+    id,
+    storagePath,
+    alt,
+    sortOrder,
+    width: photo.width,
+    height: photo.height,
+    blurDataUrl: photo.blurDataUrl,
+  };
+}
+
+/** Suma a un producto que ya existe las fotos extra que todavía no tiene. */
+async function addMissingExtras(item, doc) {
+  const have = (doc.get("images") ?? []).length;
+  const missing = (item.extra ?? []).slice(Math.max(0, have - 1));
+  if (missing.length === 0) return 0;
+  const added = [];
+  for (const [i, x] of missing.entries()) {
+    added.push(await uploadImage(item.id, x.file, x.alt, have + i));
+  }
+  await doc.ref.update({
+    images: FieldValue.arrayUnion(...added),
+    updatedAt: FieldValue.serverTimestamp(),
+  });
+  return added.length;
+}
+
+async function seedProduct(item) {
+  const existing = await db.doc(`products/${item.id}`).get();
+  if (existing.exists) {
+    const added = await addMissingExtras(item, existing);
+    return added ? `Fotos sumadas (${added})` : "Ya existía";
+  }
+  const images = [await uploadImage(item.id, item.file, item.alt, 0)];
+  for (const [i, x] of (item.extra ?? []).entries()) {
+    images.push(await uploadImage(item.id, x.file, x.alt, i + 1));
+  }
 
   const variants = SIZES.map((size, i) => ({
     id: `v-${size.id}`,
@@ -236,17 +277,7 @@ async function seedProduct(item) {
     lowStockThreshold: null,
     seoTitle: null,
     seoDescription: null,
-    images: [
-      {
-        id: imageId,
-        storagePath,
-        alt: item.alt,
-        sortOrder: 0,
-        width: photo.width,
-        height: photo.height,
-        blurDataUrl: photo.blurDataUrl,
-      },
-    ],
+    images,
     variants,
     totalStock: variants.reduce((sum, v) => sum + v.stock, 0),
     publishedAt: FieldValue.serverTimestamp(),
@@ -267,7 +298,7 @@ async function seedProduct(item) {
     });
   }
   await batch.commit();
-  return true;
+  return "Creado";
 }
 
 async function seed() {
@@ -303,7 +334,7 @@ async function seed() {
   await createIfMissing("settings/bankTransfer", BANK);
 
   for (const item of PRODUCTS) {
-    console.log(`${(await seedProduct(item)) ? "Creado" : "Ya existía"}: ${item.name}`);
+    console.log(`${await seedProduct(item)}: ${item.name}`);
   }
   console.log("La tienda los muestra en hasta 5 minutos (caché del catálogo).");
 }

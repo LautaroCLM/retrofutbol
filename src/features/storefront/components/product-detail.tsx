@@ -47,19 +47,23 @@ export function ProductDetail({
         <Gallery images={product.images} name={product.name} />
 
         <div className="lg:sticky lg:top-20">
-          <Tag className="grid gap-4" aria-labelledby="nombre">
-            <div className="grid grid-cols-[1fr_auto] items-end gap-3">
-              <div>
-                <h1 id="nombre" className="display text-display-md normal-case">
+          {/* En el celular la ficha va sin recuadro, pegada a la galería. */}
+          <Tag
+            className="grid gap-4 max-lg:rounded-none max-lg:border-0 max-lg:bg-transparent max-lg:p-0"
+            aria-labelledby="nombre"
+          >
+            <div>
+              <p className="stencil text-xs tracking-wide text-muted uppercase">
+                {[product.teamName, product.seasonLabel, KIT_LABELS[product.kitType]]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+              <div className="mt-1 grid grid-cols-[1fr_auto] items-baseline gap-3">
+                <h1 id="nombre" className="display text-display-md leading-tight normal-case">
                   {product.name}
                 </h1>
-                <p className="mt-1 text-sm font-semibold text-muted">
-                  {[product.teamName, product.seasonLabel, KIT_LABELS[product.kitType]]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
+                <Price price={product.minPrice} compareAt={product.compareAtPrice} />
               </div>
-              <Price price={product.minPrice} compareAt={product.compareAtPrice} />
             </div>
             <div className="flex flex-wrap gap-2">
               {percent ? <Mark kind="oferta" percent={percent} /> : null}
