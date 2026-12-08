@@ -26,8 +26,8 @@ export function Gallery({ images, name }: { images: StoreImage[]; name: string }
           <figure
             key={image.url}
             className={cx(
-              "shrink-0 snap-center overflow-hidden rounded-etiqueta bg-cream-200 lg:w-auto",
-              images.length > 1 ? "w-[88%]" : "w-full lg:mx-auto lg:max-w-lg",
+              "shrink-0 snap-center overflow-hidden rounded-etiqueta bg-cream-200",
+              images.length > 1 ? "w-[88%] lg:w-auto" : "w-full lg:mx-auto lg:max-w-lg",
               // La portada ocupa todo el ancho cuando quedaría una foto sola en la última fila.
               index === 0 && images.length % 2 === 1 && "lg:col-span-2",
             )}
