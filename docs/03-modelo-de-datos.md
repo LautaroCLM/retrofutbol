@@ -14,7 +14,7 @@ customers/{id}
 orders/{id}                        ← incluye items[]
 orders/{id}/statusHistory/{id}
 orders/{id}/payments/{id}
-withdrawalRequests/{id}
+withdrawalRequests/{id}   stockAlerts/{id}
 shippingMethods/{id}   pages/{slug}
 settings/store   settings/bankTransfer
 counters/orders                    ← siguiente número de pedido
@@ -68,6 +68,7 @@ El stock del talle es una caché del libro. **Toda modificación pasa por `apply
 - **`orders/{id}/statusHistory`**: `fromStatus, toStatus, note, changedBy, createdAt`.
 - **`orders/{id}/payments`** (preparada para Mercado Pago): `provider ('manual' | 'mercadopago'), method, status ('pending' | 'approved' | 'rejected' | 'refunded'), amount, providerPaymentId, rawPayload`. En el MVP, marcar un pedido como pagado crea un pago manual aprobado.
 - **`withdrawalRequests`** (botón de arrepentimiento): `code, orderNumber, fullName, email, phone, reason, status, createdAt`.
+- **`stockAlerts`** («Avisame cuando vuelva»): `productId, productName, variantId, sizeLabel, email, status ('pending' | 'notified'), ipHash, createdAt, notifiedAt, notifiedBy`. El id es una huella de producto + talle + email, así pedirlo dos veces no duplica. Solo se acepta para talles publicados y sin stock. Al reponer un talle que estaba en 0 se envía el email y se marca `notified` solo si salió; sin Resend quedan pendientes y el equipo los ve en *Stock → Avisos de reposición*. El email se usa únicamente para ese aviso.
 
 ## 5. Configuración y contenido
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { requireStaff } from "@/features/auth/staff";
 import { StockList } from "@/features/inventory/components/stock-list";
 import { listStock } from "@/features/inventory/queries";
+import { countPendingAlerts } from "@/features/stock-alerts/repository";
 import { normalize } from "@/features/storefront/filters";
 import { cx } from "@/lib/cx";
 
@@ -17,7 +18,8 @@ export default async function StockPage({ searchParams }: Props) {
   const { q = "", filtro } = await searchParams;
   const onlyLow = filtro === "bajo";
   const needle = normalize(q.slice(0, 80).trim());
-  const rows = (await listStock()).filter(
+  const [stock, pendingAlerts] = await Promise.all([listStock(), countPendingAlerts()]);
+  const rows = stock.filter(
     (r) =>
       (!needle || normalize(r.name).includes(needle)) &&
       (!onlyLow || r.variants.some((v) => v.stock <= r.threshold)),
@@ -32,9 +34,14 @@ export default async function StockPage({ searchParams }: Props) {
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-admin-h1 font-bold">Stock</h1>
-        <Link href="/admin/stock/movimientos" className="font-semibold">
-          Historial de movimientos
-        </Link>
+        <div className="flex flex-wrap gap-x-5 gap-y-1">
+          <Link href="/admin/stock/avisos" className="font-semibold">
+            Avisos de reposición{pendingAlerts ? ` (${pendingAlerts})` : ""}
+          </Link>
+          <Link href="/admin/stock/movimientos" className="font-semibold">
+            Historial de movimientos
+          </Link>
+        </div>
       </div>
       <form role="search" className="mt-4 flex max-w-md gap-2">
         {onlyLow ? <input type="hidden" name="filtro" value="bajo" /> : null}

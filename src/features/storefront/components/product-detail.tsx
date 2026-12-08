@@ -4,6 +4,7 @@ import { Mark } from "@/components/ui/mark";
 import { Price } from "@/components/ui/price";
 import { Tag } from "@/components/ui/tag";
 import { KIT_LABELS } from "@/features/catalog/products/labels";
+import { getPublicEnv } from "@/lib/env/public";
 import { discountPercent } from "@/lib/format";
 
 import { decadeLabel } from "../format";
@@ -72,7 +73,12 @@ export function ProductDetail({
             </div>
             <div>
               <p className="mb-2 font-bold">Talle</p>
-              <AddToBag productId={product.id} price={product.price} sizes={product.sizes} />
+              <AddToBag
+                productId={product.id}
+                price={product.price}
+                sizes={product.sizes}
+                turnstileSiteKey={getPublicEnv().NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? null}
+              />
             </div>
           </Tag>
         </div>

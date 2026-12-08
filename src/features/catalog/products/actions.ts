@@ -2,10 +2,12 @@
 
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { z } from "zod";
 
 import { requireStaff } from "@/features/auth/staff";
 import { applyStockMovement } from "@/features/inventory/apply-stock-movement";
+import { notifyBackInStock } from "@/features/notifications/notify-back-in-stock";
 
 import { CATALOG_TAG } from "@/features/storefront/catalog-tag";
 
@@ -158,6 +160,10 @@ export async function adjustStock(
     createdBy: staff.userId,
   });
   if (!result.ok) return { error: result.message, done: false };
+  // Si el talle estaba agotado y volvió, avisa a quienes lo esperaban (después de responder).
+  if (quantity > 0 && result.stockAfter - quantity <= 0) {
+    after(() => notifyBackInStock(productId, variantId));
+  }
   revalidatePath(`/admin/productos/${productId}`);
   revalidatePath("/admin/stock");
   updateTag(CATALOG_TAG);

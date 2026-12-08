@@ -351,6 +351,8 @@ async function remove() {
     }
     const moves = await db.collection("inventoryMovements").where("productId", "==", item.id).get();
     await Promise.all(moves.docs.map((d) => d.ref.delete()));
+    const alerts = await db.collection("stockAlerts").where("productId", "==", item.id).get();
+    await Promise.all(alerts.docs.map((d) => d.ref.delete()));
     await ref.delete();
   }
   await Promise.all(

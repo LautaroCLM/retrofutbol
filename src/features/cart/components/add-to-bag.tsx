@@ -5,16 +5,22 @@ import { useEffect, useRef, useState } from "react";
 
 import { Button, buttonClasses } from "@/components/ui/button";
 import { SizeSelector } from "@/components/ui/size-selector";
+import { StockAlertForm } from "@/features/stock-alerts/components/stock-alert-form";
 import type { StoreSize } from "@/features/storefront/types";
 import { cx } from "@/lib/cx";
 import { formatPrice } from "@/lib/format";
 
 import { useCart } from "../cart-store";
 
-type Props = { productId: string; price: number; sizes: StoreSize[] };
+type Props = {
+  productId: string;
+  price: number;
+  sizes: StoreSize[];
+  turnstileSiteKey: string | null;
+};
 
 /** Elegir talle y sumar a la bolsa. Confirma en pantalla y avisa por lector de pantalla. */
-export function AddToBag({ productId, price, sizes }: Props) {
+export function AddToBag({ productId, price, sizes, turnstileSiteKey }: Props) {
   const cart = useCart();
   const [label, setLabel] = useState<string | null>(null);
   const [message, setMessage] = useState<string>("");
@@ -43,8 +49,25 @@ export function AddToBag({ productId, price, sizes }: Props) {
     };
   }, [offscreen]);
 
+  const soldOut = sizes
+    .filter((s) => s.stock <= 0)
+    .map((s) => ({ variantId: s.variantId, label: s.label }));
+  const alertForm = (
+    <StockAlertForm
+      productId={productId}
+      sizes={soldOut}
+      turnstileSiteKey={turnstileSiteKey}
+      defaultOpen={!available}
+    />
+  );
+
   if (!available) {
-    return <p className="font-semibold text-muted">Agotada por ahora.</p>;
+    return (
+      <div className="grid gap-3">
+        <p className="font-semibold text-muted">Agotada por ahora.</p>
+        {alertForm}
+      </div>
+    );
   }
 
   const selected = sizes.find((s) => s.label === label) ?? null;
@@ -97,6 +120,7 @@ export function AddToBag({ productId, price, sizes }: Props) {
             Ver la bolsa ({cart.count})
           </Link>
         ) : null}
+        {alertForm}
       </div>
 
       <div
