@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 const FACTS = [
-  { value: "Todo el país", label: "Envíos por Correo Argentino" },
+  { value: "Envíos a todo el país", label: "Gratis y en el día en CABA" },
   { value: "Retiro", label: "En persona, a coordinar" },
   { value: "Guía de talles", label: "Medidas de cada modelo" },
 ] as const;

@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 import { Plate } from "@/components/ui/plate";
-import { INSTAGRAM } from "@/lib/social";
+import { INSTAGRAM, WHATSAPP } from "@/lib/social";
 
-import { InstagramButton } from "./instagram-button";
+import { SocialButton } from "./social-button";
 import { FOOTER_GROUPS } from "./nav-links";
 
 /** Pie claro. El Botón de arrepentimiento es obligatorio (Res. SCI 424/2020). */
@@ -18,18 +18,33 @@ export function StoreFooter() {
               Camisetas retro de clubes y selecciones.
             </p>
             <div className="mt-5">
-              <h2 className="mb-2 text-sm font-bold">Seguinos</h2>
-              <div className="flex items-center gap-3">
-                <InstagramButton />
-                <a
-                  href={INSTAGRAM.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-semibold text-ink no-underline hover:underline"
-                >
-                  {INSTAGRAM.handle}
-                </a>
-              </div>
+              <h2 className="mb-2 text-sm font-bold">Seguinos y escribinos</h2>
+              <ul className="grid gap-2">
+                {[
+                  { red: "instagram" as const, href: INSTAGRAM.url, text: INSTAGRAM.handle },
+                  { red: "whatsapp" as const, href: WHATSAPP.url, text: WHATSAPP.display },
+                ].map((r) => (
+                  <li key={r.red} className="flex items-center gap-3">
+                    <SocialButton red={r.red} />
+                    <a
+                      href={r.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-semibold text-ink no-underline hover:underline"
+                    >
+                      {r.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={WHATSAPP.catalogUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-block text-sm text-muted underline hover:text-ink"
+              >
+                Ver el catálogo en WhatsApp
+              </a>
             </div>
           </div>
           {FOOTER_GROUPS.map((group) => (

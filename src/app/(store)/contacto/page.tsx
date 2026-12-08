@@ -1,9 +1,9 @@
 import { connection } from "next/server";
 import { Suspense } from "react";
 
-import { InstagramButton } from "@/components/store/instagram-button";
+import { SocialButton } from "@/components/store/social-button";
 import { getContactInfo } from "@/features/contact/queries";
-import { INSTAGRAM } from "@/lib/social";
+import { INSTAGRAM, WHATSAPP } from "@/lib/social";
 
 export const metadata = { title: "Contacto" };
 
@@ -26,27 +26,34 @@ async function Info() {
       <div>
         <dt className="font-bold">Instagram</dt>
         <dd className="mt-1 flex items-center gap-3">
-          <InstagramButton />
+          <SocialButton red="instagram" />
           <a href={INSTAGRAM.url} className="underline" target="_blank" rel="noopener noreferrer">
             {INSTAGRAM.handle}
           </a>
         </dd>
       </div>
-      {whatsapp ? (
-        <div>
-          <dt className="font-bold">WhatsApp</dt>
-          <dd>
-            <a
-              href={`https://wa.me/${whatsapp}`}
-              className="underline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Escribinos
-            </a>
-          </dd>
-        </div>
-      ) : null}
+      <div>
+        <dt className="font-bold">WhatsApp</dt>
+        <dd className="mt-1 flex flex-wrap items-center gap-3">
+          <SocialButton red="whatsapp" href={whatsapp ? `https://wa.me/${whatsapp}` : undefined} />
+          <a
+            href={whatsapp ? `https://wa.me/${whatsapp}` : WHATSAPP.url}
+            className="underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {WHATSAPP.display}
+          </a>
+          <a
+            href={WHATSAPP.catalogUrl}
+            className="underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver el catálogo
+          </a>
+        </dd>
+      </div>
       {email ? (
         <div>
           <dt className="font-bold">Email</dt>

@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useRef } from "react";
 
 import { IconButton } from "@/components/ui/icon-button";
-import { INSTAGRAM } from "@/lib/social";
+import { INSTAGRAM, WHATSAPP } from "@/lib/social";
 
-import { InstagramButton } from "./instagram-button";
+import { SocialButton } from "./social-button";
 import { STORE_NAV } from "./nav-links";
 
 export function MobileMenu() {
@@ -42,9 +42,15 @@ export function MobileMenu() {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-3 px-4 pb-6">
-          <InstagramButton />
-          <span className="text-sm font-semibold">Seguinos {INSTAGRAM.handle}</span>
+        <div className="grid gap-3 px-4 pb-6">
+          <div className="flex items-center gap-3">
+            <SocialButton red="instagram" />
+            <span className="text-sm font-semibold">Seguinos {INSTAGRAM.handle}</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <SocialButton red="whatsapp" />
+            <span className="text-sm font-semibold">Escribinos {WHATSAPP.display}</span>
+          </div>
         </div>
       </dialog>
     </>

@@ -1,7 +1,7 @@
-import { InstagramButton } from "@/components/store/instagram-button";
-import { INSTAGRAM } from "@/lib/social";
+import { SocialButton } from "@/components/store/social-button";
+import { INSTAGRAM, WHATSAPP } from "@/lib/social";
 
-/** Invitación a seguir la cuenta: novedades, ingresos y reposiciones se anuncian ahí. */
+/** Invitación a seguir la cuenta y a escribir: novedades en Instagram, consultas y catálogo en WhatsApp. */
 export function InstagramSection() {
   return (
     <section
@@ -12,13 +12,22 @@ export function InstagramSection() {
         <div className="grid gap-2">
           <p className="stencil text-[13px] text-signature">{INSTAGRAM.handle}</p>
           <h2 id="redes-t" className="display text-display-sm">
-            Seguinos en Instagram
+            Seguinos y escribinos
           </h2>
           <p className="max-w-md text-ink-200">
-            Ahí mostramos las camisetas que van llegando y respondemos tus consultas.
+            En Instagram mostramos las camisetas que van llegando. Por WhatsApp respondemos tus
+            consultas y podés ver nuestro catálogo.
           </p>
         </div>
-        <InstagramButton variant="etiqueta" label="Seguinos" className="shrink-0" />
+        <div className="flex shrink-0 flex-wrap gap-3">
+          <SocialButton red="instagram" variant="etiqueta" label="Seguinos" />
+          <SocialButton
+            red="whatsapp"
+            variant="etiqueta"
+            label="Ver el catálogo"
+            href={WHATSAPP.catalogUrl}
+          />
+        </div>
       </div>
     </section>
   );
