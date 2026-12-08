@@ -23,7 +23,13 @@ export const SETTINGS: Record<SettingsId, SettingsDef> = {
     schema: storeSettingsSchema,
     defaults: { reservationHours: "24", transferDiscountPercent: "0", lowStockThreshold: "2" },
     fields: [
-      { name: "contactEmail", label: "Email de contacto", type: "text", optional: true },
+      {
+        name: "contactEmail",
+        label: "Email de contacto",
+        type: "text",
+        optional: true,
+        hint: "Se muestra en Contacto y recibe el aviso de cada pedido nuevo.",
+      },
       {
         name: "whatsapp",
         label: "WhatsApp",

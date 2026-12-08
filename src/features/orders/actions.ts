@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 
 import { notifyOrderCreated } from "@/features/notifications/notify-order-created";
+import { notifyOwnerNewOrder } from "@/features/notifications/notify-owner-new-order";
 import { CATALOG_TAG } from "@/features/storefront/catalog-tag";
 import { verifyTurnstile } from "@/lib/turnstile";
 
@@ -98,6 +99,7 @@ export async function placeOrder(_prev: PlaceOrderState, form: FormData): Promis
   if (result.created && result.total !== null) {
     const { contact, paymentMethod } = parsed.data;
     // Después de responder: el email no demora ni puede romper la confirmación.
+    after(() => notifyOwnerNewOrder(result.orderId));
     after(() =>
       notifyOrderCreated({
         to: contact.email,

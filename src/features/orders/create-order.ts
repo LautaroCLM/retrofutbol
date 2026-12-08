@@ -15,6 +15,7 @@ export type CreateOrderResult =
       ok: true;
       token: string;
       number: string;
+      orderId: string;
       /** false si el envío ya estaba procesado (doble clic): no hay que avisar de nuevo. */
       created: boolean;
       total: number | null;
@@ -43,6 +44,7 @@ export async function createOrder(input: CheckoutInput): Promise<CreateOrderResu
         ok: true,
         token: String(requestSnap.get("token")),
         number: String(requestSnap.get("number")),
+        orderId: String(requestSnap.get("orderId")),
         created: false,
         total: null,
         expiresAtMs: null,
@@ -221,6 +223,7 @@ export async function createOrder(input: CheckoutInput): Promise<CreateOrderResu
       ok: true,
       token,
       number,
+      orderId: orderRef.id,
       created: true,
       total: priced.total,
       expiresAtMs: expiresAt.toMillis(),
