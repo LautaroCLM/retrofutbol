@@ -13,7 +13,7 @@ export function CraftSection() {
       aria-labelledby="detalles-t"
       className="mx-auto max-w-[var(--container-max)] px-3 pb-16 lg:px-8"
     >
-      <div className="grid overflow-hidden rounded-panel border border-border-subtle bg-tag lg:grid-cols-2">
+      <div className="aparecer grid overflow-hidden rounded-panel border border-border-subtle bg-tag lg:grid-cols-2">
         <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[26rem]">
           <Image
             src="/brand/cuello-detalle.webp"

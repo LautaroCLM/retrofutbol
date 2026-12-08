@@ -15,10 +15,10 @@ export function ProductCard({ product, priority }: { product: StoreProduct; prio
   const meta = [product.seasonLabel, product.teamName].filter(Boolean).join(" · ");
 
   return (
-    <li>
+    <li className="aparecer">
       <Link
         href={`/catalogo/${product.id}`}
-        className="group flex h-full flex-col gap-3 rounded-etiqueta border border-border-subtle bg-tag p-2.5 no-underline transition-transform duration-[var(--dur-fast)] ease-out hover:-translate-y-0.5 motion-reduce:transform-none sm:p-4"
+        className="group flex h-full flex-col gap-3 rounded-etiqueta border border-border-subtle bg-tag p-2.5 no-underline elevar sm:p-4"
       >
         <div className="relative aspect-[3/4] overflow-hidden rounded-chapa bg-cream-200">
           {cover ? (
@@ -30,7 +30,7 @@ export function ProductCard({ product, priority }: { product: StoreProduct; prio
               placeholder={cover.blurDataUrl ? "blur" : "empty"}
               blurDataURL={cover.blurDataUrl ?? undefined}
               priority={priority}
-              className="object-cover transition-transform duration-[var(--dur-base)] ease-out group-hover:scale-105 motion-reduce:transform-none"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transform-none"
             />
           ) : (
             <span className="grid h-full place-items-center p-3 text-center text-sm text-muted">

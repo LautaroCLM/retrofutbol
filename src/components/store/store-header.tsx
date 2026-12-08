@@ -13,7 +13,7 @@ const iconLink =
 /** Barra blanca fija: logo, navegación al centro y accesos. */
 export function StoreHeader() {
   return (
-    <header className="sticky top-0 z-[var(--z-sticky)] border-b border-border-subtle bg-tag/95 backdrop-blur-md">
+    <header className="cartel-scroll sticky top-0 z-[var(--z-sticky)] border-b border-border-subtle bg-tag/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[var(--container-max)] items-center gap-2 px-3 lg:gap-8 lg:px-8">
         <Plate />
         <nav aria-label="Principal" className="mx-auto hidden gap-8 lg:flex">
@@ -21,7 +21,7 @@ export function StoreHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="py-2 font-semibold text-ink-700 no-underline hover:text-ink"
+              className="relative py-2 font-semibold text-ink-700 no-underline transition-colors duration-[var(--dur-fast)] after:absolute after:inset-x-0 after:bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-signature after:transition-transform after:duration-[var(--dur-base)] after:ease-out hover:text-ink hover:after:scale-x-100"
             >
               {item.label}
             </Link>

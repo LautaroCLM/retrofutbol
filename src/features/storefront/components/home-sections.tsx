@@ -36,18 +36,19 @@ export async function HomeSections() {
           aria-labelledby="epocas-t"
           className="mx-auto max-w-[var(--container-max)] scroll-mt-16 px-3 py-12 lg:px-8 lg:py-16"
         >
-          <h2 id="epocas-t" className="display text-display-sm">
+          <h2 id="epocas-t" className="aparecer display text-display-sm">
             Elegí tu época
           </h2>
           <p className="mt-1 text-muted">Buscá tu camiseta por la década que más te marcó.</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-3 lg:gap-6">
             {decades.map((d) => (
-              <EraCard
-                key={d.value}
-                decade={d.value}
-                count={d.count}
-                cover={all.find((p) => p.decade === d.value && p.images.length > 0)?.images[0]}
-              />
+              <div key={d.value} className="aparecer">
+                <EraCard
+                  decade={d.value}
+                  count={d.count}
+                  cover={all.find((p) => p.decade === d.value && p.images.length > 0)?.images[0]}
+                />
+              </div>
             ))}
           </div>
         </section>
@@ -56,7 +57,7 @@ export async function HomeSections() {
         aria-labelledby="nuevas-t"
         className="mx-auto max-w-[var(--container-max)] px-3 py-8 pb-16 lg:px-8"
       >
-        <div className="flex items-baseline justify-between gap-4">
+        <div className="aparecer flex items-baseline justify-between gap-4">
           <h2 id="nuevas-t" className="display text-display-sm">
             Recién llegadas
           </h2>

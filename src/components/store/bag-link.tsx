@@ -20,8 +20,9 @@ export function BagLink() {
       <Icon name="bolsa" />
       {count > 0 ? (
         <span
+          key={count}
           aria-hidden="true"
-          className="num-tab absolute top-1 right-0.5 grid min-w-5 place-items-center rounded-full bg-signature px-1 text-[12px] leading-5 font-bold text-ink"
+          className="pop num-tab absolute top-1 right-0.5 grid min-w-5 place-items-center rounded-full bg-signature px-1 text-[12px] leading-5 font-bold text-ink"
         >
           {count}
         </span>

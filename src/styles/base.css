@@ -2,6 +2,7 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
     scrollbar-color: var(--ink-500) var(--cream-100);
   }
 
@@ -105,6 +106,103 @@
     }
     dialog.lateral[open]::backdrop {
       background: rgb(15 15 15 / 0);
+    }
+  }
+}
+
+/* ---------- Movimiento ----------
+   Solo transform y opacidad (no recalculan el diseño), curvas de salida y una sola vez.
+   Con «reducir movimiento» no hay entradas ni apariciones: el contenido está quieto desde el inicio. */
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(var(--subir-desde, 16px));
+  }
+}
+
+@keyframes asentar {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes cartel-sombra {
+  to {
+    box-shadow: 0 8px 24px -16px rgb(0 0 0 / 0.25);
+    border-color: transparent;
+  }
+}
+
+@layer components {
+  /* Entrada al cargar: en cascada con --orden (0, 1, 2…). */
+  .entrada {
+    animation: subir 700ms var(--ease-out) both;
+    animation-delay: calc(var(--orden, 0) * 90ms + 80ms);
+  }
+
+  .entrada-foto {
+    animation: asentar 1100ms var(--ease-out) both;
+  }
+
+  .pop {
+    animation: pop 320ms var(--ease-out);
+  }
+
+  /* Aparición al hacer scroll, atada a la posición del elemento. Sin soporte, se ve directo. */
+  @supports (animation-timeline: view()) {
+    .aparecer {
+      --subir-desde: 28px;
+      animation: subir linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 55%;
+    }
+
+    /* El encabezado gana sombra apenas empieza el scroll. */
+    .cartel-scroll {
+      animation: cartel-sombra linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 64px;
+    }
+  }
+
+  /* Elevación de tarjetas: sube y proyecta una sombra suave. */
+  .elevar {
+    transition:
+      translate var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .elevar:hover {
+      translate: 0 -4px;
+      box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.28);
+      border-color: transparent;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .entrada,
+    .entrada-foto,
+    .aparecer,
+    .pop {
+      animation: none;
+    }
+    .elevar:hover {
+      translate: none;
     }
   }
 }
