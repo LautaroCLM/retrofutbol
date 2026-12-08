@@ -1,21 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { cx } from "@/lib/cx";
-
-import type { StoreProduct } from "../types";
-
-/** Portada: mensaje a la izquierda y la camiseta destacada del catálogo a la derecha. */
-export function HomeHero({ product }: { product: StoreProduct | undefined }) {
-  const cover = product?.images[0];
+/** Portada: mensaje a la izquierda y la foto de campaña a la derecha, sobre el mismo negro. */
+export function HomeHero() {
   return (
     <section className="mx-auto max-w-[var(--container-max)] px-3 pt-3 lg:px-8 lg:pt-6">
-      <div
-        className={cx(
-          "sobre-tinta grid overflow-hidden rounded-panel bg-band text-on-band",
-          cover && "lg:grid-cols-[5fr_7fr]",
-        )}
-      >
+      <div className="sobre-tinta grid overflow-hidden rounded-panel bg-band text-on-band lg:grid-cols-[5fr_7fr]">
         <div className="flex flex-col items-start justify-center gap-5 p-6 py-10 sm:p-10 lg:p-12">
           <h1 className="display text-display-lg">La historia no pasa de moda.</h1>
           <p className="max-w-md text-lg text-ink-200">
@@ -33,22 +23,16 @@ export function HomeHero({ product }: { product: StoreProduct | undefined }) {
             </Link>
           </div>
         </div>
-        {product && cover ? (
-          <Link
-            href={`/catalogo/${product.id}`}
-            aria-label={`Ver ${product.name}`}
-            className="relative mx-auto mb-8 block aspect-[4/5] w-3/4 max-w-xs self-center overflow-hidden rounded-etiqueta lg:my-8 lg:w-full lg:max-w-sm"
-          >
-            <Image
-              src={cover.url}
-              alt={cover.alt}
-              fill
-              priority
-              sizes="(min-width: 1024px) 384px, 75vw"
-              className="object-cover"
-            />
-          </Link>
-        ) : null}
+        <div className="relative aspect-[16/9] lg:aspect-auto lg:min-h-[26rem]">
+          <Image
+            src="/brand/portada.webp"
+            alt="Camiseta retro a bastones celestes y blancos sobre fondo oscuro"
+            fill
+            priority
+            sizes="(min-width: 1280px) 750px, (min-width: 1024px) 58vw, 100vw"
+            className="object-cover"
+          />
+        </div>
       </div>
     </section>
   );

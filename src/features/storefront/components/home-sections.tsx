@@ -16,14 +16,11 @@ export async function HomeSections() {
   const all = await getPublishedProducts();
   const decades = buildFacets(all).decades;
   const latest = all.slice(0, 8);
-  const featured =
-    all.find((p) => p.isFeatured && p.totalStock > 0 && p.images.length > 0) ??
-    all.find((p) => p.totalStock > 0 && p.images.length > 0);
 
   if (all.length === 0) {
     return (
       <>
-        <HomeHero product={undefined} />
+        <HomeHero />
         <p className="py-16 text-center text-muted">
           Estamos cargando el catálogo. Volvé en unos días.
         </p>
@@ -32,7 +29,7 @@ export async function HomeSections() {
   }
   return (
     <>
-      <HomeHero product={featured} />
+      <HomeHero />
       {decades.length > 0 ? (
         <section
           id="epocas"
