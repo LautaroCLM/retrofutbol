@@ -4,6 +4,7 @@ import { Icon } from "@/components/ui/icon";
 import { Plate } from "@/components/ui/plate";
 
 import { BagLink } from "./bag-link";
+import { FavoritesLink } from "./favorites-link";
 import { MobileMenu } from "./mobile-menu";
 import { STORE_NAV } from "./nav-links";
 
@@ -36,6 +37,7 @@ export function StoreHeader() {
           >
             <Icon name="buscar" />
           </Link>
+          <FavoritesLink />
           <span className="contents max-lg:hidden">
             <BagLink />
           </span>

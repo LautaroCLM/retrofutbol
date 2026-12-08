@@ -4,6 +4,7 @@ import { Mark } from "@/components/ui/mark";
 import { Price } from "@/components/ui/price";
 import { Tag } from "@/components/ui/tag";
 import { KIT_LABELS } from "@/features/catalog/products/labels";
+import { FavoriteButton } from "@/features/favorites/components/favorite-button";
 import { getPublicEnv } from "@/lib/env/public";
 import { discountPercent } from "@/lib/format";
 
@@ -45,7 +46,14 @@ export function ProductDetail({
       </ol>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start">
-        <Gallery images={product.images} name={product.name} />
+        <div className="relative">
+          <Gallery images={product.images} name={product.name} />
+          <FavoriteButton
+            productId={product.id}
+            productName={product.name}
+            className="absolute top-3 right-3 z-[1] size-11"
+          />
+        </div>
 
         <div className="lg:sticky lg:top-20">
           {/* En el celular la ficha va sin recuadro, pegada a la galería. */}

@@ -34,7 +34,8 @@ export type IconName =
   | "reloj"
   | "ojo"
   | "duplicar"
-  | "salir";
+  | "salir"
+  | "corazon";
 
 type IconProps = {
   name: IconName;

@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { Mark } from "@/components/ui/mark";
 import { Price } from "@/components/ui/price";
+import { FavoriteButton } from "@/features/favorites/components/favorite-button";
 import { discountPercent } from "@/lib/format";
 
 import type { StoreProduct } from "../types";
@@ -15,7 +16,13 @@ export function ProductCard({ product, priority }: { product: StoreProduct; prio
   const meta = [product.seasonLabel, product.teamName].filter(Boolean).join(" · ");
 
   return (
-    <li className="aparecer">
+    <li className="aparecer relative">
+      {/* Fuera del enlace: un botón no puede ir dentro de otro elemento interactivo. */}
+      <FavoriteButton
+        productId={product.id}
+        productName={product.name}
+        className="absolute top-4 right-4 z-[1] sm:top-6 sm:right-6"
+      />
       <Link
         href={`/catalogo/${product.id}`}
         className="group flex h-full flex-col gap-3 rounded-etiqueta border border-border-subtle bg-tag p-2.5 no-underline elevar sm:p-4"
