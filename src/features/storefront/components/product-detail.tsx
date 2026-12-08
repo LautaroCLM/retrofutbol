@@ -72,7 +72,7 @@ export function ProductDetail({
             </div>
             <div>
               <p className="mb-2 font-bold">Talle</p>
-              <AddToBag productId={product.id} sizes={product.sizes} />
+              <AddToBag productId={product.id} price={product.price} sizes={product.sizes} />
             </div>
           </Tag>
         </div>

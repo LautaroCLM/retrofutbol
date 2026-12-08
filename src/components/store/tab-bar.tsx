@@ -32,7 +32,12 @@ export function TabBar() {
   return (
     <nav
       aria-label="Accesos rápidos"
-      className="entrada fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[var(--z-overlay)] mx-auto max-w-md lg:hidden"
+      className={cx(
+        "entrada fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[var(--z-overlay)] mx-auto max-w-md lg:hidden",
+        // En la ficha, mientras se ve la barra de compra, esta se esconde hacia abajo.
+        "transition-[translate,opacity] duration-[var(--dur-base)] ease-out",
+        "[html[data-compra]_&]:pointer-events-none [html[data-compra]_&]:translate-y-[150%] [html[data-compra]_&]:opacity-0",
+      )}
       style={{ "--subir-desde": "24px", "--orden": 3 } as React.CSSProperties}
     >
       <ul className="flex items-center justify-between rounded-pill border border-border-subtle bg-tag/90 p-1.5 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.3)] backdrop-blur-xl">
