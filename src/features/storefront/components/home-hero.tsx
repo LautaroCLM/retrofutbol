@@ -32,6 +32,11 @@ export function HomeHero() {
             sizes="(min-width: 1280px) 750px, (min-width: 1024px) 58vw, 100vw"
             className="object-cover"
           />
+          {/* Funde el fondo gris oscuro de la foto con el negro del panel. */}
+          <span
+            aria-hidden="true"
+            className="absolute inset-y-0 left-0 hidden w-1/3 bg-gradient-to-r from-black to-transparent lg:block"
+          />
         </div>
       </div>
     </section>
