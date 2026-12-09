@@ -41,7 +41,7 @@ export function AdminBottomNav() {
   return (
     <nav
       aria-label="Panel"
-      className="sobre-tinta sticky bottom-0 z-[var(--z-sticky)] grid grid-cols-5 bg-band text-on-band lg:hidden"
+      className="sobre-tinta sticky bottom-0 z-[var(--z-sticky)] grid grid-cols-5 bg-band text-on-band lg:hidden print:hidden"
     >
       {[...items, { href: "/admin/configuracion", label: "Más", icon: "menu" as const }].map(
         (item) => {

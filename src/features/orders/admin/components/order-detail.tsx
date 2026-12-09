@@ -16,9 +16,12 @@ const card = "grid gap-3 border-t border-border pt-5";
 export function OrderDetailView({
   order,
   staffNames,
+  locations = {},
 }: {
   order: OrderDetail;
   staffNames: Record<string, string>;
+  /** Dónde está guardada cada camiseta en el depósito, por producto. */
+  locations?: Record<string, string>;
 }) {
   const next = allowedTransitions(order.status, {
     paymentMethod: order.paymentMethod,
@@ -59,6 +62,11 @@ export function OrderDetailView({
               <span>
                 {i.quantity} × {i.productName}
                 {i.variantLabel ? ` (${i.variantLabel})` : ""}
+                {locations[i.productId] ? (
+                  <span className="block text-admin-small text-muted">
+                    Ubicación: {locations[i.productId]}
+                  </span>
+                ) : null}
               </span>
               <span className="num-tab shrink-0">{formatPrice(i.lineTotal)}</span>
             </li>

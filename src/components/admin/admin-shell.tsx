@@ -12,8 +12,8 @@ import { AdminBottomNav, AdminSidebarNav } from "./admin-nav";
 /** Estructura del panel: barra lateral de tinta en escritorio, barra superior e inferior en celular. */
 export function AdminShell({ staff, children }: { staff: StaffMember; children: ReactNode }) {
   return (
-    <div className="grid min-h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr_auto] bg-admin-bg text-admin-body lg:grid-cols-[232px_minmax(0,1fr)] lg:grid-rows-1">
-      <aside className="sobre-tinta sticky top-0 hidden h-dvh flex-col bg-band px-3 py-4 text-on-band lg:flex">
+    <div className="grid min-h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr_auto] bg-admin-bg text-admin-body lg:grid-cols-[232px_minmax(0,1fr)] lg:grid-rows-1 print:block print:bg-white">
+      <aside className="sobre-tinta sticky top-0 hidden h-dvh print:hidden flex-col bg-band px-3 py-4 text-on-band lg:flex">
         <Plate href="/admin" label="Panel TRF" className="mb-6 self-start" />
         <AdminSidebarNav />
         <div className="mt-auto grid gap-0.5 border-t border-ink-700 pt-4">
@@ -36,7 +36,7 @@ export function AdminShell({ staff, children }: { staff: StaffMember; children: 
           <p className="truncate px-3 pt-2 text-admin-small text-ink-200">{staff.displayName}</p>
         </div>
       </aside>
-      <header className="sobre-tinta sticky top-0 z-[var(--z-sticky)] flex h-14 items-center gap-3 bg-band px-3 text-on-band lg:hidden">
+      <header className="sobre-tinta sticky top-0 z-[var(--z-sticky)] flex h-14 print:hidden items-center gap-3 bg-band px-3 text-on-band lg:hidden">
         <Monogram className="size-8" />
         <span className="display text-lg">Panel TRF</span>
         <form action={signOut} className="ml-auto">

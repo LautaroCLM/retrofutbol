@@ -3,7 +3,7 @@ import Link from "next/link";
 import { StockForm } from "@/features/catalog/products/components/stock-form";
 import { cx } from "@/lib/cx";
 
-import type { StockRow } from "../queries";
+import type { StockRow } from "../organize";
 
 /** Un producto por fila con el stock de cada talle a la vista; el ajuste se abre en la misma fila. */
 export function StockList({ rows }: { rows: StockRow[] }) {

@@ -5,26 +5,41 @@ import { Timestamp, type Query } from "firebase-admin/firestore";
 import { adminDb } from "@/lib/firebase/admin";
 
 import type { MovementKind } from "./movements";
+import type { StockRow } from "./organize";
 
-export type StockRow = {
-  productId: string;
-  name: string;
-  status: string;
-  threshold: number;
-  variants: { id: string; label: string; stock: number }[];
-};
+export type { StockRow } from "./organize";
 
 const DEFAULT_LOW_STOCK = 2;
 
-/** Stock por producto y talle activo (sin archivados), ordenado por nombre. */
+/** Stock por producto y talle activo (sin archivados), con lo necesario para ordenar el depósito. */
 export async function listStock(): Promise<StockRow[]> {
   const db = adminDb();
-  const [products, sizes, settings] = await Promise.all([
-    db.collection("products").select("name", "status", "variants", "lowStockThreshold").get(),
-    db.collection("sizes").select("label").get(),
+  const [products, sizes, categories, settings] = await Promise.all([
+    db
+      .collection("products")
+      .select(
+        "name",
+        "status",
+        "variants",
+        "lowStockThreshold",
+        "teamName",
+        "seasonLabel",
+        "decade",
+        "categoryId",
+        "stockLocation",
+      )
+      .get(),
+    db.collection("sizes").select("label", "sortOrder").get(),
+    db.collection("categories").select("name").get(),
     db.doc("settings/store").get(),
   ]);
-  const labels = new Map(sizes.docs.map((s) => [s.id, String(s.get("label") ?? s.id)]));
+  const sizeInfo = new Map(
+    sizes.docs.map((s) => [
+      s.id,
+      { label: String(s.get("label") ?? s.id), order: Number(s.get("sortOrder") ?? 999) },
+    ]),
+  );
+  const categoryNames = new Map(categories.docs.map((c) => [c.id, String(c.get("name"))]));
   const global = Number(settings.get("lowStockThreshold") ?? DEFAULT_LOW_STOCK);
   type V = {
     id: string;
@@ -40,15 +55,40 @@ export async function listStock(): Promise<StockRow[]> {
       name: String(d.get("name")),
       status: String(d.get("status")),
       threshold: (d.get("lowStockThreshold") as number | null) ?? global,
+      teamName: (d.get("teamName") as string | null) ?? null,
+      seasonLabel: (d.get("seasonLabel") as string | null) ?? null,
+      decade: (d.get("decade") as number | null) ?? null,
+      categoryName: categoryNames.get(String(d.get("categoryId"))) ?? null,
+      location: (d.get("stockLocation") as string | null) ?? null,
       variants: ((d.get("variants") ?? []) as V[])
         .filter((v) => v.isActive)
-        .map((v) => ({
-          id: v.id,
-          label: [labels.get(v.sizeId) ?? v.sizeId, v.optionLabel].filter(Boolean).join(" · "),
-          stock: v.stock,
-        })),
+        .map((v) => {
+          const size = sizeInfo.get(v.sizeId);
+          return {
+            id: v.id,
+            label: [size?.label ?? v.sizeId, v.optionLabel].filter(Boolean).join(" · "),
+            sizeOrder: size?.order ?? 999,
+            stock: v.stock,
+          };
+        }),
     }))
     .sort((a, b) => a.name.localeCompare(b.name, "es"));
+}
+
+/** Ubicación en el depósito de cada producto pedido, para preparar el pedido sin buscar. */
+export async function getStockLocations(productIds: string[]): Promise<Record<string, string>> {
+  const ids = [...new Set(productIds)];
+  if (ids.length === 0) return {};
+  const db = adminDb();
+  const snaps = await db.getAll(...ids.map((id) => db.collection("products").doc(id)), {
+    fieldMask: ["stockLocation"],
+  });
+  return Object.fromEntries(
+    snaps.flatMap((s) => {
+      const location = s.get("stockLocation") as string | null | undefined;
+      return location ? [[s.id, location]] : [];
+    }),
+  );
 }
 
 export type MovementRow = {
