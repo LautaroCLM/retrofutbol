@@ -1,7 +1,13 @@
 import Image from "next/image";
 
 import { IntroControl } from "./intro-control";
-import { INTRO_KEY, INTRO_START } from "./intro-keys";
+import {
+  INTRO_KEY,
+  INTRO_PAUSE_CSS,
+  INTRO_PAUSE_ID,
+  INTRO_PAUSE_MAX_MS,
+  INTRO_START,
+} from "./intro-keys";
 import "./intro-screen.css";
 
 /**
@@ -9,9 +15,10 @@ import "./intro-screen.css";
  * fina marca la carga. Solo en la primera visita de la sesión; navegar o recargar no la repite.
  *
  * Viene en el HTML del servidor para tapar la tienda desde el primer instante. El script de
- * abajo la oculta antes de dibujarse si ya se vio (con una regla en <head>: no toca nada que
- * maneje React), e `IntroControl` la retira cuando la página
- * terminó de cargar. Si el JavaScript no llega, el CSS la retira solo a los ~3 s.
+ * abajo corre antes de dibujar y solo agrega reglas en <head> (no toca nada que maneje React):
+ * si ya se vio, la oculta; si se va a mostrar, anota la hora y pausa las animaciones de entrada
+ * de la página. `IntroControl` la retira cuando la página terminó de cargar y suelta esas
+ * animaciones en ese momento. Si el JavaScript no llega, el CSS la retira solo a los ~3 s.
  */
 export function IntroScreen() {
   return (
@@ -19,7 +26,7 @@ export function IntroScreen() {
       <script
         // Corre antes de dibujar: evita que la pantalla parpadee en las visitas siguientes.
         dangerouslySetInnerHTML={{
-          __html: `try{if(sessionStorage.getItem("${INTRO_KEY}")){var s=document.createElement("style");s.textContent=".intro{display:none}";document.head.appendChild(s)}else window.${INTRO_START}=performance.now()}catch(e){window.${INTRO_START}=performance.now()}`,
+          __html: `(function(){var d=document,h=d.head;function css(t,id){var s=d.createElement("style");if(id)s.id=id;s.textContent=t;h.appendChild(s)}function mostrar(){window.${INTRO_START}=performance.now();css("${INTRO_PAUSE_CSS}","${INTRO_PAUSE_ID}");setTimeout(function(){var p=d.getElementById("${INTRO_PAUSE_ID}");p&&p.remove()},${INTRO_PAUSE_MAX_MS})}try{sessionStorage.getItem("${INTRO_KEY}")?css(".intro{display:none}"):mostrar()}catch(e){mostrar()}})()`,
         }}
       />
       <div className="intro" aria-hidden="true" data-intro-screen="">

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-import { INTRO_KEY, INTRO_START } from "./intro-keys";
+import { INTRO_KEY, INTRO_PAUSE_ID, INTRO_START } from "./intro-keys";
 
 /** Desde que aparece: mínimo para que la animación se lea, máximo para no hacer esperar. */
 const MIN_MS = 1200;
@@ -38,6 +38,8 @@ export function IntroControl() {
     const close = () => {
       if (cancelled || html.dataset.intro) return;
       html.dataset.intro = "saliendo";
+      // Mientras la pantalla se desvanece, arrancan las animaciones de entrada de la página.
+      document.getElementById(INTRO_PAUSE_ID)?.remove();
       window.removeEventListener("pointerdown", close);
       window.removeEventListener("keydown", close);
       exitTimer = window.setTimeout(() => (html.dataset.intro = "visto"), EXIT_MS);
