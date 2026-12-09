@@ -2,10 +2,13 @@ import "server-only";
 
 import { Timestamp, type Query } from "firebase-admin/firestore";
 
+import { SALE_STATUSES } from "@/features/orders/types";
 import { adminDb } from "@/lib/firebase/admin";
 
+import { getAllCosts } from "./costs";
 import type { MovementKind } from "./movements";
 import type { StockRow } from "./organize";
+import { SALES_WINDOW_DAYS, type RestockVariant } from "./restock";
 
 export type { StockRow } from "./organize";
 
@@ -129,4 +132,87 @@ export async function listMovements(f: Filter): Promise<MovementRow[]> {
     note: (d.get("note") as string | null) ?? null,
     atMs: d.get("createdAt")?.toMillis?.() ?? null,
   }));
+}
+
+/**
+ * Datos para la reposición y el valor del stock: cada talle activo (sin archivados) con su precio,
+ * costo, ventas recientes y gente esperando aviso.
+ */
+export async function listRestockData(): Promise<RestockVariant[]> {
+  const db = adminDb();
+  const since = Date.now() - SALES_WINDOW_DAYS * 24 * 60 * 60 * 1000;
+  const [products, sizes, settings, orders, alerts, costs] = await Promise.all([
+    db
+      .collection("products")
+      .select("name", "status", "price", "variants", "lowStockThreshold")
+      .get(),
+    db.collection("sizes").select("label", "sortOrder").get(),
+    db.doc("settings/store").get(),
+    // Mismo criterio que «más vendidas» de la tienda: pedidos pagados o posteriores.
+    db.collection("orders").where("status", "in", SALE_STATUSES).select("items", "createdAt").get(),
+    db
+      .collection("stockAlerts")
+      .where("status", "==", "pending")
+      .select("productId", "variantId")
+      .get(),
+    getAllCosts(),
+  ]);
+  const sizeInfo = new Map(
+    sizes.docs.map((s) => [
+      s.id,
+      { label: String(s.get("label") ?? s.id), order: Number(s.get("sortOrder") ?? 999) },
+    ]),
+  );
+  const global = Number(settings.get("lowStockThreshold") ?? DEFAULT_LOW_STOCK);
+  const sold = new Map<string, number>();
+  for (const o of orders.docs) {
+    if ((o.get("createdAt")?.toMillis?.() ?? 0) < since) continue;
+    for (const i of (o.get("items") ?? []) as {
+      productId: string;
+      variantId: string;
+      quantity: number;
+    }[]) {
+      const k = `${i.productId}|${i.variantId}`;
+      sold.set(k, (sold.get(k) ?? 0) + i.quantity);
+    }
+  }
+  const waiting = new Map<string, number>();
+  for (const a of alerts.docs) {
+    const k = `${a.get("productId")}|${a.get("variantId")}`;
+    waiting.set(k, (waiting.get(k) ?? 0) + 1);
+  }
+  type V = {
+    id: string;
+    sizeId: string;
+    optionLabel: string | null;
+    isActive: boolean;
+    stock: number;
+    priceOverride: number | null;
+  };
+  return products.docs
+    .filter((d) => d.get("status") !== "archived")
+    .flatMap((d) => {
+      const price = Number(d.get("price") ?? 0);
+      const threshold = (d.get("lowStockThreshold") as number | null) ?? global;
+      return ((d.get("variants") ?? []) as V[])
+        .filter((v) => v.isActive)
+        .map((v) => {
+          const size = sizeInfo.get(v.sizeId);
+          const k = `${d.id}|${v.id}`;
+          return {
+            productId: d.id,
+            productName: String(d.get("name")),
+            published: d.get("status") === "published",
+            variantId: v.id,
+            label: [size?.label ?? v.sizeId, v.optionLabel].filter(Boolean).join(" · "),
+            sizeOrder: size?.order ?? 999,
+            stock: v.stock,
+            threshold,
+            price: v.priceOverride ?? price,
+            cost: costs.get(d.id) ?? null,
+            sold: sold.get(k) ?? 0,
+            waiting: waiting.get(k) ?? 0,
+          };
+        });
+    });
 }

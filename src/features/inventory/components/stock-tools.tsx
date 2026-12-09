@@ -1,14 +1,14 @@
 "use client";
 
 /** Imprimir la grilla (el panel esconde su menú en papel) y bajarla como planilla para Excel. */
-export function StockTools({ csv }: { csv: string }) {
+export function StockTools({ csv, filename = "stock" }: { csv: string; filename?: string }) {
   const download = () => {
     // El BOM le avisa a Excel que el archivo es UTF-8, así lee bien las tildes y la ñ.
     const blob = new Blob(["﻿", csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `stock-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `${filename}-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };

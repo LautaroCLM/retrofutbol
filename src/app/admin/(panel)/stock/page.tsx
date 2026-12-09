@@ -69,6 +69,9 @@ export default async function StockPage({ searchParams }: Props) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-admin-h1 font-bold">Stock</h1>
         <div className="flex flex-wrap gap-x-5 gap-y-1 print:hidden">
+          <Link href="/admin/stock/reposicion" className="font-semibold">
+            Reposición y valor
+          </Link>
           <Link href="/admin/stock/conteo" className="font-semibold">
             Hacer un conteo
           </Link>

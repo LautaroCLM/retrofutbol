@@ -1,9 +1,11 @@
 "use server";
 
-import { after } from "next/server";
+import { FieldValue } from "firebase-admin/firestore";
 import { revalidatePath, updateTag } from "next/cache";
+import { after } from "next/server";
 
 import { requireStaff } from "@/features/auth/staff";
+import { parseMoney } from "@/features/catalog/products/money";
 import { notifyBackInStock } from "@/features/notifications/notify-back-in-stock";
 import { CATALOG_TAG } from "@/features/storefront/catalog-tag";
 import { adminDb } from "@/lib/firebase/admin";
@@ -86,4 +88,29 @@ export async function applyCount(
     updateTag(CATALOG_TAG);
   }
   return { done: true, error: null, applied, skipped };
+}
+
+export type CostFormState = { error: string | null; saved: boolean };
+
+/** Guarda el costo de compra (por unidad). Vacío lo borra. Es privado: no toca la tienda. */
+export async function saveProductCost(
+  productId: string,
+  _prev: CostFormState,
+  formData: FormData,
+): Promise<CostFormState> {
+  const staff = await requireStaff();
+  if (!/^[a-z0-9-]{1,130}$/.test(productId)) return { error: "Producto inválido.", saved: false };
+  const text = String(formData.get("cost") ?? "").trim();
+  const cost = text ? parseMoney(text) : null;
+  if (text && (cost === null || cost <= 0 || cost > 100_000_000))
+    return { error: "Escribí un importe válido, por ejemplo 15.000.", saved: false };
+  const db = adminDb();
+  const product = await db.collection("products").doc(productId).get();
+  if (!product.exists) return { error: "El producto ya no existe.", saved: false };
+  const ref = db.collection("productCosts").doc(productId);
+  if (cost === null) await ref.delete();
+  else await ref.set({ cost, updatedBy: staff.userId, updatedAt: FieldValue.serverTimestamp() });
+  revalidatePath(`/admin/productos/${productId}`);
+  revalidatePath("/admin/stock/reposicion");
+  return { error: null, saved: true };
 }
