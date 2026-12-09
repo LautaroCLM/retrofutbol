@@ -6,4 +6,5 @@ export const MOVEMENT_LABELS: Record<MovementKind, string> = {
   reservation_release: "Devuelto por cancelación",
   adjustment: "Ajuste",
   return: "Devolución",
+  count: "Conteo físico",
 };

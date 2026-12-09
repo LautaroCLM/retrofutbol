@@ -14,6 +14,11 @@ type Input = {
   note?: string | null;
   orderId?: string | null;
   createdBy: string;
+  /**
+   * Stock que el usuario vio al decidir el movimiento. Si ya no es ese (una venta en el medio),
+   * no se aplica: un conteo físico no debe pisar lo que pasó mientras se contaba.
+   */
+  expectedStock?: number;
 };
 
 export type StockResult = { ok: true; stockAfter: number } | { ok: false; message: string };
@@ -37,6 +42,12 @@ export async function applyStockMovement(input: Input): Promise<StockResult> {
     const index = variants.findIndex((v) => v.id === input.variantId);
     const variant = variants[index];
     if (!variant) return { ok: false, message: "Ese talle ya no existe." };
+    if (input.expectedStock !== undefined && variant.stock !== input.expectedStock) {
+      return {
+        ok: false,
+        message: `Cambió mientras contabas: el sistema tenía ${input.expectedStock} y ahora tiene ${variant.stock}.`,
+      };
+    }
 
     const check = checkMovement(input.kind, input.quantity, variant.stock, input.note ?? null);
     if (!check.ok) return check;

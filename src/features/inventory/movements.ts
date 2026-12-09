@@ -6,6 +6,7 @@ export const MOVEMENT_KINDS = [
   "reservation_release",
   "adjustment",
   "return",
+  "count",
 ] as const;
 
 export type MovementKind = (typeof MOVEMENT_KINDS)[number];
