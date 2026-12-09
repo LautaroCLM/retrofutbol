@@ -5,7 +5,7 @@ export const metadata = { title: "Botón de arrepentimiento" };
 
 export default function ArrepentimientoPage() {
   return (
-    <section className="mx-auto grid max-w-xl gap-6 px-3 pt-8 pb-16">
+    <section className="cascada mx-auto grid max-w-xl gap-6 px-3 pt-8 pb-16">
       <header className="grid gap-2">
         <h1 className="display text-display-lg">Botón de arrepentimiento</h1>
         <p>

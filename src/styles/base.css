@@ -183,6 +183,34 @@
     animation: asentar 1100ms var(--ease-out) both;
   }
 
+  /* Cascada de página: los hijos directos entran uno tras otro (del octavo en adelante, juntos).
+     --desde corre el comienzo, para que la cascada siga a un título que ya entra con .entrada. */
+  .cascada > * {
+    animation: subir 700ms var(--ease-out) both;
+    animation-delay: calc((var(--paso, 7) + var(--desde, 0)) * 90ms + 80ms);
+  }
+  .cascada > :nth-child(1) {
+    --paso: 0;
+  }
+  .cascada > :nth-child(2) {
+    --paso: 1;
+  }
+  .cascada > :nth-child(3) {
+    --paso: 2;
+  }
+  .cascada > :nth-child(4) {
+    --paso: 3;
+  }
+  .cascada > :nth-child(5) {
+    --paso: 4;
+  }
+  .cascada > :nth-child(6) {
+    --paso: 5;
+  }
+  .cascada > :nth-child(7) {
+    --paso: 6;
+  }
+
   /* Tarjetas de la primera pantalla (catálogo, colección, favoritos): suben en cascada al llegar
      o al cambiar un filtro. Las de más abajo usan .aparecer, atada al scroll. */
   .entrada-tarjeta {
@@ -248,6 +276,7 @@
     .entrada,
     .entrada-foto,
     .entrada-tarjeta,
+    .cascada > *,
     .aparecer,
     .pop,
     .flotar,

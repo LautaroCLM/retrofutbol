@@ -29,7 +29,7 @@ export function OrderConfirmation({ order, bank, whatsapp, pickupNote }: Props) 
     : null;
 
   return (
-    <div className="mx-auto grid max-w-2xl gap-8 px-3 pt-6 pb-16">
+    <div className="cascada mx-auto grid max-w-2xl gap-8 px-3 pt-6 pb-16">
       <ClearBag />
       <header className="grid gap-3">
         <p className="text-sm font-semibold text-muted">Pedido</p>

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 
 import { pagesIn } from "@/features/pages/config";
@@ -18,12 +19,15 @@ const links = [
 export default function AyudaIndex() {
   return (
     <section className="mx-auto grid max-w-2xl gap-6 px-3 pt-8 pb-16">
-      <h1 className="display text-display-lg">Ayuda</h1>
-      <p>
+      <h1 className="entrada display text-display-lg">Ayuda</h1>
+      <p className="entrada" style={{ "--orden": 1 } as CSSProperties}>
         Todo lo que necesitás saber para comprar tu camiseta. Si no encontrás tu respuesta,
         escribinos.
       </p>
-      <ul className="divide-y divide-border-subtle border-y border-border-subtle">
+      <ul
+        className="cascada divide-y divide-border-subtle border-y border-border-subtle"
+        style={{ "--desde": 2 } as CSSProperties}
+      >
         {links.map((p) => (
           <li key={p.href}>
             <Link

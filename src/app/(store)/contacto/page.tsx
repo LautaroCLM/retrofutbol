@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
@@ -10,7 +11,7 @@ export const metadata = { title: "Contacto" };
 export default function ContactoPage() {
   return (
     <section className="mx-auto grid max-w-xl gap-6 px-3 pt-8 pb-16">
-      <h1 className="display text-display-lg">Contacto</h1>
+      <h1 className="entrada display text-display-lg">Contacto</h1>
       <Suspense fallback={<div className="min-h-32" aria-busy="true" />}>
         <Info />
       </Suspense>
@@ -22,7 +23,7 @@ async function Info() {
   await connection();
   const { email, whatsapp, pickupNote } = await getContactInfo();
   return (
-    <dl className="grid gap-4">
+    <dl className="cascada grid gap-4" style={{ "--desde": 1 } as CSSProperties}>
       <div>
         <dt className="font-bold">Instagram</dt>
         <dd className="mt-1 flex items-center gap-3">

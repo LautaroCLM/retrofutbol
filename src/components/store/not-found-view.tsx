@@ -5,7 +5,7 @@ import { SocialButton } from "./social-button";
 /** Contenido del 404 de la tienda: qué pasó y por dónde seguir. Sin datos ni interacción. */
 export function NotFoundView() {
   return (
-    <section className="mx-auto grid max-w-xl justify-items-center gap-5 px-4 pt-16 pb-24 text-center lg:pt-24">
+    <section className="cascada mx-auto grid max-w-xl justify-items-center gap-5 px-4 pt-16 pb-24 text-center lg:pt-24">
       <p className="stencil text-sm text-action">Error 404</p>
       <h1 className="display text-display-lg">Esta camiseta no está en el vestuario.</h1>
       <p className="max-w-md text-muted">

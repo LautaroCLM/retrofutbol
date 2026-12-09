@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -66,11 +67,15 @@ async function Content({ slug }: { slug: string }) {
   const whatsapp = published ? null : await getWhatsapp();
   return (
     <article className="mx-auto grid max-w-2xl gap-6 px-3 pt-8 pb-16">
-      <h1 className="display text-display-lg">{published?.title ?? def.title}</h1>
+      <h1 className="entrada display text-display-lg">{published?.title ?? def.title}</h1>
       {published ? (
-        <PageBody body={published.body} />
+        <PageBody
+          body={published.body}
+          className="cascada"
+          style={{ "--desde": 1 } as CSSProperties}
+        />
       ) : (
-        <p>
+        <p className="entrada" style={{ "--orden": 1 } as CSSProperties}>
           Estamos terminando de preparar esta información.
           {whatsapp ? (
             <>

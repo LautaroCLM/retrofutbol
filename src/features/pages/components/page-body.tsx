@@ -1,4 +1,6 @@
-import { Fragment } from "react";
+import { Fragment, type CSSProperties } from "react";
+
+import { cx } from "@/lib/cx";
 
 import { parseBody, parseInline } from "../body";
 
@@ -17,9 +19,17 @@ function Inline({ text }: { text: string }) {
 }
 
 /** Texto de una página institucional. Se arma con elementos de React: nunca se inserta HTML. */
-export function PageBody({ body }: { body: string }) {
+export function PageBody({
+  body,
+  className,
+  style,
+}: {
+  body: string;
+  className?: string;
+  style?: CSSProperties;
+}) {
   return (
-    <div className="grid gap-4">
+    <div className={cx("grid gap-4", className)} style={style}>
       {parseBody(body).map((block, i) =>
         block.type === "heading" ? (
           <h2 key={i} className="display mt-4 text-display-xs">
