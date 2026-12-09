@@ -1,6 +1,5 @@
 "use server";
 
-import { FieldValue } from "firebase-admin/firestore";
 import { revalidatePath, updateTag } from "next/cache";
 import { after } from "next/server";
 
@@ -12,24 +11,27 @@ import { adminDb } from "@/lib/firebase/admin";
 
 import { applyStockMovement } from "./apply-stock-movement";
 import { delta, differences, parseCountForm } from "./count";
+import { setInternal } from "./internal";
 import { normalizeLocation } from "./organize";
 
 export type LocationFormState = { error: string | null; saved: string | null };
 
 /**
- * Guarda dónde está una camiseta en el depósito. Es un dato interno: no cambia nada de la tienda,
- * por eso no toca la fecha de edición ni la caché del catálogo.
+ * Guarda dónde está una camiseta en el depósito. Es un dato interno (ver internal.ts): no cambia
+ * nada de la tienda, por eso no toca el producto ni la caché del catálogo.
  */
 export async function saveStockLocation(
   productId: string,
   _prev: LocationFormState,
   formData: FormData,
 ): Promise<LocationFormState> {
-  await requireStaff();
+  const staff = await requireStaff();
   if (!/^[a-z0-9-]{1,130}$/.test(productId)) return { error: "Producto inválido.", saved: null };
   const location = normalizeLocation(String(formData.get("location") ?? ""));
   try {
-    await adminDb().collection("products").doc(productId).update({ stockLocation: location });
+    const product = await adminDb().collection("products").doc(productId).get();
+    if (!product.exists) return { error: "El producto ya no existe.", saved: null };
+    await setInternal(productId, "location", location, staff.userId);
   } catch {
     return { error: "No se pudo guardar. Probá de nuevo.", saved: null };
   }
@@ -104,12 +106,9 @@ export async function saveProductCost(
   const cost = text ? parseMoney(text) : null;
   if (text && (cost === null || cost <= 0 || cost > 100_000_000))
     return { error: "Escribí un importe válido, por ejemplo 15.000.", saved: false };
-  const db = adminDb();
-  const product = await db.collection("products").doc(productId).get();
+  const product = await adminDb().collection("products").doc(productId).get();
   if (!product.exists) return { error: "El producto ya no existe.", saved: false };
-  const ref = db.collection("productCosts").doc(productId);
-  if (cost === null) await ref.delete();
-  else await ref.set({ cost, updatedBy: staff.userId, updatedAt: FieldValue.serverTimestamp() });
+  await setInternal(productId, "cost", cost, staff.userId);
   revalidatePath(`/admin/productos/${productId}`);
   revalidatePath("/admin/stock/reposicion");
   return { error: null, saved: true };

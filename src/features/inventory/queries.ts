@@ -5,7 +5,7 @@ import { Timestamp, type Query } from "firebase-admin/firestore";
 import { SALE_STATUSES } from "@/features/orders/types";
 import { adminDb } from "@/lib/firebase/admin";
 
-import { getAllCosts } from "./costs";
+import { getAllInternal, getLocations } from "./internal";
 import type { MovementKind } from "./movements";
 import type { StockRow } from "./organize";
 import { SALES_WINDOW_DAYS, type RestockVariant } from "./restock";
@@ -17,7 +17,7 @@ const DEFAULT_LOW_STOCK = 2;
 /** Stock por producto y talle activo (sin archivados), con lo necesario para ordenar el depósito. */
 export async function listStock(): Promise<StockRow[]> {
   const db = adminDb();
-  const [products, sizes, categories, settings] = await Promise.all([
+  const [products, sizes, categories, settings, internal] = await Promise.all([
     db
       .collection("products")
       .select(
@@ -29,12 +29,12 @@ export async function listStock(): Promise<StockRow[]> {
         "seasonLabel",
         "decade",
         "categoryId",
-        "stockLocation",
       )
       .get(),
     db.collection("sizes").select("label", "sortOrder").get(),
     db.collection("categories").select("name").get(),
     db.doc("settings/store").get(),
+    getAllInternal(),
   ]);
   const sizeInfo = new Map(
     sizes.docs.map((s) => [
@@ -62,7 +62,7 @@ export async function listStock(): Promise<StockRow[]> {
       seasonLabel: (d.get("seasonLabel") as string | null) ?? null,
       decade: (d.get("decade") as number | null) ?? null,
       categoryName: categoryNames.get(String(d.get("categoryId"))) ?? null,
-      location: (d.get("stockLocation") as string | null) ?? null,
+      location: internal.get(d.id)?.location ?? null,
       variants: ((d.get("variants") ?? []) as V[])
         .filter((v) => v.isActive)
         .map((v) => {
@@ -79,19 +79,8 @@ export async function listStock(): Promise<StockRow[]> {
 }
 
 /** Ubicación en el depósito de cada producto pedido, para preparar el pedido sin buscar. */
-export async function getStockLocations(productIds: string[]): Promise<Record<string, string>> {
-  const ids = [...new Set(productIds)];
-  if (ids.length === 0) return {};
-  const db = adminDb();
-  const snaps = await db.getAll(...ids.map((id) => db.collection("products").doc(id)), {
-    fieldMask: ["stockLocation"],
-  });
-  return Object.fromEntries(
-    snaps.flatMap((s) => {
-      const location = s.get("stockLocation") as string | null | undefined;
-      return location ? [[s.id, location]] : [];
-    }),
-  );
+export function getStockLocations(productIds: string[]): Promise<Record<string, string>> {
+  return getLocations(productIds);
 }
 
 export type MovementRow = {
@@ -141,7 +130,7 @@ export async function listMovements(f: Filter): Promise<MovementRow[]> {
 export async function listRestockData(): Promise<RestockVariant[]> {
   const db = adminDb();
   const since = Date.now() - SALES_WINDOW_DAYS * 24 * 60 * 60 * 1000;
-  const [products, sizes, settings, orders, alerts, costs] = await Promise.all([
+  const [products, sizes, settings, orders, alerts, internal] = await Promise.all([
     db
       .collection("products")
       .select("name", "status", "price", "variants", "lowStockThreshold")
@@ -155,7 +144,7 @@ export async function listRestockData(): Promise<RestockVariant[]> {
       .where("status", "==", "pending")
       .select("productId", "variantId")
       .get(),
-    getAllCosts(),
+    getAllInternal(),
   ]);
   const sizeInfo = new Map(
     sizes.docs.map((s) => [
@@ -209,7 +198,7 @@ export async function listRestockData(): Promise<RestockVariant[]> {
             stock: v.stock,
             threshold,
             price: v.priceOverride ?? price,
-            cost: costs.get(d.id) ?? null,
+            cost: internal.get(d.id)?.cost ?? null,
             sold: sold.get(k) ?? 0,
             waiting: waiting.get(k) ?? 0,
           };

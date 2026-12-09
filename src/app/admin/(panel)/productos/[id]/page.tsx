@@ -13,7 +13,7 @@ import { loadFormOptions } from "@/features/catalog/products/form-options";
 import { productInitialValues } from "@/features/catalog/products/initial-values";
 import { getProduct } from "@/features/catalog/products/repository";
 import { CostForm } from "@/features/inventory/components/cost-form";
-import { getProductCost } from "@/features/inventory/costs";
+import { getProductCost } from "@/features/inventory/internal";
 
 export const instant = false;
 
