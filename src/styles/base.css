@@ -149,6 +149,13 @@
   }
 }
 
+@keyframes tarjeta {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+}
+
 @keyframes pop {
   from {
     transform: scale(0.4);
@@ -174,6 +181,13 @@
 
   .entrada-foto {
     animation: asentar 1100ms var(--ease-out) both;
+  }
+
+  /* Tarjetas de la primera pantalla (catálogo, colección, favoritos): suben en cascada al llegar
+     o al cambiar un filtro. Las de más abajo usan .aparecer, atada al scroll. */
+  .entrada-tarjeta {
+    animation: tarjeta 620ms var(--ease-out) both;
+    animation-delay: calc(var(--orden, 0) * 60ms + 60ms);
   }
 
   .pop {
@@ -209,8 +223,14 @@
   .elevar {
     transition:
       translate var(--dur-base) var(--ease-out),
+      scale var(--dur-press) var(--ease-out),
       box-shadow var(--dur-base) var(--ease-out),
       border-color var(--dur-base) var(--ease-out);
+  }
+
+  /* Al tocar o hacer clic, la tarjeta se hunde apenas: confirma el toque en el celular. */
+  .elevar:active {
+    scale: 0.98;
   }
 
   @media (hover: hover) {
@@ -227,6 +247,7 @@
     }
     .entrada,
     .entrada-foto,
+    .entrada-tarjeta,
     .aparecer,
     .pop,
     .flotar,

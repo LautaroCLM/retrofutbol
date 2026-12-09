@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -9,9 +10,18 @@ import { discountPercent } from "@/lib/format";
 
 import type { StoreProduct } from "../types";
 
-type Props = { product: StoreProduct; priority?: boolean; className?: string };
+type Props = {
+  product: StoreProduct;
+  priority?: boolean;
+  /** Lugar en la cascada de entrada (0, 1, 2…). Sin él, la tarjeta aparece al llegar con el scroll. */
+  orden?: number;
+  className?: string;
+};
 
-export function ProductCard({ product, priority, className }: Props) {
+/** Cuántas tarjetas entran en cascada: las de la primera pantalla. */
+export const CARDS_IN_CASCADE = 8;
+
+export function ProductCard({ product, priority, orden, className }: Props) {
   const cover = product.images[0];
   const percent = discountPercent(product.price, product.compareAtPrice);
   const soldOut = product.totalStock <= 0;
@@ -19,7 +29,10 @@ export function ProductCard({ product, priority, className }: Props) {
   const meta = [product.seasonLabel, product.teamName].filter(Boolean).join(" · ");
 
   return (
-    <li className={cx("aparecer relative", className)}>
+    <li
+      className={cx(orden === undefined ? "aparecer" : "entrada-tarjeta", "relative", className)}
+      style={orden === undefined ? undefined : ({ "--orden": orden } as CSSProperties)}
+    >
       {/* Fuera del enlace: un botón no puede ir dentro de otro elemento interactivo. */}
       <FavoriteButton
         productId={product.id}

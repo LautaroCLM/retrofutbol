@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { buttonClasses } from "@/components/ui/button";
 import { getProductsByIds } from "@/features/storefront/actions";
-import { ProductCard } from "@/features/storefront/components/product-card";
+import { CARDS_IN_CASCADE, ProductCard } from "@/features/storefront/components/product-card";
 import type { StoreProduct } from "@/features/storefront/types";
 
 import { useFavorites } from "../favorites-store";
@@ -60,8 +60,8 @@ export function FavoritesView() {
           : ""}
       </p>
       <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
-        {visible.map((p) => (
-          <ProductCard key={p.id} product={p} />
+        {visible.map((p, i) => (
+          <ProductCard key={p.id} product={p} orden={i < CARDS_IN_CASCADE ? i : undefined} />
         ))}
       </ul>
     </>

@@ -6,7 +6,7 @@ import { Suspense } from "react";
 
 import { getActiveCollections } from "@/features/collections/repository";
 import { resolveCollections } from "@/features/collections/resolve";
-import { ProductCard } from "@/features/storefront/components/product-card";
+import { CARDS_IN_CASCADE, ProductCard } from "@/features/storefront/components/product-card";
 import { getPublishedProducts } from "@/features/storefront/queries";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -74,7 +74,12 @@ async function Detail({ params }: Props) {
       </header>
       <ul className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
         {collection.products.map((p, i) => (
-          <ProductCard key={p.id} product={p} priority={i < 2} />
+          <ProductCard
+            key={p.id}
+            product={p}
+            priority={i < 2}
+            orden={i < CARDS_IN_CASCADE ? i : undefined}
+          />
         ))}
       </ul>
     </div>

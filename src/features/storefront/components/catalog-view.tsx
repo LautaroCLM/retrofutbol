@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 
@@ -17,7 +18,7 @@ import { decadeLabel, decadeTitle } from "../format";
 import { getActiveCategories, getPublishedProducts } from "../queries";
 import { catalogHref } from "../query-string";
 import { FiltersForm } from "./filters-form";
-import { ProductCard } from "./product-card";
+import { CARDS_IN_CASCADE, ProductCard } from "./product-card";
 import { SortSelect } from "./sort-select";
 
 const SORT_LABELS = {
@@ -61,14 +62,20 @@ export async function CatalogView({
         </li>
       </ol>
 
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+      <div className="entrada flex flex-wrap items-baseline justify-between gap-x-6">
         <h1 className="display text-display-lg">{title}</h1>
         <p className="num-tab text-muted" role="status">
           {results.length === 1 ? "1 camiseta" : `${results.length} camisetas`}
         </p>
       </div>
 
-      <form action="/catalogo" method="get" role="search" className="mt-4 flex gap-2">
+      <form
+        action="/catalogo"
+        method="get"
+        role="search"
+        className="entrada mt-4 flex gap-2"
+        style={{ "--orden": 1 } as CSSProperties}
+      >
         <label className="flex-1">
           <span className="sr-only">Buscar camisetas</span>
           <input
@@ -87,7 +94,12 @@ export async function CatalogView({
       </form>
 
       {facets.decades.length > 0 && (
-        <nav id="epocas" aria-label="Época" className="mt-6 flex flex-wrap gap-2">
+        <nav
+          id="epocas"
+          aria-label="Época"
+          className="entrada mt-6 flex flex-wrap gap-2"
+          style={{ "--orden": 2 } as CSSProperties}
+        >
           <LockerDoor
             href={catalogHref(filters, { decades: [], page: 1 })}
             decade="Todas"
@@ -167,9 +179,19 @@ export async function CatalogView({
             </div>
           ) : (
             <>
-              <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-6">
+              {/* La clave cambia con cada filtro (no con «Ver más»): la grilla se arma de nuevo y las
+                  camisetas vuelven a entrar en cascada. */}
+              <ul
+                key={catalogHref(filters, { page: 1 })}
+                className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-6"
+              >
                 {shown.map((p, i) => (
-                  <ProductCard key={p.id} product={p} priority={i < 2} />
+                  <ProductCard
+                    key={p.id}
+                    product={p}
+                    priority={i < 2}
+                    orden={i < CARDS_IN_CASCADE ? i : undefined}
+                  />
                 ))}
               </ul>
               <div className="mt-10 grid justify-items-center gap-3">

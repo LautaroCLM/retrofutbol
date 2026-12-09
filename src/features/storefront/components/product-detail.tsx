@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 
 import { Mark } from "@/components/ui/mark";
@@ -47,7 +48,7 @@ export function ProductDetail({
       </ol>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start">
-        <div className="relative">
+        <div className="entrada-foto relative">
           <Gallery images={product.images} name={product.name} />
           <FavoriteButton
             productId={product.id}
@@ -62,7 +63,9 @@ export function ProductDetail({
             className="grid gap-4 max-lg:rounded-none max-lg:border-0 max-lg:bg-transparent max-lg:p-0"
             aria-labelledby="nombre"
           >
-            <div>
+            {/* Solo el título y las marcas entran animados: el bloque de talles tiene la barra
+                fija del celular, y una transformación en un ancestro la desacomodaría. */}
+            <div className="entrada" style={{ "--orden": 1 } as CSSProperties}>
               <p className="stencil text-xs tracking-wide text-muted uppercase">
                 {[product.teamName, product.seasonLabel, KIT_LABELS[product.kitType]]
                   .filter(Boolean)
@@ -75,7 +78,10 @@ export function ProductDetail({
                 <Price price={product.minPrice} compareAt={product.compareAtPrice} />
               </div>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div
+              className="entrada flex flex-wrap gap-2 empty:hidden"
+              style={{ "--orden": 2 } as CSSProperties}
+            >
               {percent ? <Mark kind="oferta" percent={percent} /> : null}
               {product.isNew ? <Mark kind="nuevo" /> : null}
               {soldOut ? <Mark kind="agotado" /> : null}
