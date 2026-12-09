@@ -14,7 +14,6 @@ export type CountLine = {
 
 export const COUNT_MAX = 9_999;
 export const COUNT_MAX_LINES = 2_000;
-export const COUNT_NOTE = "Conteo físico";
 
 const ID = /^[a-z0-9_-]{1,130}$/i;
 

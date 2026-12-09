@@ -9,7 +9,7 @@ import { CATALOG_TAG } from "@/features/storefront/catalog-tag";
 import { adminDb } from "@/lib/firebase/admin";
 
 import { applyStockMovement } from "./apply-stock-movement";
-import { COUNT_NOTE, delta, differences, parseCountForm } from "./count";
+import { delta, differences, parseCountForm } from "./count";
 import { normalizeLocation } from "./organize";
 
 export type LocationFormState = { error: string | null; saved: string | null };
@@ -65,7 +65,8 @@ export async function applyCount(
       variantId: line.variantId,
       kind: "count",
       quantity: delta(line),
-      note: COUNT_NOTE,
+      // Sin nota: el tipo «Conteo físico» ya dice el motivo en el historial.
+      note: null,
       expectedStock: line.expected,
       createdBy: staff.userId,
     });

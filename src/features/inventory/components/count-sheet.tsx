@@ -104,10 +104,13 @@ export function CountSheet({ rows }: { rows: StockRow[] }) {
       {state.done ? (
         <div role="status" className="grid gap-2 rounded-etiqueta border border-border bg-tag p-4">
           <p className="font-bold">
-            {state.applied.length === 1
-              ? "Se corrigió 1 talle."
-              : `Se corrigieron ${state.applied.length} talles.`}{" "}
-            Quedó registrado en el historial como «Conteo físico».
+            {state.applied.length === 0
+              ? "No se corrigió ningún talle."
+              : `${
+                  state.applied.length === 1
+                    ? "Se corrigió 1 talle."
+                    : `Se corrigieron ${state.applied.length} talles.`
+                } Quedó registrado en el historial como «Conteo físico».`}
           </p>
           {state.skipped.length ? (
             <>
