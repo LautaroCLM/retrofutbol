@@ -86,6 +86,8 @@ export type HistoryEntry = {
 
 export type OrderDetail = OrderRow & {
   contactPhone: string;
+  /** Token del link privado del pedido: para mandarle al cliente su página. */
+  accessToken: string;
   items: OrderItem[];
   subtotal: number;
   discountTotal: number;
@@ -112,6 +114,7 @@ export async function getOrderDetail(id: string): Promise<OrderDetail | null> {
   return {
     ...toRow(snap as QueryDocumentSnapshot<DocumentData>),
     contactPhone: String(d.contactPhone ?? ""),
+    accessToken: String(d.accessToken ?? ""),
     items: d.items as OrderItem[],
     subtotal: Number(d.subtotal),
     discountTotal: Number(d.discountTotal),

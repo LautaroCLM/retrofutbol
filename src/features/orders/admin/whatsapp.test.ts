@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { customerWhatsappUrl } from "./whatsapp";
+import { customerWhatsappUrl, reviewRequestWhatsappUrl } from "./whatsapp";
 
 const base = (u: string | null) => u?.split("?")[0];
 
@@ -16,5 +16,22 @@ describe("customerWhatsappUrl", () => {
   it("devuelve null si no parece un teléfono", () => {
     expect(customerWhatsappUrl("123", "TRF-000001")).toBeNull();
     expect(customerWhatsappUrl("", "TRF-000001")).toBeNull();
+  });
+});
+
+describe("reviewRequestWhatsappUrl", () => {
+  it("saluda por el nombre y manda el link del pedido", () => {
+    const url = reviewRequestWhatsappUrl(
+      "1155551234",
+      "ana pérez",
+      "https://x.test/pedido/abc#opinion",
+    );
+    expect(base(url)).toBe("https://wa.me/5491155551234");
+    const text = decodeURIComponent(url!.split("text=")[1]!);
+    expect(text).toContain("¡Hola ana!");
+    expect(text).toContain("https://x.test/pedido/abc#opinion");
+  });
+  it("devuelve null si no parece un teléfono", () => {
+    expect(reviewRequestWhatsappUrl("12", "Ana", "https://x.test")).toBeNull();
   });
 });

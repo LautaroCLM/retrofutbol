@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { StatusBadge } from "@/components/ui/status-badge";
 import { formatPrice } from "@/lib/format";
 
@@ -19,9 +21,11 @@ type Props = {
   bank: BankDetails | null;
   whatsapp: string | null;
   pickupNote: string | null;
+  /** Bloque de opiniones, cuando el pedido ya se entregó. */
+  reviews?: ReactNode;
 };
 
-export function OrderConfirmation({ order, bank, whatsapp, pickupNote }: Props) {
+export function OrderConfirmation({ order, bank, whatsapp, pickupNote, reviews }: Props) {
   const awaitingTransfer =
     order.status === "pending_payment" && order.paymentMethod === "bank_transfer";
   const proof = whatsapp
@@ -42,6 +46,8 @@ export function OrderConfirmation({ order, bank, whatsapp, pickupNote }: Props) 
           pedido.
         </p>
       </header>
+
+      {reviews}
 
       {awaitingTransfer ? (
         <section

@@ -1,4 +1,5 @@
 import { StatusBadge } from "@/components/ui/status-badge";
+import { getPublicEnv } from "@/lib/env/public";
 import { formatPrice } from "@/lib/format";
 
 import { BADGE_FOR } from "../../status";
@@ -6,7 +7,7 @@ import { allowedTransitions } from "../../transitions";
 import { PAYMENT_LABELS } from "../../types";
 import { formatWhen } from "../date";
 import type { OrderDetail } from "../queries";
-import { customerWhatsappUrl } from "../whatsapp";
+import { customerWhatsappUrl, reviewRequestWhatsappUrl } from "../whatsapp";
 import { NotesForm } from "./notes-form";
 import { StatusActions } from "./status-actions";
 import { StatusTimeline } from "./status-timeline";
@@ -28,6 +29,14 @@ export function OrderDetailView({
     shippingKind: order.shipping.kind,
   });
   const whatsapp = customerWhatsappUrl(order.contactPhone, order.number);
+  const askReview =
+    order.status === "delivered" && order.accessToken
+      ? reviewRequestWhatsappUrl(
+          order.contactPhone,
+          order.contactName,
+          `${getPublicEnv().NEXT_PUBLIC_SITE_URL}/pedido/${order.accessToken}#opinion`,
+        )
+      : null;
   const a = order.address;
 
   return (
@@ -108,6 +117,16 @@ export function OrderDetailView({
             className="font-bold underline"
           >
             Escribirle por WhatsApp
+          </a>
+        ) : null}
+        {askReview ? (
+          <a
+            href={askReview}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold underline"
+          >
+            Pedir opinión por WhatsApp
           </a>
         ) : null}
         <p>

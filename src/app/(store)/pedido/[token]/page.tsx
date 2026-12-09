@@ -10,6 +10,9 @@ import {
   getOrderByToken,
   getWhatsapp,
 } from "@/features/orders/queries";
+import { OrderReviews } from "@/features/reviews/components/order-reviews";
+import { getOrderReviews } from "@/features/reviews/repository";
+import { authorNameFrom, canReview } from "@/features/reviews/review";
 
 // Página privada por link secreto: no se indexa ni se guarda en cachés compartidas.
 export const metadata: Metadata = { title: "Tu pedido", robots: { index: false, follow: false } };
@@ -26,12 +29,15 @@ export default function PedidoPage({ params }: Props) {
 
 async function Order({ params }: Props) {
   await connection();
-  const order = await getOrderByToken((await params).token);
+  const { token } = await params;
+  const order = await getOrderByToken(token);
   if (!order) notFound();
-  const [bank, whatsapp, options] = await Promise.all([
+  const delivered = canReview(order.status);
+  const [bank, whatsapp, options, reviews] = await Promise.all([
     order.paymentMethod === "bank_transfer" ? getBankDetails() : null,
     getWhatsapp(),
     getCheckoutOptions(),
+    delivered ? getOrderReviews(order.id) : [],
   ]);
   return (
     <OrderConfirmation
@@ -39,6 +45,16 @@ async function Order({ params }: Props) {
       bank={bank}
       whatsapp={whatsapp}
       pickupNote={options.pickupNote}
+      reviews={
+        delivered ? (
+          <OrderReviews
+            token={token}
+            items={order.items}
+            reviews={reviews}
+            authorName={authorNameFrom(order.contactName)}
+          />
+        ) : null
+      }
     />
   );
 }

@@ -7,6 +7,8 @@ import { Tag } from "@/components/ui/tag";
 import { KIT_LABELS } from "@/features/catalog/products/labels";
 import { FavoriteButton } from "@/features/favorites/components/favorite-button";
 import { RecentlyViewed, TrackView } from "@/features/recently-viewed/recently-viewed";
+import { ProductReviews, RatingLink } from "@/features/reviews/components/product-reviews";
+import type { PublicReview } from "@/features/reviews/repository";
 import { getPublicEnv } from "@/lib/env/public";
 import { discountPercent } from "@/lib/format";
 
@@ -20,9 +22,12 @@ import { AddToBag } from "@/features/cart/components/add-to-bag";
 export function ProductDetail({
   product,
   related,
+  reviews = [],
 }: {
   product: StoreProduct;
   related: StoreProduct[];
+  /** Opiniones publicadas de esta camiseta. */
+  reviews?: PublicReview[];
 }) {
   const percent = discountPercent(product.price, product.compareAtPrice);
   const soldOut = product.totalStock <= 0;
@@ -77,6 +82,7 @@ export function ProductDetail({
                 </h1>
                 <Price price={product.minPrice} compareAt={product.compareAtPrice} />
               </div>
+              <RatingLink reviews={reviews} />
             </div>
             <div
               className="entrada flex flex-wrap gap-2 empty:hidden"
@@ -134,6 +140,8 @@ export function ProductDetail({
       </section>
 
       <SizeChartSection product={product} />
+
+      <ProductReviews reviews={reviews} />
 
       {related.length > 0 ? (
         <section className="mt-14" aria-labelledby="rel">
