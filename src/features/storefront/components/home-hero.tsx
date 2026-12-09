@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-/** Portada: mensaje a la izquierda y la foto de campaña a la derecha, sobre el mismo negro. */
+/** Portada: mensaje a la izquierda y la camiseta flotando a la derecha, sobre el mismo negro. */
 export function HomeHero() {
   return (
     <section className="mx-auto max-w-[var(--container-max)] px-3 pt-3 lg:px-8 lg:pt-6">
@@ -39,20 +39,23 @@ export function HomeHero() {
             </Link>
           </div>
         </div>
-        <div className="relative aspect-[16/9] overflow-hidden lg:aspect-auto lg:min-h-[26rem]">
-          <Image
-            src="/brand/portada-argentina.webp"
-            alt="Camiseta retro azul a bastones de la selección argentina sobre fondo oscuro"
-            fill
-            priority
-            sizes="(min-width: 1280px) 750px, (min-width: 1024px) 58vw, 100vw"
-            className="entrada-foto object-cover"
-          />
-          {/* Funde el borde de la foto con el negro del panel. */}
-          <span
-            aria-hidden="true"
-            className="absolute inset-y-0 left-0 hidden w-1/3 bg-gradient-to-r from-black to-transparent lg:block"
-          />
+        {/* La camiseta recortada flota sobre el mismo negro liso del panel: no hay borde de foto. */}
+        <div className="grid place-items-center px-6 pt-2 pb-12 lg:min-h-[26rem] lg:py-12">
+          <div className="entrada-foto relative w-[min(68%,17rem)] sm:w-[min(50%,19rem)] lg:w-[min(62%,22rem)]">
+            <span
+              aria-hidden="true"
+              className="flotar-piso absolute inset-x-[16%] -bottom-7 h-6 rounded-[50%] bg-white/20 blur-xl"
+            />
+            <Image
+              src="/brand/camiseta-argentina.webp"
+              alt="Camiseta retro azul a bastones de la selección argentina"
+              width={793}
+              height={799}
+              priority
+              sizes="(min-width: 1024px) 352px, (min-width: 640px) 304px, 68vw"
+              className="flotar relative h-auto w-full drop-shadow-[0_28px_36px_rgb(0_0_0/0.55)]"
+            />
+          </div>
         </div>
       </div>
     </section>

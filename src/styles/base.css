@@ -62,6 +62,28 @@
 }
 
 /* Panel lateral (dialog nativo): foco atrapado, Esc y fondo los da el navegador. */
+/* Flotar: la camiseta de la portada sube y baja despacio, con un leve balanceo. La luz del piso
+   se achica cuando sube, para que se lea la distancia. Es lo único que se mueve en bucle. */
+@keyframes flotar {
+  from {
+    transform: translateY(0) rotate(-1.2deg);
+  }
+  to {
+    transform: translateY(-14px) rotate(1.2deg);
+  }
+}
+
+@keyframes flotar-piso {
+  from {
+    transform: scaleX(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scaleX(0.8);
+    opacity: 0.3;
+  }
+}
+
 @layer components {
   dialog.lateral {
     position: fixed;
@@ -158,6 +180,14 @@
     animation: pop 320ms var(--ease-out);
   }
 
+  .flotar {
+    animation: flotar 3.2s ease-in-out infinite alternate;
+  }
+
+  .flotar-piso {
+    animation: flotar-piso 3.2s ease-in-out infinite alternate;
+  }
+
   /* Aparición al hacer scroll, atada a la posición del elemento. Sin soporte, se ve directo. */
   @supports (animation-timeline: view()) {
     .aparecer {
@@ -198,7 +228,9 @@
     .entrada,
     .entrada-foto,
     .aparecer,
-    .pop {
+    .pop,
+    .flotar,
+    .flotar-piso {
       animation: none;
     }
     .elevar:hover {
