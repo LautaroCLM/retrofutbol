@@ -8,6 +8,7 @@ export type IconName =
   | "filtro"
   | "orden"
   | "chevron-der"
+  | "flecha-diagonal"
   | "chevron-izq"
   | "chevron-abajo"
   | "mas"

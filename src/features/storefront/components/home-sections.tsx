@@ -46,7 +46,7 @@ export async function HomeSections() {
             Elegí tu época
           </h2>
           <p className="mt-1 text-muted">Buscá tu camiseta por la década que más te marcó.</p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3 lg:gap-6">
+          <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
             {decades.map((d) => (
               <div key={d.value} className="aparecer">
                 <EraCard
@@ -71,7 +71,7 @@ export async function HomeSections() {
           <p className="mt-1 text-muted">
             Camisetas agrupadas por historia: torneos, épocas e ídolos.
           </p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-6">
             {collections.map((c) => (
               <div key={c.id} className="aparecer">
                 <CollectionCard collection={c} />

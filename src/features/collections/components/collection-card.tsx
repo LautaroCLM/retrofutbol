@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { Icon } from "@/components/ui/icon";
 import { cx } from "@/lib/cx";
 
 import type { StoreCollection } from "../resolve";
@@ -12,7 +13,7 @@ export function CollectionCard({ collection }: { collection: StoreCollection }) 
   return (
     <Link
       href={`/colecciones/${collection.id}`}
-      className="group flex h-full flex-col gap-4 rounded-panel border border-border-subtle bg-tag p-5 no-underline elevar"
+      className="group flex h-full flex-col gap-3 rounded-panel border border-border-subtle bg-tag p-2.5 no-underline elevar sm:gap-4 sm:p-4"
     >
       <div
         className={cx(
@@ -30,24 +31,23 @@ export function CollectionCard({ collection }: { collection: StoreCollection }) 
               src={cover.url}
               alt=""
               fill
-              sizes="(min-width: 1280px) 260px, (min-width: 640px) 22vw, 60vw"
+              sizes="(min-width: 1280px) 260px, (min-width: 640px) 22vw, 45vw"
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transform-none"
             />
           </div>
         ))}
       </div>
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-start justify-between gap-2 px-1 pb-1">
         <div className="grid gap-1">
-          <p className="stencil text-[13px] text-action uppercase">Colección</p>
-          <h3 className="display text-2xl">{collection.name}</h3>
+          <p className="stencil text-xs text-action uppercase">Colección</p>
+          <h3 className="display text-lg leading-tight sm:text-xl">{collection.name}</h3>
           <p className="text-sm text-muted">{count === 1 ? "1 camiseta" : `${count} camisetas`}</p>
         </div>
-        <span
-          aria-hidden="true"
-          className="text-xl text-muted transition-[color,translate] duration-[var(--dur-base)] ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-action"
-        >
-          ↗
-        </span>
+        <Icon
+          name="flecha-diagonal"
+          size="sm"
+          className="text-muted transition-[color,translate] duration-[var(--dur-base)] ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-action"
+        />
       </div>
     </Link>
   );
